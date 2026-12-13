@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>واژه چین | بازی واژگان مولانا، حافظ و سعدی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Persian Colours: آبی فیروزه‌ای ایرانی (Persian Turquoise)، لاجوردی ایرانی (Persian Lapis)، زعفرانی و خاکی اصیل */
+  --bg:#d5f2ef;
+  --card:#f6fcfb;
+  --ink:#0d2f3a;
+  --muted:#396875;
+  --pill-bg:#dff4f2;
+  --pill-ink:#0b4f6c;
+  --slot-bg:#e9f8f7;
+  --slot-border:#00a693;
+  --primary:#00a693;
+  --primary-2:#008080;
+  --accent:#1b4f72;
+  --accent-soft:rgba(0,166,147,.15);
+  --ok:#047857;
+  --ok-bg:#d1fae5;
+  --err:#be123c;
+  --err-bg:#ffe4e6;
+  --border:#97d6d0;
+  --shadow:0 10px 26px -10px rgba(0,128,128,.2);
+
+  /* متغیرهای داینامیک وابسته به ارتفاع و عرض نمایشگر */
+  --vh: 1dvh;
+  --scale: 1;
+  --gap: clamp(4px, calc(0.8vh * var(--scale)), 8px);
+  --pad-x: clamp(8px, 3vw, 12px);
+  --pad-y: clamp(6px, calc(1.1vh * var(--scale)), 12px);
+  --font-word: clamp(11.5px, calc(13.5px * var(--scale)), 14.5px);
+  --font-btn: clamp(11.5px, calc(13.5px * var(--scale)), 14px);
+  --btn-h: clamp(36px, calc(44px * var(--scale)), 46px);
+  --blank-h: clamp(28px, calc(34px * var(--scale)), 36px);
+  --card-pad: clamp(7px, calc(10px * var(--scale)), 12px);
+}
+
+body.dark{
+  /* Dark Persian Lapis & Persian Turquoise */
+  --bg:#061a23;
+  --card:#0c2936;
+  --ink:#e5f7f6;
+  --muted:#84bcc0;
+  --pill-bg:#133c4b;
+  --pill-ink:#7fe5de;
+  --slot-bg:#09212b;
+  --slot-border:#00a693;
+  --primary:#00a693;
+  --primary-2:#2dd4bf;
+  --accent:#d4a359;
+  --accent-soft:rgba(0,166,147,.18);
+  --ok:#10b981;
+  --ok-bg:rgba(16,185,129,.18);
+  --err:#fb7185;
+  --err-bg:rgba(251,113,133,.18);
+  --border:#1b4b5c;
+  --shadow:0 12px 30px -10px rgba(0,0,0,.62);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  padding:0;
+  height:calc(var(--vh) * 100);
+  min-height:100dvh;
+  max-height:calc(var(--vh) * 100);
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;
+  transition:background .2s,color .2s;
+}
+
+/* چیدمان یک‌صفحه‌ای داینامیک متناسب با ارتفاع و حاشیه ایمن iOS */
+.app{
+  max-width:540px;
+  height:100%;
+  margin:0 auto;
+  padding-top:calc(var(--pad-y) + env(safe-area-inset-top, 0px));
+  padding-bottom:calc(var(--pad-y) + env(safe-area-inset-bottom, 0px));
+  padding-left:calc(var(--pad-x) + env(safe-area-inset-left, 0px));
+  padding-right:calc(var(--pad-x) + env(safe-area-inset-right, 0px));
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:var(--gap);
+  overflow:hidden;
+}
+
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.brand-box{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:linear-gradient(135deg,#00a693,#1b4f72);
+  color:#fff;
+  padding:calc(5px * var(--scale)) 12px;
+  border-radius:14px;
+  font-weight:900;
+  font-size:clamp(12.5px, calc(14px * var(--scale)), 15px);
+  box-shadow:0 6px 16px -6px rgba(0,166,147,.48);
+}
+.hud-group{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.hud-chip{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:calc(3px * var(--scale)) 7px;
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+}
+.mini-btn{
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--ink);
+  border-radius:11px;
+  padding:calc(3px * var(--scale)) 8px;
+  font-family:inherit;
+  font-size:clamp(10.5px, calc(11px * var(--scale)), 12px);
+  font-weight:800;
+  cursor:pointer;
+}
+
+.filters-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:calc(4px * var(--scale)) 8px;
+}
+.select-ctrl{
+  flex:1;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:calc(4px * var(--scale)) 8px;
+  font-family:inherit;
+  font-size:clamp(11px, calc(11.5px * var(--scale)), 12.5px);
+  font-weight:700;
+  cursor:pointer;
+}
+.meta-strip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 4px;
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  font-weight:700;
+  color:var(--muted);
+}
+.poem-link{
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:800;
+  white-space:nowrap;
+}
+.poem-link:hover{text-decoration:underline}
+
+.game-main{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:var(--gap);
+  overflow:hidden;
+}
+
+.couplet-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:var(--card-pad) clamp(8px, 2.5vw, 12px);
+  box-shadow:var(--shadow);
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hemistich{
+  padding:calc(2px * var(--scale)) 0;
+}
+.hemistich + .hemistich{
+  border-top:1px dashed var(--border);
+  margin-top:calc(3px * var(--scale));
+  padding-top:calc(4px * var(--scale));
+}
+.hemistich-tag{
+  font-size:clamp(10px, calc(11px * var(--scale)), 11.5px);
+  font-weight:800;
+  color:var(--muted);
+  margin-bottom:3px;
+}
+.tokens-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(4px, calc(6px * var(--scale)), 7px);
+  min-height:calc(34px * var(--scale));
+}
+.word-pill{
+  background:var(--pill-bg);
+  color:var(--pill-ink);
+  border-radius:999px;
+  padding:calc(4px * var(--scale)) clamp(8px, 2.4vw, 12px);
+  font-size:var(--font-word);
+  font-weight:700;
+  line-height:1.25;
+}
+
+.blank-pill{
+  min-width:clamp(50px, 15vw, 64px);
+  height:var(--blank-h);
+  padding:0 clamp(7px, 2vw, 10px);
+  border-radius:999px;
+  border:1.5px dashed var(--slot-border);
+  background:var(--slot-bg);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:var(--font-word);
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  cursor:pointer;
+  transition:.14s;
+}
+.blank-pill.is-active{
+  border-style:solid;
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  box-shadow:0 0 0 2px rgba(0,166,147,.28);
+}
+.blank-pill.is-filled{
+  border-style:solid;
+  border-color:var(--primary);
+  background:var(--primary);
+  color:#fff;
+}
+.blank-pill.is-ok{
+  border-style:solid;
+  border-color:var(--ok);
+  background:var(--ok);
+  color:#fff;
+}
+.blank-pill.is-err{
+  border-style:solid;
+  border-color:var(--err);
+  background:var(--err-bg);
+  color:var(--err);
+}
+.correct-badge{
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  font-weight:900;
+  color:var(--ok);
+  background:var(--ok-bg);
+  border:1px solid var(--ok);
+  border-radius:999px;
+  padding:2px 7px;
+}
+
+.bank-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:var(--card-pad) clamp(8px, 2.5vw, 12px);
+  box-shadow:var(--shadow);
+  flex-shrink:0;
+}
+.bank-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:clamp(11px, calc(12px * var(--scale)), 12.5px);
+  font-weight:800;
+  margin-bottom:calc(5px * var(--scale));
+}
+.choice-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:clamp(5px, calc(7px * var(--scale)), 8px);
+}
+.choice-btn{
+  border:0;
+  border-radius:999px;
+  min-height:clamp(32px, calc(36px * var(--scale)), 38px);
+  padding:calc(5px * var(--scale)) clamp(10px, 3vw, 15px);
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  font-family:inherit;
+  font-size:var(--font-btn);
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 4px 12px -4px rgba(0,166,147,.36);
+  transition:.14s;
+}
+.choice-btn:hover:not(:disabled){transform:translateY(-1px)}
+.choice-btn.is-used{opacity:.28;box-shadow:none}
+.choice-btn.is-elim{opacity:.15;text-decoration:line-through;pointer-events:none}
+
+.result-card{
+  display:none;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:6px 10px;
+  box-shadow:var(--shadow);
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  line-height:1.5;
+  max-height:calc(78px * var(--scale));
+  overflow-y:auto;
+  flex-shrink:0;
+}
+.result-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-weight:800;
+  margin-bottom:3px;
+}
+.lex-line{
+  color:var(--ink);
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+}
+
+.action-bar{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  gap:clamp(5px, 1.8vw, 8px);
+  align-items:center;
+  flex-shrink:0;
+}
+.act-btn{
+  border:0;
+  border-radius:13px;
+  height:var(--btn-h);
+  padding:0 clamp(9px, 2.6vw, 14px);
+  font-family:inherit;
+  font-size:var(--font-btn);
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  white-space:nowrap;
+}
+.act-hint{
+  background:var(--card);
+  color:var(--accent);
+  border:1px solid var(--border);
+}
+.act-check{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  box-shadow:0 6px 16px -6px rgba(0,166,147,.44);
+}
+.act-clear{
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--border);
+}
+.act-next{
+  background:var(--ok);
+  color:#fff;
+}
+
+.status-box{
+  text-align:center;
+  padding:28px 12px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--muted);
+}
+.hidden{display:none!important}
+
+/* تنظیمات ویژه نمایشگرهای کوچک یا کوتاه آیفون (مثل SE / Mini یا نوار آدرس باز در Safari/Chrome) */
+@media (max-height: 700px) {
+  :root {
+    --scale: 0.88;
+  }
+}
+@media (max-height: 600px) {
+  :root {
+    --scale: 0.78;
+  }
+}
+@media (max-width: 375px) {
+  .act-btn {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .choice-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div>
+    <div class="top-bar" style="flex-direction:column;align-items:stretch;gap:6px">
+      <div style="display:flex;align-items:center;justify-content:center">
+        <div class="brand-box" style="width:100%;justify-content:center">✦ واژه چین</div>
+      </div>
+      <div class="hud-group" style="justify-content:space-between">
+        <div class="hud-chip" title="پاسخ پیاپی">🔥 <span id="streakEl">۰</span></div>
+        <div class="hud-chip" title="امتیاز فعلی">⚡ <span id="scoreEl">۰</span></div>
+        <div class="hud-chip" title="بهترین رکورد">👑 <span id="bestEl">۰</span></div>
+        <div class="hud-chip" title="مرحله بازی">🎯 <span id="roundEl">۰/۱۰</span></div>
+        <button id="modeBtn" type="button" class="mini-btn" title="تغییر حالت آفلاین و آنلاین">آنلاین</button>
+        <button id="themeBtn" type="button" class="mini-btn" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;padding:0">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="filters-row" style="margin-top:6px">
+      <select id="poetSelect" class="select-ctrl" aria-label="انتخاب شاعر">
+        <option value="all">همه شاعران</option>
+        <option value="moulavi">مولانا</option>
+        <option value="hafez">حافظ</option>
+        <option value="saadi">سعدی</option>
+      </select>
+      <select id="levelSelect" class="select-ctrl" aria-label="تعداد جای خالی">
+        <option value="2">۲ واژه خالی</option>
+        <option value="3" selected>۳ واژه خالی</option>
+        <option value="4">۴ واژه خالی</option>
+      </select>
+    </div>
+
+    <div class="meta-strip" style="margin-top:5px">
+      <span id="poemInfoEl">غزلیات · شاعر</span>
+      <a id="ganjoorLinkEl" class="poem-link" href="https://ganjoor.net" target="_blank" rel="noopener">لینک اصل غزل ←</a>
+    </div>
+  </div>
+
+  <div id="statusBox" class="status-box">در حال آماده‌سازی ابیات…</div>
+
+  <div id="gameArea" class="game-main hidden">
+    <div class="couplet-card">
+      <div class="hemistich">
+        <div class="hemistich-tag">مصرع اول</div>
+        <div class="tokens-row" id="line1Row"></div>
+      </div>
+      <div class="hemistich">
+        <div class="hemistich-tag">مصرع دوم</div>
+        <div class="tokens-row" id="line2Row"></div>
+      </div>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-head">
+        <span>واژگان پیشنهادی</span>
+        <span>⏱ <span id="timerEl">۰</span>ث</span>
+      </div>
+      <div class="choice-grid" id="choiceGrid"></div>
+    </div>
+
+    <div id="resultCard" class="result-card"></div>
+
+    <div class="action-bar">
+      <button id="hintBtn" type="button" class="act-btn act-hint" title="راهنما (-۳ امتیاز)">💡 راهنما</button>
+      <button id="checkBtn" type="button" class="act-btn act-check">✓ بررسی واژگان</button>
+      <button id="clearBtn" type="button" class="act-btn act-clear" title="پاک کردن جایگاه‌ها">↺ پاک</button>
+      <button id="nextBtn" type="button" class="act-btn act-next">بعدی ←</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=> {
+const $=id=>document.getElementById(id), BASE='https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/';
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+const norm=s=>String(s||'').normalize('NFC').replace(/[ً-ٰٟـ]/g,'').replace(/[،؛:!؟?.«»"“”()\[\]]/g,'').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const get=async u=>{let r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+
+const SOURCES={
+  moulavi:{label:'مولانا', fullLabel:'مولانا · غزلیات شمس', paths:['poets/moulavi/shams/ghazalsh/_cat.json']},
+  hafez:{label:'حافظ', fullLabel:'حافظ · غزلیات', paths:['poets/hafez/ghazal/_cat.json','poets/hafez/ghazaliyat/_cat.json']},
+  saadi:{label:'سعدی', fullLabel:'سعدی · غزلیات', paths:['poets/saadi/divan/ghazals/_cat.json','poets/saadi/ghazal/_cat.json','poets/saadi/ghazaliyat/_cat.json']}
+};
+
+const LEXICON={
+  'مستوی':'برابر، یکسان، هموار، راست و مستقیم؛ یا در اصطلاح به معنای مسلط و چیره',
+  'حلاوت':'شیرینی و لذت؛ در شعر عرفانی شیرینی و لذتِ معنوی و باطنی',
+  'مزه':'طعم و چشایی؛ و در اصطلاحِ کهن به معنی لذت و حالِ دریافتِ چیزی',
+  'نقاش':'نگارگر و تصویرساز؛ در شعر عرفانی اشاره به آفریننده و نگارگرِ هستی',
+
+  'رافتی':'مهربانی، عطوفت، لطف و نرمی تو (ضمیر «ی» به معنی «تو» در فارسی کهن)',
+  'رأفت':'مهربانی، لطف و عطوفت',
+  'رافت':'مهربانی، لطف و عطوفت',
+  'سرکشی':'نافرمانی، گردن‌کشی و سرپیچی کنی',
+  'سرکش':'نافرمان و گردن‌کش',
+  'غافل':'بی‌خبر و ناآگاه',
+  'کاو':'که او',
+  'صومعه':'جایگاه عبادت و گوشه‌نشینی پارسایان و زاهدان',
+  'خرقه':'لباس گشاد و پشمینه‌ای که صوفیان و عارفان بر تن می‌کنند',
+  'سالوس':'تظاهر به پارسایی، فریب‌کاری و دورویی',
+  'خرقه سالوس':'لباس ظاهرِ پارسایی که با دورویی و فریب همراه باشد',
+  'مغان':'پیران و راهنمایان روشن‌دل و آگاه در مکتب عشق و معرفت',
+  'دیر مغان':'محفل و جایگاه پیران آگاه و رهایی از قیدهای ظاهری',
+  'دیر':'عبادتگاه، معبد؛ در شعر عرفانی نماد محفل آزادگان و عاشقان',
+  'شراب ناب':'شراب خالص و دست‌نخورده (نماد عشق پاک و بی‌آلایش)',
+  'ساقی':'بخشنده جام عشق و معرفت',
+  'مطرب':'نوازنده و آوازه‌خوانی که مجلس را به وجد می‌آورد',
+  'می':'شراب (نماد عشق و سرمستی معنوی)',
+  'باده':'شراب عشق و شور زندگی',
+  'جام':'پیمانه و ظرف دل',
+  'صنما':'ای معشوق زیبا و دلربا',
+  'صنم':'معشوق زیبا و دلربا',
+  'یار':'معشوق و همدم',
+  'نگار':'معشوق زیبا و آراسته',
+  'دلبر':'معشوقی که دل را می‌رباید',
+  'دوش':'دیشب، شب گذشته',
+  'سحر':'سپیده‌دم، هنگام بیداری و راز و نیاز',
+  'زلف':'گیسوی معشوق',
+  'طره':'دسته موی پیشانی یا حاشیه گیسو',
+  'جعد':'چین و شکن یا فرِ گیسو',
+  'رخ':'چهره و زیبایی معشوق',
+  'عشرت':'شادی و خوش‌گذرانی با یاران',
+  'طرب':'شادی و سرمستی از شوق',
+  'غمزه':'نگاه پرناز و اشاره‌ی چشم معشوق',
+  'کرشمه':'ناز و دلبری معشوق',
+  'صوفی':'رهرو راه عرفان و حقیقت',
+  'زاهد':'پارسایی که به ظاهر عبادت پایبند است',
+  'رند':'انسان آگاه و بی‌ریایی که پایبند قضاوت‌های ظاهری نیست',
+  'خرابات':'جایگاه رهایی از غرور و ریا',
+  'میکده':'محفل عشق و مستی معنوی',
+  'پیر':'راهنمای آگاه و باتجربه',
+  'فلک':'روزگار و چرخ گردون',
+  'چرخ':'روزگار و گردش زمانه',
+  'هیهات':'افسوس؛ چقدر دور و دست‌نیافتنی است',
+  'دریغ':'افسوس و حسرت',
+  'فراق':'دوری و جدایی',
+  'وصال':'رسیدن به معشوق و با او بودن',
+  'وصل':'دیدار و پیوند',
+  'هجر':'دوری و جدایی',
+  'هجران':'دوری طولانی از یار',
+  'کو':'کجاست',
+  'مرا':'به من / برای من',
+  'ترا':'به تو / برای تو',
+  'گر':'اگر',
+  'ار':'اگر',
+  'ور':'و اگر',
+  'کز':'که از',
+  'کان':'که آن',
+  'کاین':'که این',
+  'زین':'از این',
+  'زان':'از آن',
+  'وآن':'و آن',
+  'وان':'و آن',
+  'کاندر':'که در، که درونِ',
+  'همی':'نشانه استمرار فعل در فارسی کهن (در حالِ ...)',
+  'اندر':'در، درونِ',
+  'بر':'رویِ، به سویِ، نزدِ',
+  'چو':'وقتی که / مانندِ',
+  'چون':'وقتی که / مانندِ',
+  'بنشین':'بنشین و آرام بگیر',
+  'بده':'تقدیم کن، ببخش',
+  'گنج':'ثروت و ارزش درونی',
+  'رنج':'سختی و کوشش',
+  'صبا':'نسیم ملایم صبحگاهی',
+  'بایسته‌ست':'شایسته و ضروری است',
+  'خمار':'حالت پس از مستی؛ یا اشتیاق دوباره به می',
+  'سرمست':'غرق در شادی و مستی عشق',
+  'پرده':'حجاب و مانع؛ یا نغمه و دستگاه موسیقی',
+  'نوا':'آهنگ، نغمه و حال خوش',
+  'بی‌خود':'رها از منیت و خودبینی',
+  'ساربان':'شتربان و راهنمای کاروان',
+  'کارام':'که آرامِ (آرامشِ من)',
+  'دلستان':'معشوق دلربا',
+  'مهجور':'دورمانده و جداافتاده',
+  'رنجور':'آزرده‌حال و بیمارِ غم',
+  'وداع':'خداحافظی و بدرود',
+  'قراران':'آرامش‌ها و قرارهای دل',
+  'خرم':'شاد، خوش و سرسبز',
+  'غنیمت':'فرصت ارزشمند و مغتنم',
+  'دم':'نفس، لحظه و زمان',
+  'مگر':'شاید، مگر اینکه',
+  'سور':'جشن، شادی و سرور',
+  'منصور':'پیروز و یاری‌شده',
+  'نفیر':'فریاد و ناله بلند',
+  'ملک':'فرشته',
+  'نافه':'کیسه مشک آهو؛ نماد بوی خوش',
+  'صلاح':'درستی، مصلحت و سازگاری',
+  'ناب':'خالص، دست‌نخورده و ناب',
+  'نیستان':'نیزار؛ در شعر مولانا نماد عالم معنا و اصل وجود انسان',
+  'حکایت':'سرگذشت، داستان و روایت',
+  'زیادت':'افزونی، بیشتر شدن',
+  'کام':'آرزو، مراد و خواسته دل',
+  'جوشی بنه':'هیجان و شوری برپا کن',
+  'عزم':'اراده، قصد و آهنگ',
+  'تماشا':'نگریستن و سیر در زیبایی',
+  'ساقیا':'ای ساقی (بخشنده شراب عشق)',
+  'کاسا':'جام شراب (عربی: کاس)',
+  'ناولها':'آن را بگردان و به دست بده (عربی)',
+  'مشکین':'سیاه و خوشبو مانند مشک',
+  'تاب':'پیچ و شکن مو؛ یا طاقت و توان',
+  'بگرفت':'گرفت، ملول و دلتنگ شد',
+  'خراب':'مست و بی‌خود از عشق؛ ویران از تعلقات دنیایی',
+  'ره':'راه، مسیر',
+  'خال هندو':'خال سیاه و زیبای چهره',
+  'می باقی':'شراب جاودانه و همیشگی',
+  'جنت':'بهشت',
+  'گلگشت':'تفرجگاه سرسبز و پرگل',
+  'مصلا':'نام تفرجگاهی خوش‌آب‌وهوا در شیراز',
+  'رکن‌آباد':'نام جویبار و تفرجگاهی معروف در شیراز',
+  'مسیحا نفس':'دارای نفس حیات‌بخش مانند حضرت مسیح',
+  'انفاس':'جمعِ نفس؛ دم‌ها و نفس‌ها',
+  'فریادرس':'کسی که به داد و فریاد درماندگان می‌رسد',
+  'حریف':'هم‌پیاله، هم‌نبرد و هم‌صحبت',
+  'گزیند':'انتخاب کند، برگزیند',
+  'صداع':'دردسر، مزاحمت و سر و صدا',
+  'تن مزن':'ساکت و بی‌تفاوت نمان',
+  'مرغ جان':'پرنده روح و جان',
+  'بدم':'بودم (صورت کهن فعل «بودم»)',
+  'دولت':'بخت، اقبال، سعادت و شکوه',
+  'پاینده':'جاودان، ماندگار و همیشگی',
+  'خیره':'شگفت‌زده و حیران',
+  'بحر و بر':'دریا و خشکی',
+  'فارغ':'آسوده، بی‌خبر و رها',
+  'در شدم':'وارد شدم، فرو رفتم (صورت کهن «درآمدن/درشدن»)',
+  'شمر':'بشمار، حساب کن',
+  'دم عیسی':'نفس حیات‌بخش حضرت عیسی که مردگان را زنده می‌کرد',
+  'بگرییم':'گریه کنیم',
+  'خیزد':'برمی‌خیزد، بلند می‌شود',
+  'تمنا':'آرزو و خواهش',
+  'خم زلف':'پیچ و تاب گیسوی معشوق',
+  'شاهد':'معشوق زیبا و حاضر در مجلس',
+  'حافظا':'ای حافظ',
+  'سعدیا':'ای سعدی',
+  'شمس':'خورشید؛ و نام شمس تبریزی مراد مولانا',
+  'تبریز':'شهر تبریز، زادگاه شمس',
+  'قلندر':'درویش وارسته و بی‌قید به ظواهر',
+  'محتسب':'مامور نظارت بر اجرای احکام ظاهری',
+  'واعظ':'پندگو و سخنران مذهبی',
+  'سبو':'کوزه شراب یا آب',
+  'قدح':'پیاله و جام بزرگ',
+  'پیمانه':'جام شراب؛ اندازه',
+  'جرعه':'یک بار نوشیدن از جام',
+  'مستی':'سرمستی و بی‌خودی از عشق',
+  'هشیار':'آگاه و به خود آمده',
+  'غافل':'بی‌خبر',
+  'عاقبت':'سرانجام',
+  'تقدیر':'سرنوشت',
+  'قضا':'حکم و سرنوشت الهی',
+  'قدر':'اندازه و سرنوشت',
+  'بخت':'اقبال و سرنوشت',
+  'طالع':'بخت و ستاره بخت',
+  'کوکب':'ستاره',
+  'اختر':'ستاره',
+  'سپهر':'آسمان و روزگار',
+  'گردون':'آسمان و چرخ فلک',
+  'گیتی':'جهان و دنیا',
+  'کیهان':'جهان هستی',
+  'خاکسار':'فروتن و افتاده',
+  'درویش':'انسان بی‌نیاز و وارسته',
+  'گدا':'نیازمند؛ در عرفان به معنای نیازمندِ درگاه حق',
+  'سلطان':'پادشاه',
+  'خسرو':'پادشاه بزرگ',
+  'شه':'شاه',
+  'شهریار':'پادشاه',
+  'کوی':'محله و کوچه معشوق',
+  'برزن':'محله و کوچه',
+  'بام':'پشت‌بام',
+  'آستان':'درگاه و ورودی خانه معشوق',
+  'حریم':'جایگاه مقدس و امن',
+  'خلوت':'گوشه تنهایی و راز و نیاز',
+  'محفل':'مجلس و جمع دوستان',
+  'بزم':'مجلس شادی و مهمانی',
+  'رزم':'جنگ و نبرد',
+  'تیر':'پیکان؛ یا نگاه نافذ معشوق',
+  'کمان':'ابروی خمیده معشوق یا ابزار تیراندازی',
+  'شمشیر':'تیغ',
+  'خنجر':'دشنه',
+  'سپر':'وسیله دفاع',
+  'زره':'پوشش جنگی',
+  'کمند':'طناب بلند؛ استعاره از گیسوی بلند معشوق',
+  'دام':'تله',
+  'دانه':'خوراک پرنده؛ خال چهره معشوق',
+  'صید':'شکار',
+  'صیاد':'شکارچی',
+  'عاشق':'دلباخته',
+  'معشوق':'دلبر و محبوب',
+  'مجنون':'دیوانه عشق',
+  'لیلی':'نام معشوقه مشهور در ادبیات',
+  'شیرین':'معشوقه خسرو و فرهاد',
+  'فرهاد':'عاشق کوه‌کنِ شیرین',
+  'یوسف':'نماد نهایت زیبایی و پاکی',
+  'زلیخا':'دلباخته یوسف',
+  'خضر':'پیامبری که به آب حیات دست یافت و راهنمای گمشدگان است',
+  'آب حیات':'چشمه زندگی جاودان',
+  'ظلمات':'تاریکی‌ها',
+  'سکندر':'اسکندر مقدونی که در جستجوی آب حیات بود',
+  'جمشید':'پادشاه افسانه‌ای ایران با جام جهان‌نما',
+  'جام جم':'جام جهان‌نمای جمشید؛ نماد دل عارف',
+  'قارون':'نماد ثروت فراوان و دلبستگی به مال',
+  'حاتم':'حاتم طایی، نماد بخشندگی و سخاوت',
+  'رستم':'پهلوان بزرگ شاهنامه',
+  'سیمرغ':'پرنده افسانه‌ای و نماد حقیقت در عرفان',
+  'قاف':'کوه افسانه‌ای محل زندگی سیمرغ',
+  'عنقا':'سیمرغ، پرنده افسانه‌ای بلندپرواز',
+  'هدهد':'پرنده راهنما در منطق‌الطیر عطار',
+  'طوطی':'پرنده سخنگو؛ نماد روح زندانی در قفس تن',
+  'قفس':'نماد جسم و دنیای مادی',
+  'بال':'پر و توان پرواز',
+  'آشیان':'لانه، جایگاه اصلی روح',
+  'گلشن':'باغ پرگل',
+  'گلزار':'باغ گل',
+  'چمن':'سبزه‌زار',
+  'لاله':'گل سرخ دشت؛ نماد دل داغدار عاشق',
+  'نرگس':'گل نرگس؛ استعاره از چشم خمار معشوق',
+  'سنبل':'گلی خوشبو و مجعد؛ استعاره از زلف معشوق',
+  'سرو':'درخت راست‌قامت و همیشه سبز؛ استعاره از قد معشوق',
+  'شمشاد':'درخت خوش‌قامت؛ استعاره از اندام موزون',
+  'ارغوان':'درختی با شکوفه‌های سرخ‌رنگ',
+  'بنفشه':'گلی کبود و سربه‌زیر',
+  'نسیم':'باد ملایم',
+  'باد صبا':'نسیم خوش‌خبر صبحگاهی',
+  'ابر':'نماد بخشندگی و گریه عاشق',
+  'باران':'رحمت الهی و اشک عاشق',
+  'سیلاب':'سیل خروشان',
+  'دریا':'نماد بی‌کرانگی و حقیقت',
+  'قطره':'نماد وجود فردی انسان',
+  'گوهر':'مروارید و جواهر گرانبها',
+  'صدف':'پوشش مروارید',
+  'لعل':'سنگ قیمتی سرخ‌رنگ؛ استعاره از لب معشوق',
+  'یاقوت':'سنگ قیمتی سرخ',
+  'فیروزه':'سنگ قیمتی آبی‌رنگ',
+  'زر':'طلا',
+  'سیم':'نقره',
+  'مس':'فلز مس؛ نماد وجود ناخالص پیش از کیمیای عشق',
+  'کیمیا':'اکسیر تبدیل مس به طلا؛ نماد عشق تحول‌آفرین',
+  'اکسیر':'ماده شگفت‌انگیز و شفابخش',
+  'توتیا':'سرمه چشم؛ چیزی بسیار ارزشمند',
+  'سرمه':'گرد سیاه برای زیبایی و روشنایی چشم',
+  'آیینه':'نماد دل صاف و بی‌غبار',
+  'زنگار':'زنگ و تیرگی روی آیینه یا فلز',
+  'صیقل':'جلا دادن و پاک کردن آیینه دل',
+  'شمع':'نماد معشوق نورانی و سوزان',
+  'پروانه':'نماد عاشق فداکار که گرد شمع می‌سوزد',
+  'سوختن':'فنا شدن در عشق',
+  'سوز':'حرارت و درد عشق',
+  'گداز':'ذوب شدن از شدت عشق',
+  'ناله':'فریاد و زاری عاشقانه',
+  'فغان':'ناله و فریاد از درد دوری',
+  'آه':'نفس سرد و سوزان از دلتنگی',
+  'اشک':'سرشک و گریه',
+  'سرشک':'قطره اشک',
+  'مژگان':'مژه‌ها',
+  'ابرو':'کمان ابرو',
+  'عارض':'چهره و گونه',
+  'جبین':'پیشانی',
+  'لب':'لعل لب معشوق',
+  'دهان':'دهان کوچک معشوق',
+  'قد':'قامت',
+  'قامت':'قد و بالا',
+  'میان':'کمر باریک',
+  'کنار':'آغوش؛ یا حاشیه',
+  'بر و دوش':'سینه و شانه',
+  'دل':'قلب، مرکز عشق و ادراک',
+  'دیده':'چشم',
+  'بصر':'چشم و بینایی',
+  'گوش':'شنوایی',
+  'هوش':'عقل و ادراک',
+  'خرد':'عقل و دانایی',
+  'عقل':'اندیشه و حسابگری',
+  'جنون':'دیوانگی و شیدایی عشق',
+  'شیدا':'شیفته و دیوانه عشق',
+  'واله':'حیران و سرگشته از عشق',
+  'حیران':'سرگشته و شگفت‌زده',
+  'سرگشته':'حیران و آواره',
+  'آواره':'بی‌خانمان و سرگردان',
+  'مسکین':'بیچاره و نیازمند',
+  'بیچاره':'درمانده',
+  'خسته':'زخمی و آزرده (در فارسی کهن «خسته» به معنی زخمی بوده است)',
+  'افگار':'زخمی و مجروح',
+  'دل‌افگار':'دل‌زخمی و آزرده',
+  'غمگین':'اندوهگین',
+  'شادمان':'خوشحال',
+  'خرسند':'راضی و خوشحال',
+  'کامران':'موفق و به آرزو رسیده',
+  'نامور':'مشهور و خوش‌نام',
+  'گمنام':'بی‌نام و نشان',
+  'رسوا':'آشکارشده در عشق و بی‌اعتنا به آبروی ظاهری',
+  'ننگ':'بدنامی',
+  'نام':'شهرت و آبرو',
+  'نشان':'علامت و اثر',
+  'بی‌نشان':'فراتر از نشانی و توصیف',
+  'نهان':'پنهان',
+  'عیان':'آشکار',
+  'پیدا':'آشکار',
+  'راز':'سرّ و حقیقت پنهان',
+  'نیاز':'اشتیاق و درخواست عاشقانه',
+  'ناز':'استغنا و دلبری معشوق',
+  'عشوه':'ناز و دلبری',
+  'وفا':'پایبندی به پیمان عشق',
+  'جفا':'ستم و بی‌مهری',
+  'ستم':'ظلم و بی‌مهری',
+  'مدارا':'نرمی و سازگاری',
+  'انصاف':'عدالت و دادگری',
+  'داد':'عدالت و فریادرسی',
+  'بیداد':'ظلم و ستم',
+  'پیمان':'عهد و قرار',
+  'عهد':'پیمان و روزگار',
+  'سوگند':'قسم',
+  'مژده':'خبر خوش',
+  'بشارت':'مژده و خبر خوش',
+  'پیام':'پیغام',
+  'قاصد':'پیام‌آور',
+  'پیک':'پیام‌آور تندرو',
+  'کاروان':'قافله مسافران',
+  'قافله':'کاروان',
+  'منزل':'توقفگاه در سفر؛ مرحله سلوک',
+  'رهرو':'مسافر راه حقیقت',
+  'سالک':'رهرو راه عرفان',
+  'سلوک':'طی کردن مراحل عرفانی',
+  'طریقت':'راه و روش عرفانی',
+  'حقیقت':'اصل و باطن هستی',
+  'شریعت':'احکام و قوانین ظاهری دین',
+  'معرفت':'شناخت درونی و شهودی',
+  'شهود':'دیدن حقیقت با چشم دل',
+  'فنا':'محو شدن منیت در برابر معشوق',
+  'بقا':'زندگی جاودان پس از فنا',
+  'تجلی':'آشکار شدن نور معشوق',
+  'انوار':'جمعِ نور؛ روشنایی‌ها',
+  'اسرار':'جمعِ سرّ؛ رازها',
+  'اطوار':'جمعِ طور؛ حالت‌ها و رفتارها',
+  'اغیار':'جمعِ غیر؛ بیگانگان و رقیبان',
+  'رقیب':'نگهبان معشوق یا مدعی عشق',
+  'مدعی':'کسی که ادعای دروغین عشق یا دانایی دارد',
+  'حاسد':'حسود',
+  'نیکو':'خوب و زیبا',
+  'نکو':'خوب و زیبا',
+  'بسی':'بسیار',
+  'بس':'بسیار، فراوان؛ کافی',
+  'اندک':'کم',
+  'فزون':'بیشتر، افزون',
+  'کم':'اندک',
+  'بیش':'بیشتر',
+  'پیش':'نزد، مقابل، جلو',
+  'پس':'پشت سر، بعد',
+  'زبر':'بالا',
+  'زیر':'پایین',
+  'اندرون':'درون، داخل',
+  'برون':'بیرون',
+  'هرگز':'هیچ‌گاه',
+  'همواره':'همیشه',
+  'مدام':'همیشه؛ و نیز به معنی شراب',
+  'سحرگاه':'هنگام سپیده‌دم',
+  'شبانگاه':'هنگام شب',
+  'بامداد':'صبح زود',
+  'پگاه':'صبح زود',
+  'بیگاه':'ناوقت، دیرهنگام',
+  'ناگهان':'ناگهانی',
+  'ناگه':'ناگهان',
+  'گه':'گاه، گاهی',
+  'گهی':'گاهی',
+  'باری':'خلاصه، به هر حال',
+  'ایدون':'این‌چنین، اکنون',
+  'اکنون':'الان',
+  'کنون':'اکنون',
+  'همچو':'همچون، مانند',
+  'همچون':'مانند',
+  'سان':'مانند، روش',
+  'گونه':'رنگ، نوع، مانند',
+  'زینسان':'بدین گونه، این‌طور',
+  'بدین':'به این',
+  'بدان':'به آن؛ و نیز فعل امر «بدان»',
+  'کجا':'در شعر کهن گاهی به معنی «که» به کار می‌رود',
+  'چه':'چگونه، چقدر',
+  'چند':'چقدر، تا کی',
+  'چرا':'به چه دلیل',
+  'کی':'چه کسی؛ یا چه زمانی',
+  'کاندر':'که در',
+  'کزو':'که از او',
+  'ازو':'از او',
+  'بدو':'به او',
+  'درو':'در او',
+  'برو':'بر او؛ یا فعل امر «برو»',
+  'مرو':'نرو (فعل نهی کهن)',
+  'مکن':'نکن (فعل نهی کهن)',
+  'مگو':'نگو (فعل نهی کهن)',
+  'مباش':'نباش (فعل نهی کهن)',
+  'مدار':'نگه ندار (فعل نهی کهن)',
+  'مبین':'نبین (فعل نهی کهن)',
+  'مشنو':'نشنو (فعل نهی کهن)',
+  'مده':'نده (فعل نهی کهن)',
+  'بشنو':'گوش کن',
+  'بگشا':'باز کن',
+  'بگشای':'باز کن',
+  'بنما':'نشان بده',
+  'بنمای':'نشان بده',
+  'بفرما':'دستور بده، بگو',
+  'بیا':'بیا',
+  'بشتاب':'عجله کن',
+  'برخیز':'بلند شو',
+  'بگذر':'عبور کن، رها کن',
+  'بپذیر':'قبول کن',
+  'بخوان':'بخوان',
+  'بنویس':'بنویس',
+  'بگریز':'فرار کن',
+  'بپرهیز':'دوری کن',
+  'بیاموز':'یاد بگیر',
+  'بیندیش':'فکر کن',
+  'بنگر':'نگاه کن',
+  'ببین':'تماشا کن'
+};
+
+/* استخراج فقط واژگان کهنِ غیرامروزی با معانی لغت‌نامه دهخدا */
+const DEKHODA_CACHE_KEY = 'vazheh_chin_dehkhoda_v2';
+let dehkhodaCache = {};
+try {
+  dehkhodaCache = JSON.parse(localStorage.getItem(DEKHODA_CACHE_KEY) || '{}') || {};
+} catch (e) {
+  dehkhodaCache = {};
+}
+
+function saveDehkhodaCache() {
+  try {
+    const keys = Object.keys(dehkhodaCache);
+    if (keys.length > 500) {
+      keys.slice(0, keys.length - 500).forEach(k => delete dehkhodaCache[k]);
+    }
+    localStorage.setItem(DEKHODA_CACHE_KEY, JSON.stringify(dehkhodaCache));
+  } catch (e) {}
+}
+
+/* الگوریتم هوشمند امتیازدهی و تشخیص واژگان غیرمعاصر (کهن، ادبی و اصطلاحی) */
+const MODERN_WORDS = new Set([
+  'از','به','در','با','بر','تا','را','که','و','هم','این','آن','او','من','تو','ما','شما','آنها','آن‌ها',
+  'است','هست','بود','شد','شود','شوند','شده','کند','کنند','کرد','کرده','دارد','دارند','داشت','داشتند',
+  'می','می‌کند','می‌شوند','می‌شود','می‌گوید','می‌رود','می‌داند','می‌بینید','می‌خواهم','می‌خواهد',
+  'نیست','نیستند','نبود','نشد','نکند','نکنید','نگفت','نرفت','ندارد','ندارند',
+  'یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه','ده','صد','هزار',
+  'روز','شب','صبح','عصر','امروز','دیروز','فردا','سال','ماه','هفته','وقت','زمان','لحظه',
+  'کار','خانه','شهر','کشور','آب','آتش','باد','خاک','آسمان','زمین','خورشید','ستاره','دریا','کوه','گل','درخت',
+  'دل','جان','روح','چشم','گوش','دست','پا','سر','لب','دهان','زبان','تن','بدن','خون','اشک',
+  'عشق','دوست','یار','غم','شادی','خنده','گریه','امید','آرزو','خواب','بیدار','یاد','فکر','عقل','هوش','خرد',
+  'خوب','بد','زیبا','قشنگ','بزرگ','کوچک','بلند','کوتاه','پاک','روشن','تاریک','سرد','گرم','نرم','سخت','شیرین','تلخ',
+  'پر','خالی','باز','بسته','تازه','کهنه','نو','پیر','جوان','مرد','زن','بچه','کودک','پسر','دختر','مادر','پدر',
+  'راه','مسیر','جاده','سفر','مهمان','میزبان','نامه','پیام','سخن','حرف','شعر','غزل','بیت','واژه','کلمه',
+  'همه','هر','هیچ','بعضی','برخی','خیلی','بسیار','کم','زیاد','فقط','تنها','حتی','اگر','چون','وقتی','پس','پیش',
+  'بالا','پایین','داخل','بیرون','جلو','عقب','کنار','میان','وسط','رو','روی','زیر','پشت','توی','درون',
+  'بیا','برو','بده','بگیر','بگو','ببین','بشنو','بنشین','برخیز','بخوان','بنویس','بکن','بگذار',
+  'خدا','دین','ایمان','نور','صبر','وفا','مهر','محبت','لطف','رحمت','دنیا','جهان','هستی','زندگی','مرگ',
+  'آدم','انسان','مردم','درد','حال','بی','باید','شاید','همین','همان','چیزی','کسی','جایی'
+]);
+
+const MODERN_STEMS = new Set([
+  'کتاب','دفتر','میز','صندلی','اتاق','در','پنجره','دیوار','سقف','کفش','لباس','کلاه','جوراب','کیف','پول',
+  'غذا','نان','برنج','گوشت','مرغ','ماهی','میوه','سیب','انگور','چای','قهوه','شیر','ماست','پنیر','نمک','شکر',
+  'ماشین','قطار','هواپیما','کشتی','دوچرخه','خیابان','کوچه','میدان','بازار','مدرسه','دانشگاه','بیمارستان',
+  'پزشک','دکتر','معلم','استاد','دانشجو','دانش‌آموز','کارگر','مهندس','فروشنده','مشتری','همسایه','فامیل',
+  'خوشحال','ناراحت','عصبانی','خسته','تنها','شروع','پایان','آغاز','ادامه','تغییر','انتخاب','تصمیم','سوال','پاسخ',
+  'جواب','داستان','موضوع','نکته','قانون','حق','حقیقت','واقعیت','مطلب','فرهنگ','هنر','موسیقی','نقاشی','رنگ'
+]);
+
+const ARCHAIC_PREFIX_RE = /^(کز|زین|زان|کان|کاین|وآن|وان|کاندر|اندر|ازو|بدو|درو|کزو|همی|فرا|وا|بر|در)/;
+const ARCHAIC_SUFFIX_RE = /(گه|گاه|وار|آسا|سار|گین|مند|ناک|انه|یاب|گذار|پرور|سوز|ساز|فکن|بند)$/;
+const ARCHAIC_VERB_RE = /^(ب|م|ن)[آا]?[یئ]?[ا-ی]{2,}(م|ی|د|یم|ید|ند|ست|ستم|ستی|ستیم|ستید|ستند)$/;
+const NON_PERSIAN_RE = /[A-Za-z0-9_]/;
+
+function stripModernInflections(word){
+  let w = norm(word);
+  if(!w) return w;
+  // حذف پسوندهای جمع و ضمیر متصل رایج برای بررسی ریشه
+  w = w.replace(/(ها|های|هایی|‌ها|‌های|‌هایی|ات|ین|گان|ان|یی|ی)$/, '');
+  return w || norm(word);
+}
+
+function scoreNonModernWord(token, context = {}){
+  const w = norm(token);
+  if(!w || w.length < 2 || NON_PERSIAN_RE.test(w)) return -100;
+
+  let scoreVal = 0;
+  const stem = stripModernInflections(w);
+
+  // ۱. تطابق مستقیم با فرهنگ واژگان یا کش دهخدا
+  if(LEXICON[w] || (context.cache && context.cache[w])) scoreVal += 55;
+  else if(LEXICON[stem] || (context.cache && context.cache[stem])) scoreVal += 40;
+
+  // ۲. جریمه واژگان روزمره و معاصر
+  if(MODERN_WORDS.has(w) || MODERN_WORDS.has(stem)) scoreVal -= 70;
+  if(MODERN_STEMS.has(w) || MODERN_STEMS.has(stem)) scoreVal -= 45;
+
+  // ۳. نشانه های ساختاری و صرفی فارسی کهن و ادبی
+  if(ARCHAIC_PREFIX_RE.test(w)) scoreVal += 24;
+  if(ARCHAIC_SUFFIX_RE.test(w)) scoreVal += 16;
+  if(/ست$|ستم$|ستی$|ستیم$|ستید$|ستند$/.test(w)) scoreVal += 26; // اسناد کهن مثل «بایسته‌ست»
+  if(/[ءؤئ]/.test(w) && w.length >= 3) scoreVal += 12; // همزه های ادبی/عربی کهن
+  if(w.includes('‌') && !MODERN_WORDS.has(w)) scoreVal += 6; // ترکیبات ادبی با نیم‌فاصله
+
+  // ۴. نقش در بازی فعلی (اگر واژه انتخاب‌شده یا گزینه مرحله باشد اهمیت بیشتری دارد)
+  if(context.isSlotAnswer) scoreVal += 22;
+  if(context.isBankOption) scoreVal += 12;
+
+  // ۵. وزن طول و بسامد در بیت
+  if(w.length >= 4 && w.length <= 12) scoreVal += 8;
+  if(w.length === 2 && !LEXICON[w]) scoreVal -= 18;
+
+  // ۶. اگر واژه در بافت بیت چند بار تکرار شده و جزو حروف اضافه/ربط نباشد
+  if(context.freq && context.freq[w] > 1 && scoreVal > 0) scoreVal += 6;
+
+  return scoreVal;
+}
+
+function isArchivalOrNonModernWord(token, context = {}){
+  return scoreNonModernWord(token, { ...context, cache: dehkhodaCache }) >= 18;
+}
+
+function getAllRoundWords(state){
+  const list = [];
+  const seen = new Set();
+  if(!state) return list;
+  (state.slots || []).forEach(s => {
+    const raw = String(s.answer || '').trim();
+    const nw = norm(raw);
+    if(nw && !seen.has(nw) && isArchivalOrNonModernWord(nw)){
+      seen.add(nw);
+      list.push({ display: raw, normWord: nw });
+    }
+  });
+  (state.bank || []).forEach(ch => {
+    const raw = String(ch.text || '').trim();
+    const nw = norm(raw);
+    if(nw && !seen.has(nw) && isArchivalOrNonModernWord(nw)){
+      seen.add(nw);
+      list.push({ display: raw, normWord: nw });
+    }
+  });
+  return list;
+}
+
+function cleanDehkhodaSnippet(rawText){
+  if(!rawText) return null;
+  let txt = String(rawText)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '«')
+    .replace(/&amp;/g, 'و')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  txt = txt.replace(/^از لغت‌?نامه دهخدا[:\s-]*/i, '').trim();
+  if(!txt || txt.length < 2) return null;
+  if(txt.length > 135){
+    txt = txt.slice(0, 132).replace(/\s+\S*$/, '') + '…';
+  }
+  return txt;
+}
+
+async function queryDehkhodaAPI(word){
+  const w = norm(word);
+  if(!w) return null;
+  if(Object.prototype.hasOwnProperty.call(dehkhodaCache, w)){
+    return dehkhodaCache[w];
+  }
+  if(offlineMode){
+    return null;
+  }
+
+  const endpoints = [
+    `https://api.vajehyab.com/v3/search?q=${encodeURIComponent(w)}&type=dehkhoda`,
+    `https://api.codebazan.ir/dehkhoda/?word=${encodeURIComponent(w)}`
+  ];
+
+  for(const url of endpoints){
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 1600);
+    try{
+      const resp = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if(!resp.ok) continue;
+      const ct = resp.headers.get('content-type') || '';
+      if(ct.includes('application/json')){
+        const data = await resp.json();
+        let candidate = '';
+        if(data?.data?.definition) candidate = data.data.definition;
+        else if(Array.isArray(data?.data?.results) && data.data.results.length){
+          candidate = data.data.results[0].text || data.data.results[0].definition || '';
+        }else if(typeof data?.result === 'string'){
+          candidate = data.result;
+        }
+        const cleaned = cleanDehkhodaSnippet(candidate);
+        if(cleaned){
+          dehkhodaCache[w] = cleaned;
+          saveDehkhodaCache();
+          return cleaned;
+        }
+      }else{
+        const raw = await resp.text();
+        const cleaned = cleanDehkhodaSnippet(raw);
+        if(cleaned && !/خطا|یافت نشد|not found/i.test(cleaned)){
+          dehkhodaCache[w] = cleaned;
+          saveDehkhodaCache();
+          return cleaned;
+        }
+      }
+    }catch(e){
+      clearTimeout(timer);
+    }
+  }
+
+  dehkhodaCache[w] = null;
+  saveDehkhodaCache();
+  return null;
+}
+
+function lookupDehkhodaMeaning(token){
+  const w = norm(token);
+  if(!w) return null;
+  if(dehkhodaCache[w]) return dehkhodaCache[w];
+  if(LEXICON[w]) return LEXICON[w];
+
+  const alt = w.replace(/[‌‏]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+  if(dehkhodaCache[alt]) return dehkhodaCache[alt];
+  if(LEXICON[alt]) return LEXICON[alt];
+
+  if(w.endsWith('ی') && w.length > 3){
+    const stem = w.slice(0, -1);
+    if(dehkhodaCache[stem]) return dehkhodaCache[stem];
+    if(LEXICON[stem]) return LEXICON[stem];
+  }
+  for(const encl of ['ش', 'م', 'ت']){
+    if(w.endsWith(encl) && w.length > 3){
+      const stem = w.slice(0, -1);
+      if(LEXICON[stem]){
+        const who = encl === 'ش' ? 'او' : encl === 'م' ? 'من' : 'تو';
+        return `${LEXICON[stem]} (ضمیر «${who}»)`;
+      }
+    }
+  }
+  if(w.endsWith('ان') && w.length > 4){
+    const sg = w.slice(0, -2);
+    if(dehkhodaCache[sg]) return dehkhodaCache[sg];
+    if(LEXICON[sg]) return `جمع «${sg}»: ${LEXICON[sg]}`;
+  }
+
+  if(w.startsWith('کز') && w.length > 2) return `مخفف «که از ${w.slice(2)}»`;
+  if(w.startsWith('زین') && w.length > 3) return `مخفف «از این ${w.slice(3)}»`;
+  if(w.startsWith('زان') && w.length > 3) return `مخفف «از آن ${w.slice(3)}»`;
+  if(w.startsWith('کان') && w.length > 3) return `مخفف «که آن ${w.slice(3)}»`;
+  if(w.startsWith('کاین') && w.length > 4) return `مخفف «که این ${w.slice(4)}»`;
+  if(/^(وآن|وان)/.test(w) && w.length > 3) return `مخفف «و آن ${w.slice(3)}»`;
+  if(w.startsWith('کاندر') && w.length > 5) return `مخفف «که در ${w.slice(5)}»`;
+  if(w.startsWith('اندر') && w.length > 4) return `درون ${w.slice(4)}`;
+  if(/^همی[‌]?(.+)$/.test(w)) return `در حال ${w.replace(/^همی[‌]?/, '')}`;
+
+  return null;
+}
+
+function extractArchivalCandidates(lines, roundState = null){
+  const line1 = lines[0] || '', line2 = lines[1] || '';
+  const fullText = (line1 + ' ' + line2).trim();
+  const rawTokens = fullText.split(/\s+/).map(norm).filter(Boolean);
+  const freq = {};
+  rawTokens.forEach(t => { freq[t] = (freq[t] || 0) + 1; });
+
+  const slotSet = new Set((roundState?.slots || []).map(s => norm(s.answer)).filter(Boolean));
+  const bankSet = new Set((roundState?.bank || []).map(c => norm(c.text)).filter(Boolean));
+  const optionWords = getAllRoundWords(roundState);
+
+  const candidates = [];
+  const seen = new Set();
+
+  optionWords.forEach(opt => {
+    if(!opt.normWord || seen.has(opt.normWord)) return;
+    const sc = scoreNonModernWord(opt.normWord, {
+      isSlotAnswer: slotSet.has(opt.normWord),
+      isBankOption: bankSet.has(opt.normWord),
+      freq,
+      cache: dehkhodaCache
+    });
+    if(sc < 12) return;
+    seen.add(opt.normWord);
+    candidates.push({ word: opt.display, normWord: opt.normWord, priority: sc + 20 });
+  });
+
+  for(let i = 0; i < rawTokens.length - 1; i++){
+    const wA = rawTokens[i];
+    const wB = rawTokens[i + 1];
+    const bigram = wA + ' ' + wB;
+    if(LEXICON[bigram] && !seen.has(bigram)){
+      seen.add(bigram);
+      candidates.push({ word: bigram, normWord: bigram, priority: 95 });
+    }
+  }
+
+  rawTokens.forEach(w => {
+    if(seen.has(w)) return;
+    const ctx = {
+      isSlotAnswer: slotSet.has(w),
+      isBankOption: bankSet.has(w),
+      freq,
+      cache: dehkhodaCache
+    };
+    const sc = scoreNonModernWord(w, ctx);
+    if(!isArchivalOrNonModernWord(w, ctx)) return;
+    seen.add(w);
+    const priority = sc + (lookupDehkhodaMeaning(w) ? 15 : 0);
+    candidates.push({ word: w, normWord: w, priority });
+  });
+
+  candidates.sort((a, b) => b.priority - a.priority);
+  return candidates.slice(0, 6);
+}
+
+function buildDetailedExplanation(lines, poetKey, roundState = null){
+  const candidates = extractArchivalCandidates(lines, roundState);
+  const notes = [];
+
+  candidates.forEach(item => {
+    const meaning = lookupDehkhodaMeaning(item.word);
+    if(meaning){
+      notes.push(`<b>${item.word}:</b> ${meaning}`);
+    }
+  });
+
+  return { notes };
+}
+
+async function enrichExplanationFromDehkhoda(lines, poetKey, roundState = null){
+  const candidates = extractArchivalCandidates(lines, roundState);
+  if(!candidates.length) return { notes: [] };
+
+  await Promise.all(candidates.map(c => queryDehkhodaAPI(c.word)));
+  return buildDetailedExplanation(lines, poetKey, roundState);
+}
+
+const OFFLINE_POEMS = [
+  {
+    id: 'off-moulavi-1',
+    poetKey: 'moulavi',
+    title: 'غزل شماره ۱',
+    fullUrl: '/moulavi/shams/ghazalsh/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'ای یوسف خوش‌نام ما خوش می‌روی بر بام ما' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'ای در شکست ما بگو ای در زیادت کام ما' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'ای نور ما ای سور ما ای دولت منصور ما' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'جوشی بنه در شور ما تا می زند انگور ما' }
+    ]
+  },
+  {
+    id: 'off-moulavi-2',
+    poetKey: 'moulavi',
+    title: 'غزل شماره ۲',
+    fullUrl: '/moulavi/shams/ghazalsh/sh2',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'بشنو از نی چون حکایت می‌کند' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'وز جدایی‌ها شکایت می‌کند' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'از نیستان تا مرا ببریده‌اند' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'در نفیرم مرد و زن نالیده‌اند' }
+    ]
+  },
+  {
+    id: 'off-moulavi-3',
+    poetKey: 'moulavi',
+    title: 'غزل شماره ۳',
+    fullUrl: '/moulavi/shams/ghazalsh/sh3',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'هر نفس آواز عشق می‌رسد از چپ و راست' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'ما به فلک می‌رویم عزم تماشا که راست' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'ما ز فلک بوده‌ایم یار ملک بوده‌ایم' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'باز همان جا رویم جمله که آن شهر ماست' }
+    ]
+  },
+  {
+    id: 'off-hafez-1',
+    poetKey: 'hafez',
+    title: 'غزل شماره ۱',
+    fullUrl: '/hafez/ghazal/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'الا یا ایها الساقی ادر کاسا و ناولها' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'که عشق آسان نمود اول ولی افتاد مشکل‌ها' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'به بوی نافه‌ای کاخر صبا زان طره بگشاید' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'ز تاب جعد مشکینش چه خون افتاد در دل‌ها' }
+    ]
+  },
+  {
+    id: 'off-hafez-2',
+    poetKey: 'hafez',
+    title: 'غزل شماره ۲',
+    fullUrl: '/hafez/ghazal/sh2',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'صلاح کار کجا و من خراب کجا' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'ببین تفاوت ره کز کجاست تا به کجا' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'دلم ز صومعه بگرفت و خرقه سالوس' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'کجاست دیر مغان و شراب ناب کجا' }
+    ]
+  },
+  {
+    id: 'off-hafez-3',
+    poetKey: 'hafez',
+    title: 'غزل شماره ۳',
+    fullUrl: '/hafez/ghazal/sh3',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'اگر آن ترک شیرازی به دست آرد دل ما را' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'به خال هندویش بخشم سمرقند و بخارا را' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'بده ساقی می باقی که در جنت نخواهی یافت' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'کنار آب رکن‌آباد و گلگشت مصلا را' }
+    ]
+  },
+  {
+    id: 'off-saadi-1',
+    poetKey: 'saadi',
+    title: 'غزل شماره ۱',
+    fullUrl: '/saadi/divan/ghazals/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'ای ساربان آهسته ران کارام جانم می‌رود' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'وآن دل که با خود داشتم با دلستانم می‌رود' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'من مانده‌ام مهجور از او بیچاره و رنجور از او' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'گویی که نیشی دور از او در استخوانم می‌رود' }
+    ]
+  },
+  {
+    id: 'off-saadi-2',
+    poetKey: 'saadi',
+    title: 'غزل شماره ۲',
+    fullUrl: '/saadi/divan/ghazals/sh2',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'بگذار تا بگرییم چون ابر در بهاران' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'کز سنگ ناله خیزد روز وداع یاران' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'با این همه تمنا در دل شکسته‌ام را' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'بازآ که در خم زلف تو خوش کنم قراران' }
+    ]
+  },
+  {
+    id: 'off-moulavi-4',
+    poetKey: 'moulavi',
+    title: 'غزل شماره ۴',
+    fullUrl: '/moulavi/shams/ghazalsh/sh4',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'حریف جنگ گزیند تو هم درآ در جنگ' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'چو سگ صداع دهد تن مزن برآور سنگ' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'بیا که نوبت عشق است و وقت شادی و شور' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'که مرغ جان به هوای تو شد سبک‌تر و تنگ' }
+    ]
+  },
+  {
+    id: 'off-moulavi-5',
+    poetKey: 'moulavi',
+    title: 'غزل شماره ۵',
+    fullUrl: '/moulavi/shams/ghazalsh/sh5',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'مرده بدم زنده شدم گریه بدم خنده شدم' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'دولت عشق آمد و من دولت پاینده شدم' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'دید مرا عقل که شد عشق به دریای وجود' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'خیره شد و گفت که من زین همه شرمنده شدم' }
+    ]
+  },
+  {
+    id: 'off-hafez-4',
+    poetKey: 'hafez',
+    title: 'غزل شماره ۴',
+    fullUrl: '/hafez/ghazal/sh4',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'مژده ای دل که مسیحا نفسی می‌آید' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'که ز انفاس خوشش بوی کسی می‌آید' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'از غم هجر مکن ناله و فریاد که دوش' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'زده‌ام فالی و فریادرسی می‌آید' }
+    ]
+  },
+  {
+    id: 'off-saadi-4',
+    poetKey: 'saadi',
+    title: 'غزل شماره ۴',
+    fullUrl: '/saadi/divan/ghazals/sh4',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'تا خبر از تو یافتم از خود بی‌خبر شدم' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'وز اثر خیال تو غرق به بحر و بر شدم' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'هر که به خواب خوش رود از غم عشق فارغ است' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'من به امید روی تو از همه خواب در شدم' }
+    ]
+  },
+  {
+    id: 'off-saadi-3',
+    poetKey: 'saadi',
+    title: 'غزل شماره ۳',
+    fullUrl: '/saadi/divan/ghazals/sh3',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'به جهان خرم از آنم که جهان خرم از اوست' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'عاشقم بر همه عالم که همه عالم از اوست' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'به غنیمت شمر ای دوست دم عیسی صبح' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'تا دل مرده مگر زنده شود کاین دم از اوست' }
+    ]
+  }
+];
+
+let poetPools={};
+let offlinePoemsCache=JSON.parse(localStorage.getItem('beit_offline_poems_v1')||'[]');
+let offlineMode=false;
+let selectedPoet='all', blankCount=3, score=0, streak=0, round=0, elapsed=0;
+let bestScore=Number(localStorage.getItem('vazheh_chin_best')||0);
+let used=new Set(), usedCouplets=new Set(), current=null, busy=false, activeSlot=0, checked=false;
+
+setInterval(()=>{
+  if(!$('gameArea').classList.contains('hidden') && !checked){
+    elapsed++;
+    $('timerEl').textContent=fa(elapsed);
+  }
+},1000);
+
+function getAllOfflinePoems(){
+  const merged=[...OFFLINE_POEMS, ...offlinePoemsCache];
+  const seen=new Set();
+  return merged.filter(p=>{
+    const key=p.poetKey+':'+(p.id||p.Id||p.title||p.Title);
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function savePoemToOfflineCache(poemObj, poetKey){
+  try{
+    const normalized={
+      id: poemObj.Id || poemObj.FullUrl,
+      poetKey,
+      title: poemObj.Title || 'غزل',
+      fullUrl: poemObj.FullUrl || '',
+      verses: (poemObj.Verses||[]).map(v=>({CoupletIndex:v.CoupletIndex,VOrder:v.VOrder,Text:v.Text}))
+    };
+    if(!normalized.verses.length)return;
+    offlinePoemsCache.push(normalized);
+    if(offlinePoemsCache.length>120)offlinePoemsCache.shift();
+    localStorage.setItem('beit_offline_poems_v1', JSON.stringify(offlinePoemsCache));
+  }catch(e){}
+}
+
+function updateHud(){
+  if(score>bestScore){
+    bestScore=score;
+    try{localStorage.setItem('vazheh_chin_best',String(bestScore))}catch(e){}
+  }
+  $('streakEl').textContent=fa(streak);
+  $('scoreEl').textContent=fa(score);
+  if($('bestEl'))$('bestEl').textContent=fa(bestScore);
+  $('roundEl').textContent=fa(round)+'/۱۰';
+  $('timerEl').textContent=fa(elapsed);
+}
+
+/* تضمین اینکه ابیات از یک غزل معتبر و به ترتیب درست مصراع اول و دوم هستند */
+function orderedCoupletsFromPoem(poem){
+  const rawVerses=(poem.Verses||poem.verses||[])
+    .filter(v=>v && typeof v.Text==='string' && v.Text.trim().length>0);
+
+  const byCouplet=new Map();
+  rawVerses.forEach((v,idx)=>{
+    const cIdx=(v.CoupletIndex!=null && !Number.isNaN(Number(v.CoupletIndex)))
+      ? Number(v.CoupletIndex)
+      : Math.floor(idx/2);
+    if(!byCouplet.has(cIdx))byCouplet.set(cIdx,[]);
+    byCouplet.get(cIdx).push({...v, _origIdx:idx});
+  });
+
+  const couplets=[];
+  for(const [cIdx, verses] of [...byCouplet.entries()].sort((a,b)=>a[0]-b[0])){
+    const ordered=verses.slice().sort((a,b)=>{
+      const pa=(a.Position!=null)?Number(a.Position):(a.VOrder!=null)?Number(a.VOrder):a._origIdx;
+      const pb=(b.Position!=null)?Number(b.Position):(b.VOrder!=null)?Number(b.VOrder):b._origIdx;
+      return pa-pb;
+    });
+
+    if(ordered.length>=2){
+      const l1=String(ordered[0].Text).trim();
+      const l2=String(ordered[1].Text).trim();
+      if(norm(l1) && norm(l2) && norm(l1)!==norm(l2) && l1.split(/\s+/).length>=3 && l2.split(/\s+/).length>=3){
+        couplets.push({cIdx, lines:[l1, l2]});
+      }
+    }
+  }
+  return couplets;
+}
+
+function renderHemistich(lineIndex, containerEl){
+  containerEl.innerHTML='';
+  const words=current.lines[lineIndex].trim().split(/\s+/);
+  words.forEach((word,wi)=>{
+    const slotIdx=current.slots.findIndex(s=>s.li===lineIndex && s.wi===wi);
+    if(slotIdx===-1){
+      const span=document.createElement('span');
+      span.className='word-pill';
+      span.textContent=word;
+      containerEl.appendChild(span);
+    }else{
+      const wrap=document.createElement('span');
+      wrap.style.display='inline-flex';
+      wrap.style.alignItems='center';
+      wrap.style.gap='4px';
+
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='blank-pill';
+      const placed=current.placed[slotIdx];
+      if(!checked && slotIdx===activeSlot)btn.classList.add('is-active');
+      if(placed){
+        btn.textContent=placed.text;
+        btn.classList.add('is-filled');
+      }else{
+        btn.textContent='···';
+      }
+
+      if(checked){
+        const isRight=placed && norm(placed.text)===norm(current.slots[slotIdx].answer);
+        btn.classList.add(isRight?'is-ok':'is-err');
+        if(!isRight){
+          const ansBadge=document.createElement('span');
+          ansBadge.className='correct-badge';
+          ansBadge.textContent=current.slots[slotIdx].answer;
+          wrap.appendChild(btn);
+          wrap.appendChild(ansBadge);
+          containerEl.appendChild(wrap);
+          return;
+        }
+      }else{
+        btn.onclick=()=>{
+          if(current.placed[slotIdx]){
+            current.placed[slotIdx]=null;
+          }
+          activeSlot=slotIdx;
+          renderBoard();
+        };
+      }
+      wrap.appendChild(btn);
+      containerEl.appendChild(wrap);
+    }
+  });
+}
+
+function renderChoices(){
+  $('choiceGrid').innerHTML='';
+  current.bank.forEach((chip)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='choice-btn';
+    btn.textContent=chip.text;
+    const isPlaced=current.placed.some(p=>p && p.chipId===chip.id);
+    if(isPlaced)btn.classList.add('is-used');
+    if(checked)btn.disabled=true;
+    btn.onclick=()=>{
+      if(checked || isPlaced)return;
+      let target=activeSlot;
+      if(current.placed[target]){
+        target=current.placed.findIndex(p=>!p);
+      }
+      if(target===-1)return;
+      current.placed[target]={chipId:chip.id,text:chip.text};
+      const nextEmpty=current.placed.findIndex((p,i)=>!p && i!==target);
+      if(nextEmpty!==-1)activeSlot=nextEmpty;
+      renderBoard();
+    };
+    $('choiceGrid').appendChild(btn);
+  });
+}
+
+function renderBoard(){
+  renderHemistich(0,$('line1Row'));
+  renderHemistich(1,$('line2Row'));
+  renderChoices();
+}
+
+async function fetchPoetCatalog(poetKey){
+  if(poetPools[poetKey]?.length)return poetPools[poetKey];
+  const cfg=SOURCES[poetKey];
+  for(const path of cfg.paths){
+    try{
+      const cat=await get(BASE+path);
+      if(Array.isArray(cat.Poems)&&cat.Poems.length){
+        poetPools[poetKey]=cat.Poems;
+        return cat.Poems;
+      }
+    }catch(e){}
+  }
+  poetPools[poetKey]=[];
+  return [];
+}
+
+async function ensureCatalogs(){
+  if(offlineMode)return getAllOfflinePoems();
+  const keys=selectedPoet==='all'?['moulavi','hafez','saadi']:[selectedPoet];
+  await Promise.all(keys.map(fetchPoetCatalog));
+  return Object.entries(poetPools).flatMap(([k,v])=>v.map(x=>({...x,_poetKey:k})));
+}
+
+async function loadRound(){
+  if(busy)return;
+  busy=true;
+  checked=false;
+  elapsed=0;
+  $('checkBtn').disabled=false;
+  $('hintBtn').disabled=false;
+  $('clearBtn').disabled=false;
+  $('nextBtn').textContent='بعدی ←';
+  $('resultCard').style.display='none';
+  $('gameArea').classList.add('hidden');
+  $('statusBox').classList.remove('hidden');
+  $('statusBox').textContent='در حال انتخاب بیت از یک غزل…';
+
+  let poem,couplets,poetKey;
+  if(offlineMode){
+    const allOff=getAllOfflinePoems();
+    const filtered=selectedPoet==='all'?allOff:allOff.filter(x=>x.poetKey===selectedPoet);
+    const poolList=filtered.length?filtered:allOff;
+    const avail=poolList.filter(x=>!used.has('off:'+x.id));
+    const chosenPoem=shuffle(avail.length?avail:poolList)[0];
+    poem={Title:chosenPoem.title,FullUrl:chosenPoem.fullUrl,Verses:chosenPoem.verses};
+    couplets=orderedCoupletsFromPoem(poem);
+    poetKey=chosenPoem.poetKey;
+    used.add('off:'+chosenPoem.id);
+  }else{
+    try{
+      const catalog=await ensureCatalogs();
+      for(let attempt=0;attempt<15;attempt++){
+        const avail=catalog.filter(x=>!used.has(x._poetKey+':'+x.Id));
+        const item=shuffle(avail.length?avail:catalog)[0];
+        if(!item)break;
+        const p=await get(BASE+'poets/'+String(item.FullUrl||'').replace(/^\//,'')+'.json');
+        const cc=orderedCoupletsFromPoem(p);
+        if(cc.length){
+          poem=p;couplets=cc;poetKey=item._poetKey;
+          used.add(item._poetKey+':'+item.Id);
+          savePoemToOfflineCache(p,poetKey);
+          break;
+        }
+      }
+    }catch(e){
+      offlineMode=true;
+      $('modeBtn').textContent='آفلاین';
+      busy=false;
+      return loadRound();
+    }
+  }
+
+  if(!poem || !couplets || !couplets.length){
+    busy=false;
+    $('statusBox').textContent='بیت معتبری یافت نشد؛ دوباره تلاش کنید.';
+    return;
+  }
+
+  const poemKeyId=poetKey+':'+(poem.FullUrl||poem.Title||'');
+  let availCouplets=couplets.filter(c=>!usedCouplets.has(poemKeyId+'#'+c.cIdx));
+  if(!availCouplets.length){
+    // اگر همه بیت‌های این غزل استفاده شدند، کش بیت‌های آن را تازه می‌کنیم
+    couplets.forEach(c=>usedCouplets.delete(poemKeyId+'#'+c.cIdx));
+    availCouplets=couplets;
+  }
+  const pickedCouplet=shuffle(availCouplets)[0];
+  usedCouplets.add(poemKeyId+'#'+pickedCouplet.cIdx);
+  const lines=pickedCouplet.lines;
+  const candidates=[];
+  lines.forEach((line,li)=>{
+    line.split(/\s+/).forEach((w,wi)=>{
+      const nw=norm(w);
+      if(nw.length>=3 && nw.length<=13){
+        candidates.push({li,wi,answer:w});
+      }
+    });
+  });
+
+  const chosenSlots=shuffle(candidates)
+    .slice(0,Math.min(blankCount,candidates.length))
+    .sort((a,b)=>(a.li-b.li)||(a.wi-b.wi));
+
+  const answerSet=new Set(chosenSlots.map(s=>norm(s.answer)));
+  const extraPool=shuffle((poem.Verses||[]).flatMap(v=>String(v.Text||'').split(/\s+/)))
+    .filter(w=>{
+      const nw=norm(w);
+      return nw.length>=2 && nw.length<=13 && !answerSet.has(nw);
+    });
+
+  const distractors=[];
+  for(const w of extraPool){
+    if(!distractors.some(d=>norm(d)===norm(w))){
+      distractors.push(w);
+      if(distractors.length===Math.min(3,extraPool.length))break;
+    }
+  }
+
+  const bank=shuffle([
+    ...chosenSlots.map((s,i)=>({id:'ans-'+i,text:s.answer})),
+    ...distractors.map((d,i)=>({id:'dis-'+i,text:d}))
+  ]);
+
+  current={
+    poem,
+    poetKey,
+    lines,
+    slots:chosenSlots,
+    placed:new Array(chosenSlots.length).fill(null),
+    bank
+  };
+  activeSlot=0;
+
+  $('poemInfoEl').textContent=(SOURCES[poetKey]?.fullLabel||'غزلیات')+' · '+(poem.Title||'');
+  const cleanUrl=String(poem.FullUrl||'').startsWith('/')?poem.FullUrl:'/'+String(poem.FullUrl||'');
+  $('ganjoorLinkEl').href='https://ganjoor.net'+cleanUrl;
+  updateHud();
+  renderBoard();
+
+  // نمایش معنی واژگان غیرمعاصر (از لغت‌نامه دهخدا) قبل از پر کردن جواب
+  const renderPreNotes=(expObj)=>{
+    if(expObj && expObj.notes && expObj.notes.length){
+      $('resultCard').style.display='block';
+      $('resultCard').innerHTML=`<div class="lex-line">${expObj.notes.join(' · ')}</div>`;
+    }else{
+      $('resultCard').style.display='none';
+      $('resultCard').innerHTML='';
+    }
+  };
+  const roundSnapshot=current;
+  renderPreNotes(buildDetailedExplanation(roundSnapshot.lines,roundSnapshot.poetKey,roundSnapshot));
+  enrichExplanationFromDehkhoda(roundSnapshot.lines,roundSnapshot.poetKey,roundSnapshot).then(fullExp=>{
+    if(current===roundSnapshot && !checked){
+      renderPreNotes(fullExp);
+    }
+  });
+
+  $('statusBox').classList.add('hidden');
+  $('gameArea').classList.remove('hidden');
+  busy=false;
+}
+
+$('checkBtn').onclick=()=>{
+  if(!current || checked)return;
+  checked=true;
+  let allCorrect=true;
+  const wrongAnswers=[];
+
+  current.slots.forEach((slot,i)=>{
+    const p=current.placed[i];
+    if(p && norm(p.text)===norm(slot.answer)){
+      score+=10;
+    }else{
+      allCorrect=false;
+      wrongAnswers.push(slot.answer);
+    }
+  });
+
+  if(allCorrect){
+    streak++;
+    score+=5;
+  }else{
+    streak=0;
+  }
+  round=Math.min(10,round+1);
+  $('checkBtn').disabled=true;
+  $('hintBtn').disabled=true;
+  $('clearBtn').disabled=true;
+  $('nextBtn').textContent=round>=10?'دور جدید ↺':'بعدی ←';
+  updateHud();
+  renderBoard();
+
+  const exp=buildDetailedExplanation(current.lines,current.poetKey,current);
+  const lexBlock=exp.notes.length
+    ? `<div class="lex-line" style="margin-top:4px;padding-top:4px;border-top:1px dashed var(--border)">${exp.notes.join(' · ')}</div>`
+    : '';
+
+  $('resultCard').style.display='block';
+  $('resultCard').innerHTML=
+    `<div class="result-top" style="color:${allCorrect?'var(--ok)':'var(--err)'}">`+
+      `<span>${allCorrect?'عالی! همه واژه‌ها درست بودند.':'واژه‌های درست کنار جایگاه‌ها نمایش داده شدند: '+wrongAnswers.join(' ، ')}</span>`+
+      `<span>+${allCorrect?current.slots.length*10+5:current.slots.filter((s,i)=>current.placed[i]&&norm(current.placed[i].text)===norm(s.answer)).length*10}</span>`+
+    `</div>`+lexBlock;
+};
+
+$('hintBtn').onclick=()=>{
+  if(!current || checked)return;
+  const emptyIdx=current.placed.findIndex((p,i)=>i===activeSlot && !p)!==-1
+    ? activeSlot
+    : current.placed.findIndex(p=>!p);
+  if(emptyIdx===-1)return;
+  const answerText=current.slots[emptyIdx].answer;
+  const chip=current.bank.find(c=>norm(c.text)===norm(answerText) && !current.placed.some(p=>p && p.chipId===c.id));
+  if(!chip)return;
+  current.placed[emptyIdx]={chipId:chip.id,text:chip.text};
+  score=Math.max(0,score-3);
+  updateHud();
+  renderBoard();
+};
+
+$('clearBtn').onclick=()=>{
+  if(!current || checked)return;
+  current.placed=new Array(current.slots.length).fill(null);
+  activeSlot=0;
+  renderBoard();
+};
+
+$('nextBtn').onclick=()=>{
+  if(round>=10){
+    score=0;streak=0;round=0;used.clear();usedCouplets.clear();
+  }
+  loadRound();
+};
+
+$('poetSelect').onchange=(e)=>{
+  selectedPoet=e.target.value;
+  score=0;streak=0;round=0;used.clear();usedCouplets.clear();
+  loadRound();
+};
+
+$('levelSelect').onchange=(e)=>{
+  blankCount=+e.target.value;
+  loadRound();
+};
+
+$('modeBtn').onclick=()=>{
+  offlineMode=!offlineMode;
+  $('modeBtn').textContent=offlineMode?'آفلاین':'آنلاین';
+  used.clear();
+  loadRound();
+};
+
+function updateThemeIcon(){
+  const isDark=document.body.classList.contains('dark');
+  const icon=$('themeIcon');
+  if(!icon)return;
+  icon.innerHTML=isDark
+    ?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+$('themeBtn').onclick=()=>{
+  document.body.classList.toggle('dark');
+  try{localStorage.setItem('vazheh_chin_dark',document.body.classList.contains('dark')?'1':'0')}catch(e){}
+  updateThemeIcon();
+};
+
+try{
+  if(localStorage.getItem('vazheh_chin_dark')==='1'){
+    document.body.classList.add('dark');
+  }
+}catch(e){}
+updateThemeIcon();
+
+
+/* تشخیص داینامیک ابعاد نمایشگر و تنظیم خودکار مقیاس برای جلوگیری از اسکرول */
+function syncDisplayLayout(){
+  const vv = window.visualViewport;
+  const h = vv ? vv.height : window.innerHeight;
+  const w = vv ? vv.width : window.innerWidth;
+  const vhUnit = h * 0.01;
+  document.documentElement.style.setProperty('--vh', vhUnit + 'px');
+
+  // محاسبه مقیاس بر اساس ارتفاع و عرض واقعی نمایشگر
+  let baseScale = 1;
+  if(h < 580 || w < 350){
+    baseScale = 0.76;
+  }else if(h < 680 || w < 385){
+    baseScale = 0.87;
+  }else if(h < 760){
+    baseScale = 0.94;
+  }else{
+    baseScale = 1;
+  }
+
+  document.documentElement.style.setProperty('--scale', String(baseScale));
+
+  // بررسی سرریز عمودی پس از اعمال مقیاس و کاهش تدریجی در صورت نیاز
+  const appEl = document.querySelector('.app');
+  if(!appEl) return;
+  let curScale = baseScale;
+  for(let step = 0; step < 8; step++){
+    if(appEl.scrollHeight <= appEl.clientHeight + 1) break;
+    curScale = Math.max(0.68, +(curScale - 0.03).toFixed(2));
+    document.documentElement.style.setProperty('--scale', String(curScale));
+  }
+}
+
+window.addEventListener('resize', syncDisplayLayout, { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(syncDisplayLayout, 120), { passive: true });
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', syncDisplayLayout, { passive: true });
+  window.visualViewport.addEventListener('scroll', syncDisplayLayout, { passive: true });
+}
+
+syncDisplayLayout();
+updateHud();
+loadRound().then(syncDisplayLayout);
+})();
+</script>
+</body>
+</html>
