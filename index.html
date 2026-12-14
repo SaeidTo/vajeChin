@@ -1352,14 +1352,17 @@ function openOutcomeModal(isWin, earnedPts){
   $('outcomeTitle').style.color = isWin ? 'var(--ok)' : 'var(--err)';
 
   $('outcomeSub').textContent = isWin
-    ? 'اگر بتوانید شاعر را حدس بزنید یک مروارید دریافت می‌کنید.'
+    ? (selectedPoet === 'all'
+        ? 'اگر بتوانید شاعر را حدس بزنید یک مروارید دریافت می‌کنید.'
+        : 'بیت با موفقیت کامل شد؛ می‌توانید به مرحله بعدی بروید.')
     : 'جاهای خالی برای تلاش دوباره حفظ شده‌اند. آیا می‌خواهید دوباره تلاش کنید یا به بیت بعدی بروید؟';
 
+  const canGuessPoet = isWin && selectedPoet === 'all';
   const guessBox=$('poetGuessBox');
   const guessStatus=$('poetGuessStatus');
   if(guessBox){
-    guessBox.classList.toggle('hidden', !isWin);
-    if(isWin){
+    guessBox.classList.toggle('hidden', !canGuessPoet);
+    if(canGuessPoet){
       poetGuessedThisRound=false;
       guessStatus.textContent='';
       guessStatus.style.color='var(--muted)';
