@@ -195,56 +195,58 @@ html,body{
   background:var(--card);
   border:1px solid var(--border);
   border-radius:18px;
-  padding:var(--card-pad) clamp(8px, 2.5vw, 12px);
+  padding:clamp(7px, calc(10px * var(--scale)), 12px) clamp(10px, 3vw, 14px);
   box-shadow:var(--shadow);
-  flex:1 1 auto;
-  min-height:0;
+  flex:0 0 auto;
   display:flex;
   flex-direction:column;
   justify-content:center;
 }
 .hemistich{
   padding:calc(2px * var(--scale)) 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
 .hemistich + .hemistich{
   border-top:1px dashed var(--border);
-  margin-top:calc(3px * var(--scale));
-  padding-top:calc(4px * var(--scale));
+  margin-top:calc(4px * var(--scale));
+  padding-top:calc(5px * var(--scale));
 }
 .hemistich-tag{
-  font-size:clamp(10px, calc(11px * var(--scale)), 11.5px);
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12.5px);
   font-weight:800;
   color:var(--muted);
-  margin-bottom:3px;
+  margin-bottom:calc(5px * var(--scale));
 }
 .tokens-row{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:center;
-  gap:clamp(4px, calc(6px * var(--scale)), 7px);
-  min-height:calc(34px * var(--scale));
+  gap:clamp(5px, calc(7px * var(--scale)), 9px);
+  min-height:calc(40px * var(--scale));
 }
 .word-pill{
   background:var(--pill-bg);
   color:var(--pill-ink);
   border-radius:999px;
-  padding:calc(4px * var(--scale)) clamp(8px, 2.4vw, 12px);
-  font-size:var(--font-word);
-  font-weight:700;
-  line-height:1.25;
+  padding:calc(6px * var(--scale)) clamp(10px, 3vw, 15px);
+  font-size:clamp(13.5px, calc(16px * var(--scale)), 17.5px);
+  font-weight:800;
+  line-height:1.35;
 }
 
 .blank-pill{
-  min-width:clamp(50px, 15vw, 64px);
-  height:var(--blank-h);
-  padding:0 clamp(7px, 2vw, 10px);
+  min-width:clamp(58px, 17vw, 76px);
+  height:clamp(33px, calc(40px * var(--scale)), 44px);
+  padding:0 clamp(9px, 2.5vw, 13px);
   border-radius:999px;
   border:1.5px dashed var(--slot-border);
   background:var(--slot-bg);
   color:var(--ink);
   font-family:inherit;
-  font-size:var(--font-word);
+  font-size:clamp(13.5px, calc(16px * var(--scale)), 17.5px);
   font-weight:800;
   display:inline-flex;
   align-items:center;
@@ -291,41 +293,66 @@ html,body{
   background:var(--card);
   border:1px solid var(--border);
   border-radius:18px;
-  padding:var(--card-pad) clamp(8px, 2.5vw, 12px);
+  padding:clamp(10px, calc(14px * var(--scale)), 18px) clamp(10px, 3vw, 14px);
   box-shadow:var(--shadow);
-  flex-shrink:0;
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
 .bank-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  font-size:clamp(11px, calc(12px * var(--scale)), 12.5px);
+  font-size:clamp(12px, calc(13px * var(--scale)), 14px);
   font-weight:800;
-  margin-bottom:calc(5px * var(--scale));
+  margin-bottom:clamp(8px, calc(12px * var(--scale)), 14px);
 }
 .choice-grid{
   display:flex;
   flex-wrap:wrap;
+  align-items:center;
   justify-content:center;
-  gap:clamp(5px, calc(7px * var(--scale)), 8px);
+  gap:clamp(8px, calc(11px * var(--scale)), 13px);
+  flex:1 1 auto;
+  align-content:center;
 }
 .choice-btn{
   border:0;
   border-radius:999px;
-  min-height:clamp(32px, calc(36px * var(--scale)), 38px);
-  padding:calc(5px * var(--scale)) clamp(10px, 3vw, 15px);
+  min-height:clamp(40px, calc(46px * var(--scale)), 50px);
+  padding:calc(8px * var(--scale)) clamp(15px, 4.2vw, 22px);
   background:linear-gradient(135deg,var(--primary),var(--accent));
   color:#fff;
   font-family:inherit;
-  font-size:var(--font-btn);
+  font-size:clamp(14px, calc(16px * var(--scale)), 17.5px);
   font-weight:800;
   cursor:pointer;
-  box-shadow:0 4px 12px -4px rgba(0,166,147,.36);
+  box-shadow:0 5px 14px -4px rgba(0,166,147,.42);
   transition:.14s;
 }
 .choice-btn:hover:not(:disabled){transform:translateY(-1px)}
 .choice-btn.is-used{opacity:.28;box-shadow:none}
 .choice-btn.is-elim{opacity:.15;text-decoration:line-through;pointer-events:none}
+.choice-btn.is-hint{
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(245,158,11,.38), 0 8px 18px -4px rgba(217,119,6,.55);
+  transform:translateY(-2px) scale(1.04);
+}
+body.dark .choice-btn.is-hint{
+  background:linear-gradient(135deg,#fbbf24,#d97706);
+  color:#061a23;
+  box-shadow:0 0 0 3px rgba(251,191,36,.42), 0 8px 18px -4px rgba(251,191,36,.45);
+}
+.choice-btn.is-hint-dim{
+  background:var(--pill-bg);
+  color:var(--muted);
+  border:1px solid var(--border);
+  box-shadow:none;
+  opacity:.42;
+}
 
 .result-card{
   display:none;
@@ -425,6 +452,299 @@ html,body{
     font-size: 12px;
   }
 }
+
+/* پنجره بازشو نتیجه (صدف و مروارید) */
+.outcome-modal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(4,20,28,.56);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease;
+}
+.outcome-modal.is-open{
+  opacity:1;
+  pointer-events:auto;
+}
+.outcome-sheet{
+  width:100%;
+  max-width:440px;
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:24px;
+  padding:18px 16px 16px;
+  box-shadow:0 24px 54px -14px rgba(0,0,0,.45);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:12px;
+  transform:translateY(14px) scale(.97);
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.outcome-modal.is-open .outcome-sheet{
+  transform:translateY(0) scale(1);
+}
+.logo-oyster-svg{
+  width:24px;
+  height:20px;
+  flex-shrink:0;
+  overflow:visible;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));
+}
+.hud-chip{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:calc(3px * var(--scale)) 7px;
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.hud-label{
+  color:var(--muted);
+  font-size:clamp(9.5px, calc(10.5px * var(--scale)), 11px);
+  font-weight:700;
+}
+.oyster-stage{
+  width:154px;
+  height:112px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border-radius:999px;
+  background:radial-gradient(circle at 50% 55%, rgba(0,166,147,.16), transparent 72%);
+}
+.oyster-svg{
+  width:148px;
+  height:106px;
+  overflow:visible;
+  filter:drop-shadow(0 10px 18px rgba(13,47,58,.24));
+}
+.oyster-top{
+  transform-origin:74px 62px;
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1);
+}
+.outcome-modal.is-win .oyster-top{
+  transform:rotate(-38deg) translate(-3px, -5px);
+}
+.outcome-modal.is-loss .oyster-top{
+  transform:rotate(0deg) translateY(0);
+}
+.pearl-orb{
+  transform-origin:74px 60px;
+  opacity:0;
+  transform:scale(.3) translateY(8px);
+  transition:opacity .35s ease .14s, transform .55s cubic-bezier(.34,1.56,.64,1) .14s;
+}
+.outcome-modal.is-win .pearl-orb{
+  opacity:1;
+  transform:scale(1) translateY(-5px);
+  filter:drop-shadow(0 0 12px rgba(255,255,255,.98)) drop-shadow(0 6px 16px rgba(45,212,191,.55));
+}
+.outcome-modal.is-loss .pearl-orb{
+  opacity:0;
+  transform:scale(.3) translateY(8px);
+  transition:opacity .18s ease, transform .2s ease;
+}
+@keyframes sparklePulse{
+  0%,100%{opacity:.25;transform:scale(.85)}
+  50%{opacity:1;transform:scale(1.15)}
+}
+.pearl-sparkle{
+  opacity:0;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.outcome-modal.is-win .pearl-sparkle{
+  animation:sparklePulse 1.8s ease-in-out infinite;
+}
+.outcome-title{
+  margin:0;
+  font-size:17px;
+  font-weight:900;
+}
+.outcome-sub{
+  margin:0;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.55;
+}
+.couplet-showcase{
+  width:100%;
+  background:var(--slot-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.showcase-line{
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.65;
+}
+.showcase-line + .showcase-line{
+  border-top:1px dashed var(--border);
+  padding-top:8px;
+}
+.showcase-lex{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.55;
+  text-align:right;
+  max-height:76px;
+  overflow-y:auto;
+}
+.modal-link-row{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.modal-poem-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--primary);
+  text-decoration:none;
+  font-size:12.5px;
+  font-weight:800;
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+}
+.modal-poem-link:hover{text-decoration:underline}
+.modal-actions{
+  width:100%;
+  display:flex;
+  gap:8px;
+  justify-content:stretch;
+}
+.modal-actions .act-btn{
+  flex:1;
+}
+.act-retry{
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--border);
+}
+.poet-guess-box{
+  width:100%;
+  background:var(--slot-bg);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.poet-guess-prompt{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.5;
+}
+.poet-guess-opts{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:6px;
+}
+.poet-guess-btn{
+  border:1.5px solid var(--border);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:12px;
+  padding:8px 6px;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.14s;
+}
+.poet-guess-btn:hover:not(:disabled){
+  border-color:var(--primary);
+  background:var(--accent-soft);
+}
+.poet-guess-btn.is-right{
+  background:var(--ok);
+  border-color:var(--ok);
+  color:#fff;
+}
+.poet-guess-btn.is-wrong{
+  background:var(--err-bg);
+  border-color:var(--err);
+  color:var(--err);
+}
+.poet-guess-status{
+  font-size:12px;
+  font-weight:800;
+  min-height:18px;
+}
+
+/* مفهوم بصری: قطره قطره در ذهن تا تبدیل به مروارید */
+.drop-chip{
+  background:linear-gradient(135deg, rgba(14,165,233,.16), rgba(0,166,147,.16));
+  border-color:rgba(14,165,233,.45);
+}
+.pearl-chip{
+  background:linear-gradient(135deg, rgba(254,240,138,.28), rgba(45,212,191,.22));
+  border-color:rgba(217,119,6,.45);
+}
+.mind-pearl-bar{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:calc(4px * var(--scale)) 9px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  box-shadow:0 4px 14px -8px rgba(0,128,128,.22);
+}
+.mind-pearl-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:clamp(9.5px, calc(10.5px * var(--scale)), 11px);
+  font-weight:800;
+  color:var(--muted);
+}
+.mind-pearl-track{
+  width:100%;
+  height:6px;
+  border-radius:999px;
+  background:var(--slot-bg);
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.mind-pearl-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, #0ea5e9, #00a693 58%, #f59e0b);
+  transition:width .38s cubic-bezier(.22,1,.36,1);
+}
+.couplet-card{
+  position:relative;
+  background:radial-gradient(circle at 12% 14%, rgba(14,165,233,.09), transparent 46%), var(--card);
+}
+.bank-card{
+  position:relative;
+  background:radial-gradient(circle at 88% 86%, rgba(251,191,36,.11), transparent 48%), var(--card);
+}
 </style>
 </head>
 <body>
@@ -432,13 +752,47 @@ html,body{
   <div>
     <div class="top-bar" style="flex-direction:column;align-items:stretch;gap:6px">
       <div style="display:flex;align-items:center;justify-content:center">
-        <div class="brand-box" style="width:100%;justify-content:center">✦ واژه چین</div>
+        <div class="brand-box" style="width:100%;justify-content:center">
+          <svg class="logo-oyster-svg" viewBox="0 0 48 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoShellTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#99f6e4"/>
+                <stop offset="48%" stop-color="#2dd4bf"/>
+                <stop offset="100%" stop-color="#0f766e"/>
+              </linearGradient>
+              <linearGradient id="logoShellBot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#115e59"/>
+                <stop offset="100%" stop-color="#083344"/>
+              </linearGradient>
+              <linearGradient id="logoNacre" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+              <radialGradient id="logoPearl" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="58%" stop-color="#f0fdfa"/>
+                <stop offset="100%" stop-color="#a7f3d0"/>
+              </radialGradient>
+            </defs>
+            <!-- صدف زیرین -->
+            <path d="M5 25 C5 37, 43 37, 43 25 C34 29, 14 29, 5 25 Z" fill="url(#logoShellBot)" stroke="#e6fffa" stroke-width="1.2"/>
+            <path d="M8 25.5 C16 28.5, 32 28.5, 40 25.5 C33 33, 15 33, 8 25.5 Z" fill="url(#logoNacre)" opacity=".9"/>
+            <!-- مروارید درخشان -->
+            <circle cx="24" cy="23.5" r="7.2" fill="url(#logoPearl)" stroke="#ffffff" stroke-width="1"/>
+            <circle cx="21.5" cy="21" r="2.1" fill="#ffffff" opacity=".95"/>
+            <!-- صدف بازشده بالایی -->
+            <g transform="translate(24, 24) rotate(-26) translate(-24, -24)">
+              <path d="M6 23 C6 7, 42 7, 42 23 C32 18, 16 18, 6 23 Z" fill="url(#logoShellTop)" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M14 19.5 C16 12, 19 12, 20 19.5 M23 19 C24 10.5, 25.5 10.5, 26 19 M29.5 19.5 C31 12, 33.5 12, 35 20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span>واژه چین</span>
+        </div>
       </div>
       <div class="hud-group" style="justify-content:space-between">
-        <div class="hud-chip" title="پاسخ پیاپی">🔥 <span id="streakEl">۰</span></div>
-        <div class="hud-chip" title="امتیاز فعلی">⚡ <span id="scoreEl">۰</span></div>
-        <div class="hud-chip" title="بهترین رکورد">👑 <span id="bestEl">۰</span></div>
-        <div class="hud-chip" title="مرحله بازی">🎯 <span id="roundEl">۰/۱۰</span></div>
+        <div class="hud-chip drop-chip" title="امتیاز کل (قطره‌های جمع‌شده در ذهن)">💧 <span class="hud-label">امتیاز</span> <span id="scoreEl">۰</span></div>
+        <div class="hud-chip pearl-chip" title="مرواریدها (درستی واژگان + حدس درست شاعر = ۱ مروارید)">✨ <span class="hud-label">مروارید</span> <span id="pearlEl">۰</span></div>
+        <div class="hud-chip" title="شماره مرحله از ۱۰ بیت">🎯 <span class="hud-label">مرحله</span> <span id="roundEl">۰/۱۰</span></div>
         <button id="modeBtn" type="button" class="mini-btn" title="تغییر حالت آفلاین و آنلاین">آنلاین</button>
         <button id="themeBtn" type="button" class="mini-btn" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;padding:0">
           <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -460,7 +814,7 @@ html,body{
       </select>
     </div>
 
-    <div class="meta-strip" style="margin-top:5px">
+    <div class="meta-strip hidden" style="margin-top:5px">
       <span id="poemInfoEl">غزلیات · شاعر</span>
       <a id="ganjoorLinkEl" class="poem-link" href="https://ganjoor.net" target="_blank" rel="noopener">لینک اصل غزل ←</a>
     </div>
@@ -488,13 +842,99 @@ html,body{
       <div class="choice-grid" id="choiceGrid"></div>
     </div>
 
-    <div id="resultCard" class="result-card"></div>
-
     <div class="action-bar">
       <button id="hintBtn" type="button" class="act-btn act-hint" title="راهنما (-۳ امتیاز)">💡 راهنما</button>
       <button id="checkBtn" type="button" class="act-btn act-check">✓ بررسی واژگان</button>
       <button id="clearBtn" type="button" class="act-btn act-clear" title="پاک کردن جایگاه‌ها">↺ پاک</button>
       <button id="nextBtn" type="button" class="act-btn act-next">بعدی ←</button>
+    </div>
+
+    <div id="resultCard" class="result-card"></div>
+  </div>
+
+  <div id="outcomeModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="outcomeTitle">
+    <div class="outcome-sheet">
+      <div class="oyster-stage" aria-hidden="true">
+        <svg class="oyster-svg" viewBox="0 0 148 106">
+          <defs>
+            <linearGradient id="shellGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf"/>
+              <stop offset="50%" stop-color="#0f766e"/>
+              <stop offset="100%" stop-color="#1b4f72"/>
+            </linearGradient>
+            <linearGradient id="shellRimGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#99f6e4"/>
+              <stop offset="50%" stop-color="#fde68a"/>
+              <stop offset="100%" stop-color="#5eead4"/>
+            </linearGradient>
+            <linearGradient id="innerGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="65%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <radialGradient id="pearlGrad" cx="32%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="45%" stop-color="#f0fdfa"/>
+              <stop offset="80%" stop-color="#a7f3d0"/>
+              <stop offset="100%" stop-color="#5eead4"/>
+            </radialGradient>
+          </defs>
+          <!-- صدف زیرین -->
+          <path d="M18 64 C18 92, 130 92, 130 64 C102 74, 46 74, 18 64 Z" fill="url(#shellGrad)" stroke="#083344" stroke-width="2.2"/>
+          <path d="M23 65 C48 73, 100 73, 125 65 C106 83, 42 83, 23 65 Z" fill="url(#innerGrad)" opacity=".92"/>
+          <path d="M21 64.5 C47 73.5, 101 73.5, 127 64.5" fill="none" stroke="url(#shellRimGrad)" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- مروارید درخشان و درخشش‌های اطراف -->
+          <g class="pearl-orb">
+            <circle cx="74" cy="58" r="17" fill="url(#pearlGrad)" stroke="#ffffff" stroke-width="1.5"/>
+            <path d="M63 52 A12 12 0 0 1 78 46" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="68" cy="52" r="4.6" fill="#ffffff" opacity=".95"/>
+            <circle cx="80" cy="64" r="2.2" fill="#ffffff" opacity=".65"/>
+            <path class="pearl-sparkle" d="M44 36 L46 41 L51 43 L46 45 L44 50 L42 45 L37 43 L42 41 Z" fill="#fde68a"/>
+            <path class="pearl-sparkle" style="animation-delay:.45s" d="M104 32 L105.8 36.2 L110 38 L105.8 39.8 L104 44 L102.2 39.8 L98 38 L102.2 36.2 Z" fill="#99f6e4"/>
+            <circle class="pearl-sparkle" style="animation-delay:.8s" cx="93" cy="24" r="2.3" fill="#ffffff"/>
+          </g>
+
+          <!-- صدف بالایی -->
+          <g class="oyster-top">
+            <path d="M18 62 C18 22, 130 22, 130 62 C98 50, 50 50, 18 62 Z" fill="url(#shellGrad)" stroke="#083344" stroke-width="2.2"/>
+            <path d="M22 61 C51 50, 97 50, 126 61" fill="none" stroke="url(#shellRimGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M38 54 C44 34, 51 33, 53 53 M58 53 C62 31, 69 31, 71 53 M78 53 C80 31, 87 31, 91 53 M97 54 C100 34, 107 34, 112 56" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <h2 id="outcomeTitle" class="outcome-title"></h2>
+      <p id="outcomeSub" class="outcome-sub"></p>
+
+      <div class="couplet-showcase">
+        <div id="showcaseLine1" class="showcase-line"></div>
+        <div id="showcaseLine2" class="showcase-line"></div>
+        <div id="showcaseLex" class="showcase-lex"></div>
+      </div>
+
+      <div class="modal-link-row">
+        <a id="modalPoemLink" class="modal-poem-link" href="https://ganjoor.net" target="_blank" rel="noopener">خواندن همه ی غزل در گنجور ←</a>
+      </div>
+
+      <div id="poetGuessBox" class="poet-guess-box hidden" aria-live="polite">
+        <div class="poet-guess-prompt">همه واژگان درست بودند! اگر بتوانید شاعر این بیت را حدس بزنید، یک مروارید ✨ دریافت می‌کنید:</div>
+        <div class="poet-guess-opts">
+          <button type="button" class="poet-guess-btn" data-poet="moulavi">مولانا</button>
+          <button type="button" class="poet-guess-btn" data-poet="hafez">حافظ</button>
+          <button type="button" class="poet-guess-btn" data-poet="saadi">سعدی</button>
+        </div>
+        <div id="poetGuessStatus" class="poet-guess-status"></div>
+      </div>
+
+      <div id="modalWinActions" class="modal-actions hidden">
+        <button id="modalNextWinBtn" type="button" class="act-btn act-next">مرحله بعدی ←</button>
+      </div>
+
+      <div id="modalLossActions" class="modal-actions hidden">
+        <button id="modalRetryBtn" type="button" class="act-btn act-retry">↺ دوباره تلاش می‌کنم</button>
+        <button id="modalNextLossBtn" type="button" class="act-btn act-next">برو بعدی ←</button>
+      </div>
     </div>
   </div>
 </div>
@@ -997,7 +1437,6 @@ const NON_PERSIAN_RE = /[A-Za-z0-9_]/;
 function stripModernInflections(word){
   let w = norm(word);
   if(!w) return w;
-  // حذف پسوندهای جمع و ضمیر متصل رایج برای بررسی ریشه
   w = w.replace(/(ها|های|هایی|‌ها|‌های|‌هایی|ات|ین|گان|ان|یی|ی)$/, '');
   return w || norm(word);
 }
@@ -1009,30 +1448,24 @@ function scoreNonModernWord(token, context = {}){
   let scoreVal = 0;
   const stem = stripModernInflections(w);
 
-  // ۱. تطابق مستقیم با فرهنگ واژگان یا کش دهخدا
   if(LEXICON[w] || (context.cache && context.cache[w])) scoreVal += 55;
   else if(LEXICON[stem] || (context.cache && context.cache[stem])) scoreVal += 40;
 
-  // ۲. جریمه واژگان روزمره و معاصر
   if(MODERN_WORDS.has(w) || MODERN_WORDS.has(stem)) scoreVal -= 70;
   if(MODERN_STEMS.has(w) || MODERN_STEMS.has(stem)) scoreVal -= 45;
 
-  // ۳. نشانه های ساختاری و صرفی فارسی کهن و ادبی
   if(ARCHAIC_PREFIX_RE.test(w)) scoreVal += 24;
   if(ARCHAIC_SUFFIX_RE.test(w)) scoreVal += 16;
-  if(/ست$|ستم$|ستی$|ستیم$|ستید$|ستند$/.test(w)) scoreVal += 26; // اسناد کهن مثل «بایسته‌ست»
-  if(/[ءؤئ]/.test(w) && w.length >= 3) scoreVal += 12; // همزه های ادبی/عربی کهن
-  if(w.includes('‌') && !MODERN_WORDS.has(w)) scoreVal += 6; // ترکیبات ادبی با نیم‌فاصله
+  if(/ست$|ستم$|ستی$|ستیم$|ستید$|ستند$/.test(w)) scoreVal += 26;
+  if(/[ءؤئ]/.test(w) && w.length >= 3) scoreVal += 12;
+  if(w.includes('‌') && !MODERN_WORDS.has(w)) scoreVal += 6;
 
-  // ۴. نقش در بازی فعلی (اگر واژه انتخاب‌شده یا گزینه مرحله باشد اهمیت بیشتری دارد)
   if(context.isSlotAnswer) scoreVal += 22;
   if(context.isBankOption) scoreVal += 12;
 
-  // ۵. وزن طول و بسامد در بیت
   if(w.length >= 4 && w.length <= 12) scoreVal += 8;
   if(w.length === 2 && !LEXICON[w]) scoreVal -= 18;
 
-  // ۶. اگر واژه در بافت بیت چند بار تکرار شده و جزو حروف اضافه/ربط نباشد
   if(context.freq && context.freq[w] > 1 && scoreVal > 0) scoreVal += 6;
 
   return scoreVal;
@@ -1423,7 +1856,7 @@ const OFFLINE_POEMS = [
 let poetPools={};
 let offlinePoemsCache=JSON.parse(localStorage.getItem('beit_offline_poems_v1')||'[]');
 let offlineMode=false;
-let selectedPoet='all', blankCount=3, score=0, streak=0, round=0, elapsed=0;
+let selectedPoet='all', blankCount=3, score=0, streak=0, round=0, elapsed=0, pearls=0, poetGuessedThisRound=false;
 let bestScore=Number(localStorage.getItem('vazheh_chin_best')||0);
 let used=new Set(), usedCouplets=new Set(), current=null, busy=false, activeSlot=0, checked=false;
 
@@ -1466,8 +1899,9 @@ function updateHud(){
     bestScore=score;
     try{localStorage.setItem('vazheh_chin_best',String(bestScore))}catch(e){}
   }
-  $('streakEl').textContent=fa(streak);
+  if($('streakEl'))$('streakEl').textContent=fa(streak);
   $('scoreEl').textContent=fa(score);
+  if($('pearlEl'))$('pearlEl').textContent=fa(pearls);
   if($('bestEl'))$('bestEl').textContent=fa(bestScore);
   $('roundEl').textContent=fa(round)+'/۱۰';
   $('timerEl').textContent=fa(elapsed);
@@ -1551,6 +1985,9 @@ function renderHemistich(lineIndex, containerEl){
           if(current.placed[slotIdx]){
             current.placed[slotIdx]=null;
           }
+          if(activeSlot!==slotIdx && current.hintChipIds){
+            current.hintChipIds.clear();
+          }
           activeSlot=slotIdx;
           renderBoard();
         };
@@ -1570,6 +2007,13 @@ function renderChoices(){
     btn.textContent=chip.text;
     const isPlaced=current.placed.some(p=>p && p.chipId===chip.id);
     if(isPlaced)btn.classList.add('is-used');
+    if(!checked && current.hintChipIds && current.hintChipIds.size>0){
+      if(current.hintChipIds.has(chip.id)){
+        btn.classList.add('is-hint');
+      }else if(!isPlaced){
+        btn.classList.add('is-hint-dim');
+      }
+    }
     if(checked)btn.disabled=true;
     btn.onclick=()=>{
       if(checked || isPlaced)return;
@@ -1579,6 +2023,7 @@ function renderChoices(){
       }
       if(target===-1)return;
       current.placed[target]={chipId:chip.id,text:chip.text};
+      if(current.hintChipIds)current.hintChipIds.clear();
       const nextEmpty=current.placed.findIndex((p,i)=>!p && i!==target);
       if(nextEmpty!==-1)activeSlot=nextEmpty;
       renderBoard();
@@ -1619,13 +2064,14 @@ async function ensureCatalogs(){
 async function loadRound(){
   if(busy)return;
   busy=true;
+  closeOutcomeModal();
   checked=false;
   elapsed=0;
   $('checkBtn').disabled=false;
   $('hintBtn').disabled=false;
   $('clearBtn').disabled=false;
   $('nextBtn').textContent='بعدی ←';
-  $('resultCard').style.display='none';
+  $('resultCard').style.display='none'; syncDisplayLayout();
   $('gameArea').classList.add('hidden');
   $('statusBox').classList.remove('hidden');
   $('statusBox').textContent='در حال انتخاب بیت از یک غزل…';
@@ -1674,7 +2120,6 @@ async function loadRound(){
   const poemKeyId=poetKey+':'+(poem.FullUrl||poem.Title||'');
   let availCouplets=couplets.filter(c=>!usedCouplets.has(poemKeyId+'#'+c.cIdx));
   if(!availCouplets.length){
-    // اگر همه بیت‌های این غزل استفاده شدند، کش بیت‌های آن را تازه می‌کنیم
     couplets.forEach(c=>usedCouplets.delete(poemKeyId+'#'+c.cIdx));
     availCouplets=couplets;
   }
@@ -1721,7 +2166,8 @@ async function loadRound(){
     lines,
     slots:chosenSlots,
     placed:new Array(chosenSlots.length).fill(null),
-    bank
+    bank,
+    hintChipIds:new Set()
   };
   activeSlot=0;
 
@@ -1731,13 +2177,12 @@ async function loadRound(){
   updateHud();
   renderBoard();
 
-  // نمایش معنی واژگان غیرمعاصر (از لغت‌نامه دهخدا) قبل از پر کردن جواب
   const renderPreNotes=(expObj)=>{
     if(expObj && expObj.notes && expObj.notes.length){
-      $('resultCard').style.display='block';
+      $('resultCard').style.display='block'; syncDisplayLayout();
       $('resultCard').innerHTML=`<div class="lex-line">${expObj.notes.join(' · ')}</div>`;
     }else{
-      $('resultCard').style.display='none';
+      $('resultCard').style.display='none'; syncDisplayLayout();
       $('resultCard').innerHTML='';
     }
   };
@@ -1754,59 +2199,217 @@ async function loadRound(){
   busy=false;
 }
 
+function formatLineWithBlanks(lineIndex){
+  const lineStr = current?.lines?.[lineIndex] || '';
+  const words = lineStr.trim().split(/\s+/);
+  return words.map((word, wi) => {
+    const slotIdx = current.slots.findIndex(s => s.li === lineIndex && s.wi === wi);
+    if(slotIdx === -1) return word;
+    const placed = current.placed[slotIdx];
+    return placed ? `[${placed.text}]` : '[···]';
+  }).join(' ');
+}
+
+function closeOutcomeModal(){
+  const modal=$('outcomeModal');
+  if(!modal)return;
+  modal.classList.remove('is-open','is-win','is-loss');
+}
+
+function openOutcomeModal(isWin, earnedPts, wrongAnswers, expNotes){
+  const modal=$('outcomeModal');
+  if(!modal || !current)return;
+  modal.classList.remove('is-win','is-loss');
+  modal.classList.add('is-open', isWin ? 'is-win' : 'is-loss');
+
+  $('outcomeTitle').textContent = isWin
+    ? `همه واژگان درست بودند! (+${fa(earnedPts)} امتیاز)`
+    : 'برخی واژگان نیاز به دقت دارند';
+  $('outcomeTitle').style.color = isWin ? 'var(--ok)' : 'var(--err)';
+
+  $('outcomeSub').textContent = isWin
+    ? 'اگر بتوانید شاعر را حدس بزنید یک مروارید دریافت می‌کنید.'
+    : 'جاهای خالی برای تلاش دوباره حفظ شده‌اند. آیا می‌خواهید دوباره تلاش کنید یا به بیت بعدی بروید؟';
+
+  const guessBox=$('poetGuessBox');
+  const guessStatus=$('poetGuessStatus');
+  if(guessBox){
+    guessBox.classList.toggle('hidden', !isWin);
+    if(isWin){
+      poetGuessedThisRound=false;
+      guessStatus.textContent='';
+      guessStatus.style.color='var(--muted)';
+      guessBox.querySelectorAll('.poet-guess-btn').forEach(btn=>{
+        btn.disabled=false;
+        btn.classList.remove('is-right','is-wrong');
+      });
+    }
+  }
+
+  if(isWin){
+    $('showcaseLine1').textContent = 'مصرع اول: ' + (current.lines[0] || '');
+    $('showcaseLine2').textContent = 'مصرع دوم: ' + (current.lines[1] || '');
+  }else{
+    $('showcaseLine1').textContent = 'مصرع اول: ' + formatLineWithBlanks(0);
+    $('showcaseLine2').textContent = 'مصرع دوم: ' + formatLineWithBlanks(1);
+  }
+  $('showcaseLex').innerHTML = (expNotes && expNotes.length)
+    ? '<b>شرح واژگان:</b> ' + expNotes.join(' · ')
+    : '';
+
+  const cleanUrl = String(current.poem?.FullUrl || '').startsWith('/')
+    ? current.poem.FullUrl
+    : '/' + String(current.poem?.FullUrl || '');
+  $('modalPoemLink').href = 'https://ganjoor.net' + cleanUrl;
+
+  $('modalWinActions').classList.toggle('hidden', !isWin);
+  $('modalLossActions').classList.toggle('hidden', isWin);
+  $('modalNextWinBtn').textContent = round >= 10 ? 'شروع دور جدید ↺' : 'مرحله بعدی ←';
+  $('modalNextLossBtn').textContent = round >= 10 ? 'دور جدید ↺' : 'برو بعدی ←';
+}
+
 $('checkBtn').onclick=()=>{
   if(!current || checked)return;
   checked=true;
   let allCorrect=true;
   const wrongAnswers=[];
+  let rightCount=0;
 
   current.slots.forEach((slot,i)=>{
     const p=current.placed[i];
     if(p && norm(p.text)===norm(slot.answer)){
-      score+=10;
+      rightCount++;
     }else{
       allCorrect=false;
       wrongAnswers.push(slot.answer);
     }
   });
 
-  if(allCorrect){
-    streak++;
-    score+=5;
-  }else{
-    streak=0;
-  }
-  round=Math.min(10,round+1);
-  $('checkBtn').disabled=true;
-  $('hintBtn').disabled=true;
-  $('clearBtn').disabled=true;
-  $('nextBtn').textContent=round>=10?'دور جدید ↺':'بعدی ←';
-  updateHud();
-  renderBoard();
-
   const exp=buildDetailedExplanation(current.lines,current.poetKey,current);
   const lexBlock=exp.notes.length
     ? `<div class="lex-line" style="margin-top:4px;padding-top:4px;border-top:1px dashed var(--border)">${exp.notes.join(' · ')}</div>`
     : '';
 
-  $('resultCard').style.display='block';
-  $('resultCard').innerHTML=
-    `<div class="result-top" style="color:${allCorrect?'var(--ok)':'var(--err)'}">`+
-      `<span>${allCorrect?'عالی! همه واژه‌ها درست بودند.':'واژه‌های درست کنار جایگاه‌ها نمایش داده شدند: '+wrongAnswers.join(' ، ')}</span>`+
-      `<span>+${allCorrect?current.slots.length*10+5:current.slots.filter((s,i)=>current.placed[i]&&norm(current.placed[i].text)===norm(s.answer)).length*10}</span>`+
-    `</div>`+lexBlock;
+  if(allCorrect){
+    const earnedPts = current.slots.length * 10 + 5;
+    score += earnedPts;
+    streak++;
+    round=Math.min(10,round+1);
+    $('checkBtn').disabled=true;
+    $('hintBtn').disabled=true;
+    $('clearBtn').disabled=true;
+    $('nextBtn').textContent=round>=10?'دور جدید ↺':'بعدی ←';
+    updateHud();
+    renderBoard();
+
+    $('resultCard').style.display='block'; syncDisplayLayout();
+    $('resultCard').innerHTML=
+      `<div class="result-top" style="color:var(--ok)">`+
+        `<span>عالی! همه واژه‌ها درست بودند. شاعر را حدس بزنید تا مروارید بگیرید!</span>`+
+        `<span>+${earnedPts}</span>`+
+      `</div>`+lexBlock;
+
+    setTimeout(()=>{
+      openOutcomeModal(true, earnedPts, [], exp.notes);
+    }, 160);
+  }else{
+    streak=0;
+    checked=false;
+    updateHud();
+    renderBoard();
+
+    $('resultCard').style.display='block'; syncDisplayLayout();
+    $('resultCard').innerHTML=
+      `<div class="result-top" style="color:var(--err)">`+
+        `<span>پاسخ هنوز کامل یا دقیق نیست؛ جاهای خالی برای تلاش دوباره باز ماندند.</span>`+
+        `<span>۰</span>`+
+      `</div>`+lexBlock;
+
+    setTimeout(()=>openOutcomeModal(false, 0, wrongAnswers, exp.notes), 160);
+  }
+};
+
+$('modalRetryBtn').onclick=()=>{
+  if(!current)return;
+  closeOutcomeModal();
+  checked=false;
+  current.placed=new Array(current.slots.length).fill(null);
+  activeSlot = 0;
+  if(current.hintChipIds)current.hintChipIds.clear();
+  $('checkBtn').disabled=false;
+  $('hintBtn').disabled=false;
+  $('clearBtn').disabled=false;
+  $('nextBtn').textContent=round>=10?'دور جدید ↺':'بعدی ←';
+  updateHud();
+  renderBoard();
+  syncDisplayLayout();
+};
+
+document.querySelectorAll('#poetGuessBox .poet-guess-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    if(!current || poetGuessedThisRound)return;
+    poetGuessedThisRound=true;
+    const picked=btn.dataset.poet;
+    const actual=current.poetKey;
+    const guessStatus=$('poetGuessStatus');
+    document.querySelectorAll('#poetGuessBox .poet-guess-btn').forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.poet===actual)b.classList.add('is-right');
+      else if(b===btn && picked!==actual)b.classList.add('is-wrong');
+    });
+    const poetLabel=SOURCES[actual]?.label||'';
+    if(picked===actual){
+      pearls+=1;
+      updateHud();
+      if(guessStatus){
+        guessStatus.style.color='var(--ok)';
+        guessStatus.textContent=`آفرین! شاعر این بیت «${poetLabel}» بود و ۱ مروارید ✨ دریافت کردید.`;
+      }
+      $('outcomeTitle').textContent='آفرین! شاعر را درست حدس زدید و ۱ مروارید گرفتید ✨';
+    }else{
+      if(guessStatus){
+        guessStatus.style.color='var(--err)';
+        guessStatus.textContent=`حدس شما درست نبود؛ شاعر این بیت «${poetLabel}» بود (مرواریدی تعلق نگرفت).`;
+      }
+    }
+  };
+});
+
+$('modalNextWinBtn').onclick=()=>{
+  closeOutcomeModal();
+  $('nextBtn').click();
+};
+
+$('modalNextLossBtn').onclick=()=>{
+  closeOutcomeModal();
+  $('nextBtn').click();
 };
 
 $('hintBtn').onclick=()=>{
   if(!current || checked)return;
-  const emptyIdx=current.placed.findIndex((p,i)=>i===activeSlot && !p)!==-1
+  if(current.hintChipIds && current.hintChipIds.size>0){
+    current.hintChipIds.clear();
+    renderBoard();
+    return;
+  }
+  const targetIdx=current.placed.findIndex((p,i)=>i===activeSlot && !p)!==-1
     ? activeSlot
     : current.placed.findIndex(p=>!p);
-  if(emptyIdx===-1)return;
-  const answerText=current.slots[emptyIdx].answer;
-  const chip=current.bank.find(c=>norm(c.text)===norm(answerText) && !current.placed.some(p=>p && p.chipId===c.id));
-  if(!chip)return;
-  current.placed[emptyIdx]={chipId:chip.id,text:chip.text};
+  if(targetIdx===-1)return;
+  activeSlot=targetIdx;
+  const answerText=current.slots[targetIdx].answer;
+  const unplacedChips=current.bank.filter(c=>!current.placed.some(p=>p && p.chipId===c.id));
+  const correctChip=unplacedChips.find(c=>norm(c.text)===norm(answerText))
+    || current.bank.find(c=>norm(c.text)===norm(answerText));
+  if(!correctChip)return;
+
+  const poolForHalf=unplacedChips.some(c=>c.id===correctChip.id) ? unplacedChips : current.bank;
+  const halfCount=Math.max(1, Math.round(poolForHalf.length / 2));
+  const extraNeeded=Math.max(0, halfCount - 1);
+  const otherPool=shuffle(poolForHalf.filter(c=>c.id!==correctChip.id));
+  const selectedOthers=otherPool.slice(0, extraNeeded);
+
+  current.hintChipIds=new Set([correctChip.id, ...selectedOthers.map(c=>c.id)]);
   score=Math.max(0,score-3);
   updateHud();
   renderBoard();
@@ -1815,6 +2418,7 @@ $('hintBtn').onclick=()=>{
 $('clearBtn').onclick=()=>{
   if(!current || checked)return;
   current.placed=new Array(current.slots.length).fill(null);
+  if(current.hintChipIds)current.hintChipIds.clear();
   activeSlot=0;
   renderBoard();
 };
@@ -1866,7 +2470,6 @@ try{
 }catch(e){}
 updateThemeIcon();
 
-
 /* تشخیص داینامیک ابعاد نمایشگر و تنظیم خودکار مقیاس برای جلوگیری از اسکرول */
 function syncDisplayLayout(){
   const vv = window.visualViewport;
@@ -1875,7 +2478,6 @@ function syncDisplayLayout(){
   const vhUnit = h * 0.01;
   document.documentElement.style.setProperty('--vh', vhUnit + 'px');
 
-  // محاسبه مقیاس بر اساس ارتفاع و عرض واقعی نمایشگر
   let baseScale = 1;
   if(h < 580 || w < 350){
     baseScale = 0.76;
@@ -1889,7 +2491,6 @@ function syncDisplayLayout(){
 
   document.documentElement.style.setProperty('--scale', String(baseScale));
 
-  // بررسی سرریز عمودی پس از اعمال مقیاس و کاهش تدریجی در صورت نیاز
   const appEl = document.querySelector('.app');
   if(!appEl) return;
   let curScale = baseScale;
