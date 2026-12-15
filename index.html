@@ -1,0 +1,4914 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>واژه چین | بازی واژگان مولانا، حافظ و سعدی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#d5f2ef;
+  --card:#f6fcfb;
+  --ink:#0d2f3a;
+  --muted:#396875;
+  --pill-bg:#dff4f2;
+  --pill-ink:#0b4f6c;
+  --slot-bg:#e9f8f7;
+  --slot-border:#00a693;
+  --primary:#00a693;
+  --primary-2:#008080;
+  --accent:#1b4f72;
+  --accent-soft:rgba(0,166,147,.15);
+  --ok:#047857;
+  --ok-bg:#d1fae5;
+  --err:#be123c;
+  --err-bg:#ffe4e6;
+  --border:#97d6d0;
+  --shadow:0 10px 26px -10px rgba(0,128,128,.2);
+
+  --vh: 1dvh;
+  --scale: 1;
+  --gap: clamp(4px, calc(0.8vh * var(--scale)), 8px);
+  --pad-x: clamp(8px, 3vw, 12px);
+  --pad-y: clamp(6px, calc(1.1vh * var(--scale)), 12px);
+  --font-word: clamp(11.5px, calc(13.5px * var(--scale)), 14.5px);
+  --font-btn: clamp(11.5px, calc(13.5px * var(--scale)), 14px);
+  --btn-h: clamp(36px, calc(44px * var(--scale)), 46px);
+  --blank-h: clamp(28px, calc(34px * var(--scale)), 36px);
+  --card-pad: clamp(7px, calc(10px * var(--scale)), 12px);
+}
+
+body.dark{
+  --bg:#061a23;
+  --card:#0c2936;
+  --ink:#e5f7f6;
+  --muted:#84bcc0;
+  --pill-bg:#133c4b;
+  --pill-ink:#7fe5de;
+  --slot-bg:#09212b;
+  --slot-border:#00a693;
+  --primary:#00a693;
+  --primary-2:#2dd4bf;
+  --accent:#d4a359;
+  --accent-soft:rgba(0,166,147,.18);
+  --ok:#10b981;
+  --ok-bg:rgba(16,185,129,.18);
+  --err:#fb7185;
+  --err-bg:rgba(251,113,133,.18);
+  --border:#1b4b5c;
+  --shadow:0 12px 30px -10px rgba(0,0,0,.62);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  padding:0;
+  height:calc(var(--vh) * 100);
+  min-height:100dvh;
+  max-height:calc(var(--vh) * 100);
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;
+  transition:background .2s,color .2s;
+}
+
+.app{
+  max-width:540px;
+  height:100%;
+  margin:0 auto;
+  padding-top:calc(var(--pad-y) + env(safe-area-inset-top, 0px));
+  padding-bottom:calc(var(--pad-y) + env(safe-area-inset-bottom, 0px));
+  padding-left:calc(var(--pad-x) + env(safe-area-inset-left, 0px));
+  padding-right:calc(var(--pad-x) + env(safe-area-inset-right, 0px));
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:var(--gap);
+  overflow:hidden;
+}
+
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.brand-box{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:linear-gradient(135deg,#00a693,#1b4f72);
+  color:#fff;
+  padding:calc(5px * var(--scale)) 12px;
+  border-radius:14px;
+  font-weight:900;
+  font-size:clamp(12.5px, calc(14px * var(--scale)), 15px);
+  box-shadow:0 6px 16px -6px rgba(0,166,147,.48);
+}
+.hud-group{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.hud-chip{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:calc(3px * var(--scale)) 7px;
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.hud-label{
+  color:var(--muted);
+  font-size:clamp(9.5px, calc(10.5px * var(--scale)), 11px);
+  font-weight:700;
+}
+.mini-btn{
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--ink);
+  border-radius:11px;
+  padding:calc(3px * var(--scale)) 8px;
+  font-family:inherit;
+  font-size:clamp(10.5px, calc(11px * var(--scale)), 12px);
+  font-weight:800;
+  cursor:pointer;
+}
+
+.filters-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:calc(4px * var(--scale)) 8px;
+}
+.select-ctrl{
+  flex:1;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:calc(4px * var(--scale)) 8px;
+  font-family:inherit;
+  font-size:clamp(11px, calc(11.5px * var(--scale)), 12.5px);
+  font-weight:700;
+  cursor:pointer;
+}
+.meta-strip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 4px;
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  font-weight:700;
+  color:var(--muted);
+}
+.poem-link{
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:800;
+  white-space:nowrap;
+}
+.poem-link:hover{text-decoration:underline}
+
+.game-main{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(8px, calc(12px * var(--scale)), 14px);
+  overflow:hidden;
+}
+
+.couplet-card{
+  position:relative;
+  background:radial-gradient(circle at 12% 14%, rgba(14,165,233,.09), transparent 46%), var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:clamp(8px, calc(11px * var(--scale)), 14px) clamp(10px, 3vw, 14px);
+  box-shadow:var(--shadow);
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hemistich{
+  padding:calc(2px * var(--scale)) 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hemistich + .hemistich{
+  border-top:1px dashed var(--border);
+  margin-top:calc(4px * var(--scale));
+  padding-top:calc(5px * var(--scale));
+}
+.hemistich-tag{
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12.5px);
+  font-weight:800;
+  color:var(--muted);
+  margin-bottom:calc(5px * var(--scale));
+}
+.tokens-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(4px, calc(6px * var(--scale)), 8px);
+  min-height:calc(34px * var(--scale));
+}
+.poem-word{
+  color:var(--ink);
+  font-size:clamp(13.5px, calc(16.2px * var(--scale)), 17.5px);
+  font-weight:800;
+  line-height:1.5;
+  font-family:inherit;
+  cursor:default;
+  user-select:none;
+}
+
+.blank-pill{
+  min-width:clamp(58px, 17vw, 76px);
+  height:clamp(33px, calc(40px * var(--scale)), 44px);
+  padding:0 clamp(9px, 2.5vw, 13px);
+  border-radius:999px;
+  border:1.5px dashed var(--slot-border);
+  background:var(--slot-bg);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:clamp(13.5px, calc(16px * var(--scale)), 17.5px);
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  cursor:pointer;
+  transition:.14s;
+}
+.blank-pill.is-active{
+  border-style:solid;
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  box-shadow:0 0 0 2px rgba(0,166,147,.28);
+}
+.blank-pill.is-filled{
+  border-style:solid;
+  border-color:var(--primary);
+  background:var(--primary);
+  color:#fff;
+}
+.blank-pill.is-ok{
+  border-style:solid;
+  border-color:var(--ok);
+  background:var(--ok);
+  color:#fff;
+}
+.blank-pill.is-err{
+  border-style:solid;
+  border-color:var(--err);
+  background:var(--err-bg);
+  color:var(--err);
+}
+.correct-badge{
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12px);
+  font-weight:900;
+  color:var(--stage-color);
+  background:var(--stage-soft);
+  border:1.2px solid var(--stage-color);
+  border-radius:999px;
+  padding:2px 7px;
+}
+
+.bank-card{
+  position:relative;
+  background:radial-gradient(circle at 88% 86%, rgba(251,191,36,.11), transparent 48%), var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:clamp(9px, calc(12px * var(--scale)), 15px) clamp(10px, 3vw, 14px);
+  box-shadow:var(--shadow);
+  flex:0.85 1 auto;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.bank-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-size:clamp(11.5px, calc(12.5px * var(--scale)), 13.5px);
+  font-weight:800;
+  margin-bottom:clamp(6px, calc(9px * var(--scale)), 12px);
+  flex-shrink:0;
+}
+.bank-source-hint{
+  font-size:clamp(10px, calc(11px * var(--scale)), 12px);
+  font-weight:700;
+  color:var(--muted);
+}
+
+@keyframes bankBubbleRise{
+  0%{
+    transform:translate(0, 6px) scale(.7);
+    opacity:0;
+  }
+  20%{
+    opacity:.34;
+  }
+  75%{
+    transform:translate(3px, -78px) scale(1);
+    opacity:.26;
+  }
+  100%{
+    transform:translate(-2px, -118px) scale(1.08);
+    opacity:0;
+  }
+}
+.bank-bubbles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.bank-bubble{
+  position:absolute;
+  bottom:8px;
+  width:var(--bb-size, 5.5px);
+  height:var(--bb-size, 5.5px);
+  border-radius:999px;
+  background:radial-gradient(circle at 32% 32%, rgba(255,255,255,.9) 0%, var(--stage-color) 120%);
+  border:1px solid var(--stage-border);
+  box-shadow:0 0 4px var(--stage-soft);
+  opacity:0;
+  animation:bankBubbleRise var(--bb-dur, 6s) ease-in-out infinite var(--bb-delay, 0s);
+}
+body.dark .bank-bubble{
+  background:radial-gradient(circle at 32% 32%, rgba(255,255,255,.75), var(--stage-soft));
+  border-color:var(--stage-border);
+}
+.bank-card .bank-head,
+.bank-card .choice-grid{
+  position:relative;
+  z-index:1;
+}
+
+.choice-grid{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(6px, calc(9px * var(--scale)), 12px);
+  flex:1 1 auto;
+  min-height:0;
+  align-content:center;
+  overflow-y:auto;
+}
+.choice-btn{
+  border:0;
+  border-radius:999px;
+  min-height:clamp(34px, calc(40px * var(--scale)), 45px);
+  padding:calc(6px * var(--scale)) clamp(13px, 3.6vw, 19px);
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  font-family:inherit;
+  font-size:clamp(13px, calc(14.8px * var(--scale)), 16.5px);
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 5px 13px -4px rgba(0,166,147,.42);
+  transition:.14s;
+}
+.choice-btn:hover:not(:disabled){transform:translateY(-1px)}
+.choice-btn.is-used{opacity:.28;box-shadow:none}
+.choice-btn.is-hint{
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(245,158,11,.38), 0 8px 18px -4px rgba(217,119,6,.55);
+  transform:translateY(-2px) scale(1.04);
+}
+body.dark .choice-btn.is-hint{
+  background:linear-gradient(135deg,#fbbf24,#d97706);
+  color:#061a23;
+  box-shadow:0 0 0 3px rgba(251,191,36,.42), 0 8px 18px -4px rgba(251,191,36,.45);
+}
+.choice-btn.is-hint-dim{
+  background:var(--pill-bg);
+  color:var(--muted);
+  border:1px solid var(--border);
+  box-shadow:none;
+  opacity:.42;
+}
+
+.action-bar{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  gap:clamp(5px, 1.8vw, 8px);
+  align-items:center;
+  flex-shrink:0;
+}
+.act-btn{
+  border:0;
+  border-radius:13px;
+  height:var(--btn-h);
+  padding:0 clamp(9px, 2.6vw, 14px);
+  font-family:inherit;
+  font-size:var(--font-btn);
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  white-space:nowrap;
+}
+.act-hint{
+  background:var(--card);
+  color:var(--accent);
+  border:1px solid var(--border);
+}
+.act-check{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  box-shadow:0 6px 16px -6px rgba(0,166,147,.44);
+}
+.act-clear{
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--border);
+}
+.act-next{
+  background:var(--ok);
+  color:#fff;
+}
+
+.status-box{
+  text-align:center;
+  padding:28px 12px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--muted);
+}
+.hidden{display:none!important}
+
+@media (max-height: 700px) {
+  :root { --scale: 0.88; }
+}
+@media (max-height: 600px) {
+  :root { --scale: 0.78; }
+}
+@media (max-width: 375px) {
+  .act-btn { padding: 0 8px; font-size: 11.5px; }
+  .choice-btn { padding: 5px 10px; font-size: 12px; }
+}
+
+.outcome-modal{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:calc(var(--vh) * 100);
+  max-height:100dvh;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:max(10px, env(safe-area-inset-top, 0px));
+  padding-bottom:max(12px, env(safe-area-inset-bottom, 0px));
+  padding-left:max(10px, env(safe-area-inset-left, 0px));
+  padding-right:max(10px, env(safe-area-inset-right, 0px));
+  background:rgba(4,20,28,.56);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  opacity:0;
+  pointer-events:none;
+  overflow:hidden;
+  transition:opacity .22s ease;
+}
+.outcome-modal.is-open{
+  opacity:1;
+  pointer-events:auto;
+}
+.outcome-sheet{
+  width:100%;
+  max-width:440px;
+  max-height:100%;
+  min-height:0;
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:clamp(14px, 4vw, 22px);
+  padding:clamp(8px, calc(13px * var(--modal-scale, 1)), 16px) clamp(10px, 3.2vw, 15px);
+  box-shadow:0 24px 54px -14px rgba(0,0,0,.45);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  text-align:center;
+  gap:clamp(4px, calc(8px * var(--modal-scale, 1)), 10px);
+  overflow:hidden;
+  transform:translateY(14px) scale(.97);
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.outcome-modal.is-open .outcome-sheet{
+  transform:translateY(0) scale(1);
+}
+.logo-oyster-svg{
+  width:24px;
+  height:20px;
+  flex-shrink:0;
+  overflow:visible;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));
+}
+.oyster-stage{
+  width:clamp(68px, calc(108px * var(--modal-scale, 1)), 122px);
+  height:clamp(48px, calc(74px * var(--modal-scale, 1)), 86px);
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border-radius:999px;
+  background:radial-gradient(circle at 50% 55%, var(--stage-soft), transparent 72%);
+  transition:width .2s ease, height .2s ease;
+}
+.oyster-svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 10px 18px rgba(13,47,58,.24));
+}
+.oyster-top{
+  transform-origin:74px 62px;
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1);
+}
+.outcome-modal.is-win .oyster-top{
+  transform:rotate(-38deg) translate(-3px, -5px);
+}
+.outcome-modal.is-loss .oyster-top{
+  transform:rotate(0deg) translateY(0);
+}
+.pearl-orb{
+  transform-origin:74px 60px;
+  opacity:0;
+  transform:scale(.3) translateY(8px);
+  transition:opacity .35s ease .14s, transform .55s cubic-bezier(.34,1.56,.64,1) .14s;
+}
+.outcome-modal.is-win .pearl-orb{
+  opacity:1;
+  transform:scale(1) translateY(-5px);
+  filter:drop-shadow(0 0 12px rgba(255,255,255,.98)) drop-shadow(0 6px 16px rgba(45,212,191,.55));
+}
+.outcome-modal.is-loss .pearl-orb{
+  opacity:0;
+  transform:scale(.3) translateY(8px);
+  transition:opacity .18s ease, transform .2s ease;
+}
+@keyframes sparklePulse{
+  0%,100%{opacity:.25;transform:scale(.85)}
+  50%{opacity:1;transform:scale(1.15)}
+}
+.pearl-sparkle{
+  opacity:0;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.outcome-modal.is-win .pearl-sparkle{
+  animation:sparklePulse 1.8s ease-in-out infinite;
+}
+.outcome-title{
+  margin:0;
+  font-size:clamp(14px, calc(17px * var(--modal-scale, 1)), 17.5px);
+  font-weight:900;
+  line-height:1.4;
+}
+.outcome-sub{
+  margin:0;
+  font-size:clamp(11px, calc(12.5px * var(--modal-scale, 1)), 13px);
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+
+.motivation-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:calc(3px * var(--scale)) 9px;
+  border-radius:12px;
+  background:linear-gradient(90deg, var(--stage-soft), transparent 85%);
+  border:1px solid var(--stage-border);
+  font-size:clamp(10px, calc(11px * var(--scale)), 12px);
+  font-weight:800;
+  color:var(--stage-color);
+  margin-top:4px;
+}
+body.dark .motivation-bar{
+  filter:none;
+}
+.motivation-goal-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  white-space:nowrap;
+}
+.motivation-streak-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:var(--card);
+  border:1px solid var(--stage-border);
+  border-radius:999px;
+  padding:1px 8px;
+  font-size:clamp(9.5px, calc(10.5px * var(--scale)), 11.5px);
+  font-weight:900;
+  white-space:nowrap;
+}
+.stage-preview-box{
+  margin-top:4px;
+  padding:6px 9px;
+  border-radius:11px;
+  background:var(--card);
+  border:1px dashed var(--stage-color);
+  font-size:clamp(10.5px, calc(11.5px * var(--modal-scale, 1)), 12.2px);
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.45;
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+}
+.badges-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:8px;
+  max-height:54dvh;
+  overflow-y:auto;
+  padding:2px;
+  text-align:right;
+}
+.poetic-badge-card{
+  background:var(--slot-bg);
+  border:1.4px solid var(--border);
+  border-radius:14px;
+  padding:9px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  transition:.18s ease;
+}
+.poetic-badge-card.is-unlocked{
+  border-color:var(--stage-color);
+  background:
+    radial-gradient(circle at 85% 20%, var(--stage-soft), transparent 70%),
+    var(--slot-bg);
+  box-shadow:0 6px 14px -8px var(--stage-soft);
+}
+.poetic-badge-card.is-locked{
+  opacity:.56;
+  filter:grayscale(.65);
+}
+.poetic-badge-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  font-size:12.5px;
+  font-weight:900;
+  color:var(--ink);
+}
+.poetic-badge-card.is-unlocked .poetic-badge-top{
+  color:var(--stage-color);
+}
+body.dark .poetic-badge-card.is-unlocked .poetic-badge-top{
+  filter:none;
+}
+.poetic-badge-desc{
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.45;
+}
+.poetic-badge-prog{
+  font-size:10px;
+  font-weight:800;
+  color:var(--primary-2);
+  margin-top:2px;
+}
+.badge-toast{
+  position:fixed;
+  top:max(14px, env(safe-area-inset-top, 14px));
+  left:50%;
+  transform:translateX(-50%) translateY(-120%);
+  z-index:80;
+  background:linear-gradient(135deg, var(--stage-color), var(--stage-accent));
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.45);
+  border-radius:999px;
+  padding:7px 16px;
+  font-size:12px;
+  font-weight:900;
+  box-shadow:0 12px 28px -8px rgba(0,0,0,.45);
+  display:flex;
+  align-items:center;
+  gap:7px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:transform .32s cubic-bezier(.22,1,.36,1), opacity .25s ease;
+}
+.badge-toast.is-show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+}
+
+
+.stage-card-btn.is-locked{
+  opacity:.72;
+  filter:grayscale(.28) brightness(.96);
+}
+.stage-lock-badge{
+  position:absolute;
+  top:6px;
+  inset-inline-end:6px;
+  z-index:4;
+  background:var(--card);
+  border:1px solid var(--st-border);
+  color:var(--ink);
+  border-radius:999px;
+  padding:1px 6px;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.3;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.stage-card-btn.is-locked,
+.stage-card-btn.is-locked:hover,
+.stage-card-btn.is-locked:active{
+  transform:none !important;
+  transition:none !important;
+}
+.stage-card-btn.is-locked .stage-motif,
+.stage-card-btn.is-locked:hover .stage-motif{
+  animation:none !important;
+  transform:none !important;
+  transition:none !important;
+}
+.stage-card-btn.is-locked .stage-motif svg,
+.stage-card-btn.is-locked .stage-motif svg g{
+  animation:none !important;
+  transform:rotate(0deg) !important;
+  transition:none !important;
+}
+.stage-card-btn.is-locked .stage-motif svg circle:nth-of-type(1){
+  opacity:0 !important;
+  animation:none !important;
+}
+.stage-card-btn.is-locked .stage-motif svg circle:nth-of-type(2){
+  opacity:0 !important;
+  animation:none !important;
+}
+.stage-card-btn.is-locked .stage-bubble{
+  display:none !important;
+  animation:none !important;
+}
+.stage-done-tick{
+  position:absolute;
+  top:6px;
+  inset-inline-end:6px;
+  z-index:4;
+  background:var(--st-color);
+  color:#fff;
+  border-radius:999px;
+  padding:1px 6px;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.3;
+}
+.unlock-box{
+  width:100%;
+  background:var(--slot-bg);
+  border:1.4px solid var(--border);
+  border-radius:15px;
+  padding:11px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  text-align:right;
+}
+.unlock-opt-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:12px;
+  background:var(--card);
+  border:1px solid var(--border);
+  font-size:12px;
+  font-weight:800;
+}
+.unlock-mini-btn{
+  border:0;
+  border-radius:10px;
+  padding:6px 11px;
+  font-family:inherit;
+  font-size:11.5px;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(135deg, var(--stage-color), var(--stage-accent));
+  cursor:pointer;
+  white-space:nowrap;
+}
+.unlock-mini-btn:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+}
+.stage-dist-pill{
+  font-size:10px;
+  font-weight:800;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.stage-complete-banner{
+  width:100%;
+  flex-shrink:0;
+  border-radius:15px;
+  padding:clamp(8px, calc(11px * var(--modal-scale, 1)), 12px) clamp(10px, 3vw, 13px);
+  background:
+    radial-gradient(circle at 85% 20%, var(--stage-soft), transparent 65%),
+    linear-gradient(135deg, var(--stage-soft), rgba(255,255,255,.32));
+  border:1.6px solid var(--stage-color);
+  box-shadow:0 8px 20px -8px var(--stage-soft);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  text-align:right;
+}
+body.dark .stage-complete-banner{
+  background:
+    radial-gradient(circle at 85% 20%, var(--stage-soft), transparent 65%),
+    linear-gradient(135deg, var(--stage-soft), rgba(6,26,35,.55));
+}
+.stage-complete-kicker{
+  font-size:clamp(10.5px, calc(11.5px * var(--modal-scale, 1)), 12px);
+  font-weight:900;
+  color:var(--stage-color);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+body.dark .stage-complete-kicker{
+  filter:none;
+}
+.stage-complete-headline{
+  font-size:clamp(12.5px, calc(14.5px * var(--modal-scale, 1)), 15px);
+  font-weight:900;
+  color:var(--ink);
+  line-height:1.45;
+}
+.stage-complete-next{
+  font-size:clamp(11px, calc(12px * var(--modal-scale, 1)), 12.8px);
+  font-weight:800;
+  color:var(--stage-color);
+  line-height:1.45;
+}
+body.dark .stage-complete-next{
+  filter:none;
+}
+
+.couplet-showcase{
+  width:100%;
+  min-height:0;
+  flex-shrink:1;
+  background:var(--slot-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:clamp(8px, calc(12px * var(--modal-scale, 1)), 14px) clamp(10px, 3vw, 14px);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(4px, calc(6px * var(--modal-scale, 1)), 8px);
+  overflow:hidden;
+}
+.showcase-line{
+  font-size:clamp(14px, calc(17.5px * var(--modal-scale, 1)), 19.5px);
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.showcase-line + .showcase-line{
+  border-top:1px dashed var(--border);
+  padding-top:clamp(4px, calc(6px * var(--modal-scale, 1)), 8px);
+}
+.modal-meta-bar{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.treasury-item-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.treasury-del-btn{
+  border:1px solid rgba(225,29,72,.35);
+  background:rgba(225,29,72,.08);
+  color:#e11d48;
+  border-radius:999px;
+  padding:2px 9px;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.14s ease;
+}
+.treasury-del-btn:hover{
+  background:#e11d48;
+  color:#fff;
+}
+body.dark .treasury-del-btn{
+  color:#fb7185;
+  border-color:rgba(251,113,133,.4);
+  background:rgba(251,113,133,.12);
+}
+body.dark .treasury-del-btn:hover{
+  background:#fb7185;
+  color:#061a23;
+}
+.like-toggle-btn{
+  border:1.5px solid var(--border);
+  background:var(--slot-bg);
+  color:var(--ink);
+  border-radius:999px;
+  padding:clamp(4px, calc(6px * var(--modal-scale, 1)), 7px) 14px;
+  font-family:inherit;
+  font-size:clamp(11px, calc(12.2px * var(--modal-scale, 1)), 13px);
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:.15s ease;
+}
+.like-toggle-btn:hover{
+  border-color:var(--stage-color);
+  background:var(--stage-soft);
+}
+.like-toggle-btn.is-liked{
+  background:linear-gradient(135deg, #e11d48, #be123c);
+  border-color:#e11d48;
+  color:#fff;
+  box-shadow:0 4px 12px -4px rgba(225,29,72,.45);
+}
+.like-feedback-msg{
+  min-height:clamp(14px, calc(18px * var(--modal-scale, 1)), 20px);
+  font-size:clamp(11px, calc(12px * var(--modal-scale, 1)), 12.5px);
+  font-weight:800;
+  color:#e11d48;
+  line-height:1.35;
+}
+body.dark .like-feedback-msg{
+  color:#fb7185;
+}
+.modal-link-row{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.modal-poem-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--primary);
+  text-decoration:none;
+  font-size:12.5px;
+  font-weight:800;
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+}
+.modal-poem-link:hover{text-decoration:underline}
+.modal-actions{
+  width:100%;
+  flex-shrink:0;
+  position:sticky;
+  bottom:0;
+  z-index:3;
+  background:var(--card);
+  padding-top:4px;
+  display:flex;
+  gap:8px;
+  justify-content:stretch;
+}
+.modal-actions .act-btn{ flex:1; }
+.act-retry{
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--border);
+}
+.poet-guess-box{
+  width:100%;
+  flex-shrink:0;
+  background:linear-gradient(180deg, var(--slot-bg), var(--card));
+  border:1px solid var(--stage-border);
+  border-radius:15px;
+  padding:clamp(8px, calc(10px * var(--modal-scale, 1)), 12px) clamp(10px, 3vw, 13px);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(6px, calc(7px * var(--modal-scale, 1)), 8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+body.dark .poet-guess-box{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.poet-guess-prompt{
+  font-size:clamp(11.5px, calc(12.4px * var(--modal-scale, 1)), 13px);
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.45;
+  letter-spacing:-0.01em;
+}
+.poet-guess-opts{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:7px;
+}
+.poet-guess-btn{
+  border:1px solid var(--stage-border);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:11px;
+  padding:clamp(7px, calc(8px * var(--modal-scale, 1)), 9px) 8px;
+  font-family:inherit;
+  font-size:clamp(11.5px, calc(12.5px * var(--modal-scale, 1)), 13px);
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .14s ease, border-color .14s ease, background .14s ease, box-shadow .14s ease;
+}
+.poet-guess-btn:hover:not(:disabled){
+  transform:translateY(-1px);
+  border-color:var(--stage-color);
+  background:var(--stage-soft);
+  box-shadow:0 4px 10px -6px var(--stage-soft);
+}
+.poet-guess-btn.is-right{
+  background:linear-gradient(135deg, var(--stage-color), var(--stage-accent));
+  border-color:var(--stage-color);
+  color:#fff;
+  box-shadow:0 4px 12px -4px var(--stage-soft);
+}
+.poet-guess-btn.is-wrong{
+  background:var(--err-bg);
+  border-color:var(--err);
+  color:var(--err);
+}
+.poet-guess-status{
+  font-size:clamp(11px, calc(11.8px * var(--modal-scale, 1)), 12.4px);
+  font-weight:800;
+  min-height:18px;
+  line-height:1.5;
+}
+.poet-result-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:11px;
+  background:var(--stage-soft);
+  border:1px solid var(--stage-border);
+  color:var(--stage-color);
+  font-size:clamp(11.5px, calc(12.5px * var(--modal-scale, 1)), 13px);
+  font-weight:900;
+}
+body.dark .poet-result-banner{
+  filter:brightness(1.18);
+}
+.drop-chip{
+  background:linear-gradient(135deg, rgba(14,165,233,.16), rgba(0,166,147,.16));
+  border-color:rgba(14,165,233,.45);
+  cursor:pointer;
+  transition:transform .14s ease, box-shadow .14s ease;
+}
+.drop-chip:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px -4px rgba(0,166,147,.35);
+}
+.scoring-breakdown{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  text-align:right;
+  background:var(--slot-bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px 12px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.55;
+}
+.scoring-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:3px 0;
+  border-bottom:1px dashed var(--border);
+}
+.scoring-row:last-child{
+  border-bottom:0;
+}
+.scoring-val{
+  font-weight:900;
+  color:var(--primary-2);
+  white-space:nowrap;
+}
+.pearl-chip{
+  background:linear-gradient(135deg, rgba(254,240,138,.28), rgba(45,212,191,.22));
+  border-color:rgba(217,119,6,.45);
+}
+
+
+
+/* === Artistic & Cohesive Start Screen UI Harmonized with All Stages (v2_27) === */
+body.is-start-screen:not(.dark){
+  --ink: #172229;
+  --muted: #58666e;
+  --pill-bg: #ebe4d8;
+  --pill-ink: #2b5b6c;
+  --slot-bg: #f8f4ec;
+  --accent: #a66321;
+  --shadow: 0 12px 26px -14px rgba(23, 34, 41, .16);
+}
+body.is-start-screen.dark{
+  --ink: #eef2f4;
+  --muted: #99aab2;
+  --pill-bg: #1e2830;
+  --pill-ink: #8ec5d6;
+  --slot-bg: #131a1f;
+  --accent: #d49b42;
+  --shadow: 0 14px 30px -12px rgba(0, 0, 0, .58);
+}
+body.is-start-screen{
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(43, 91, 108, .06), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(166, 99, 33, .06), transparent 45%);
+}
+body.is-start-screen.dark{
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(72, 145, 168, .08), transparent 44%),
+    radial-gradient(circle at 88% 92%, rgba(212, 155, 66, .07), transparent 46%);
+}
+body.is-start-screen .brand-box{
+  background: linear-gradient(120deg, #1b5e75 0%, #2b6f82 48%, #c96a2b 82%, #d98a3c 100%) !important;
+  border-color: rgba(255, 248, 235, .36) !important;
+  box-shadow: 0 8px 20px -8px rgba(27, 94, 117, .38), 0 4px 14px -6px rgba(201, 106, 43, .26) !important;
+}
+body.is-start-screen.dark .brand-box{
+  background: linear-gradient(120deg, #164c61 0%, #236175 48%, #b85d24 82%, #cf7e32 100%) !important;
+  border-color: rgba(255, 244, 224, .22) !important;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .58) !important;
+}
+body.is-start-screen .lobby-card{
+  background: linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+body.is-start-screen .lobby-title{
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+body.is-start-screen .lobby-poet-box{
+  background: var(--card);
+  border-color: var(--border);
+}
+body.is-start-screen .select-ctrl{
+  background: var(--slot-bg);
+  border-color: var(--border);
+  color: var(--ink);
+}
+body.is-start-screen .lobby-card{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(166, 99, 33, .05), transparent 65%),
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%);
+  border-color: rgba(43, 91, 108, .22);
+  border-radius: 20px;
+  padding: 11px 13px;
+  box-shadow: 0 12px 26px -14px rgba(23, 34, 41, .14), inset 0 1px 0 rgba(255,255,255,.65);
+}
+body.is-start-screen.dark .lobby-card{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 155, 66, .06), transparent 65%),
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%);
+  border-color: rgba(142, 197, 214, .18);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255,255,255,.04);
+}
+body.is-start-screen .lobby-title{
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--ink);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(43, 91, 108, .18);
+}
+body.is-start-screen.dark .lobby-title{
+  border-bottom-color: rgba(142, 197, 214, .16);
+}
+body.is-start-screen .lobby-poet-box{
+  background:
+    linear-gradient(135deg, rgba(43, 91, 108, .05), rgba(166, 99, 33, .06)),
+    var(--card);
+  border-color: rgba(43, 91, 108, .2);
+  border-radius: 15px;
+  padding: 9px 11px;
+}
+body.is-start-screen .stage-grid{
+  gap: 8px;
+  padding-top: 2px;
+}
+body.is-start-screen .stage-card-btn{
+  background:
+    radial-gradient(circle at 50% 24%, var(--st-soft), transparent 72%),
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%);
+  border: 1.4px solid var(--st-border);
+  border-radius: 16px;
+  padding: 9px 4px 8px;
+  gap: 5px;
+  box-shadow: 0 5px 14px -9px rgba(23, 34, 41, .16);
+}
+body.is-start-screen.dark .stage-card-btn{
+  background:
+    radial-gradient(circle at 50% 24%, var(--st-soft), transparent 75%),
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%);
+  border: 1.4px solid var(--st-border);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .55);
+}
+body.is-start-screen .stage-card-btn::before{
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--st-color), transparent);
+  opacity: .82;
+}
+body.is-start-screen .stage-motif{
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  border-radius: 11px;
+  background: var(--card);
+  border: 1px solid var(--st-border);
+  box-shadow: inset 0 0 0 1px var(--st-soft);
+}
+body.is-start-screen .stage-num{
+  color: var(--st-color);
+  font-weight: 900;
+  font-size: 11.5px;
+}
+body.dark.is-start-screen .stage-num{
+  filter: brightness(1.22);
+}
+body.is-start-screen .stage-card-btn:hover{
+  transform: translateY(-2.5px) scale(1.02);
+  border-color: var(--st-color);
+  box-shadow: 0 10px 18px -8px var(--st-soft);
+}
+body.is-start-screen .stage-card-btn.is-selected{
+  border-color: var(--st-color);
+  box-shadow: 0 0 0 1.5px var(--st-color), 0 8px 16px -8px var(--st-soft);
+}
+body.is-start-screen .hud-chip,
+body.is-start-screen .mini-btn,
+body.is-start-screen .journey-strip{
+  background: var(--card);
+  border-color: var(--border);
+}
+body.is-start-screen .j-node{
+  background: var(--pill-bg);
+  border-color: var(--border);
+}
+
+/* === Full-Page Stage Theme Harmony (v2_29) === */
+:root{
+  --stage-color: #00a693;
+  --stage-accent: #1b4f72;
+  --stage-soft: rgba(0,166,147,.16);
+  --stage-border: rgba(0,166,147,.42);
+  --stage-bg-light: #d5f2ef;
+  --stage-card-light: #f6fcfb;
+  --stage-slot-light: #e5f6f4;
+  --stage-bg-dark: #061a23;
+  --stage-card-dark: #0c2936;
+  --stage-slot-dark: #09202a;
+}
+body:not(.dark){
+  --bg: var(--stage-bg-light);
+  --card: var(--stage-card-light);
+  --slot-bg: var(--stage-slot-light);
+  --pill-bg: var(--stage-slot-light);
+  --primary: var(--stage-color);
+  --primary-2: var(--stage-color);
+  --accent: var(--stage-accent);
+  --slot-border: var(--stage-color);
+  --accent-soft: var(--stage-soft);
+  --border: var(--stage-border);
+  --shadow: 0 10px 26px -10px var(--stage-soft);
+}
+body.dark{
+  --bg: var(--stage-bg-dark);
+  --card: var(--stage-card-dark);
+  --slot-bg: var(--stage-slot-dark);
+  --pill-bg: var(--stage-slot-dark);
+  --primary: var(--stage-color);
+  --primary-2: var(--stage-color);
+  --accent: var(--stage-accent);
+  --slot-border: var(--stage-color);
+  --accent-soft: var(--stage-soft);
+  --border: var(--stage-border);
+  --shadow: 0 12px 30px -10px rgba(0,0,0,.62);
+}
+
+/* 1. لوگو و نوار بالا */
+body:not(.is-start-screen) .brand-box{
+  background: linear-gradient(135deg, var(--stage-color) 0%, var(--stage-accent) 100%) !important;
+  border-color: rgba(255,255,255,.32) !important;
+  box-shadow: 0 8px 20px -6px var(--stage-soft) !important;
+}
+body:not(.is-start-screen) .hud-chip,
+body:not(.is-start-screen) .mini-btn,
+body:not(.is-start-screen) .journey-strip{
+  background:
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%) !important;
+  border-color: var(--stage-border) !important;
+  box-shadow: 0 4px 12px -8px var(--stage-soft);
+}
+body:not(.is-start-screen) .drop-chip,
+body:not(.is-start-screen) .pearl-chip,
+body:not(.is-start-screen) .streak-chip{
+  background:
+    radial-gradient(circle at 20% 20%, var(--stage-soft), transparent 75%),
+    var(--card) !important;
+  border-color: var(--stage-color) !important;
+}
+body:not(.is-start-screen) .mini-btn:hover,
+body:not(.is-start-screen) .hud-chip:hover{
+  border-color: var(--stage-color) !important;
+  box-shadow: 0 6px 14px -6px var(--stage-soft);
+}
+
+/* 2. نوار سفر و ایستگاه‌ها */
+body:not(.is-start-screen) .journey-rank{
+  color: var(--stage-color) !important;
+}
+body.dark:not(.is-start-screen) .journey-rank{
+  filter: brightness(1.22);
+}
+.j-node{
+  background: var(--slot-bg);
+  border-color: var(--stage-border);
+}
+.j-node.is-done{
+  background: linear-gradient(90deg, var(--stage-color), var(--stage-accent)) !important;
+  border-color: transparent !important;
+}
+.j-node.is-current{
+  background: var(--stage-soft) !important;
+  border-color: var(--stage-color) !important;
+  box-shadow: 0 0 0 2px var(--stage-soft) !important;
+}
+
+/* 3. پس‌زمینه کارت بیت، واترمارک کاشی و کادر جاخالی‌ها */
+.couplet-card{
+  background:
+    radial-gradient(circle at 12% 14%, var(--stage-soft), transparent 54%),
+    radial-gradient(circle at 88% 86%, var(--stage-soft), transparent 54%),
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%) !important;
+  border: 1.5px solid var(--stage-border) !important;
+  box-shadow: 0 12px 28px -12px var(--stage-soft), var(--shadow) !important;
+  overflow: hidden;
+}
+.couplet-tile-watermark{
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 96px;
+  height: 96px;
+  opacity: .11;
+  pointer-events: none;
+  --st-color: var(--stage-color);
+  --st-accent: var(--stage-accent);
+}
+body.dark .couplet-tile-watermark{
+  opacity: .14;
+}
+.hemistich + .hemistich{
+  border-top-color: var(--stage-border) !important;
+}
+.hemistich-tag{
+  color: var(--stage-color) !important;
+  opacity: .88;
+}
+body.dark .hemistich-tag{
+  filter: brightness(1.25);
+}
+
+/* کادر و رنگ جاخالی‌ها هماهنگ با مرحله */
+.blank-pill{
+  border: 2px dashed var(--stage-color) !important;
+  background:
+    radial-gradient(circle at 50% 50%, var(--stage-soft), transparent 80%),
+    var(--slot-bg) !important;
+  color: var(--stage-color) !important;
+  box-shadow: inset 0 0 0 1px var(--stage-soft);
+}
+body.dark .blank-pill{
+  color: var(--ink) !important;
+}
+.blank-pill.is-active{
+  border-style: solid !important;
+  border-color: var(--stage-color) !important;
+  background: var(--stage-soft) !important;
+  box-shadow: 0 0 0 3px var(--stage-soft), 0 4px 12px -4px var(--stage-soft) !important;
+}
+.blank-pill.is-filled{
+  border-style: solid !important;
+  border-color: var(--stage-color) !important;
+  background: linear-gradient(135deg, var(--stage-color), var(--stage-accent)) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px -4px var(--stage-soft) !important;
+}
+.blank-pill.is-ok{
+  border-style: solid !important;
+  border-color: var(--stage-color) !important;
+  background: linear-gradient(135deg, var(--stage-color), var(--stage-accent)) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px -4px var(--stage-soft) !important;
+}
+.blank-pill.is-err{
+  border-style: solid !important;
+  border-color: var(--err) !important;
+  background: var(--err-bg) !important;
+  color: var(--err) !important;
+}
+
+/* 4. پس‌زمینه بانک واژگان و دکمه‌های کلمات و نوار ابزار پایین */
+.bank-card{
+  background:
+    radial-gradient(circle at 86% 84%, var(--stage-soft), transparent 55%),
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%) !important;
+  border: 1.5px solid var(--stage-border) !important;
+  box-shadow: 0 12px 28px -12px var(--stage-soft), var(--shadow) !important;
+}
+.choice-btn{
+  background: linear-gradient(135deg, var(--stage-color), var(--stage-accent)) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  box-shadow: 0 5px 14px -4px var(--stage-soft) !important;
+}
+.act-check{
+  background: linear-gradient(135deg, var(--stage-color), var(--stage-accent)) !important;
+  box-shadow: 0 6px 16px -6px var(--stage-soft) !important;
+}
+.act-hint,
+.act-clear{
+  background: linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%) !important;
+  border: 1.5px solid var(--stage-border) !important;
+  color: var(--stage-color) !important;
+}
+body.dark .act-hint,
+body.dark .act-clear{
+  color: var(--ink) !important;
+}
+.act-hint:hover,
+.act-clear:hover{
+  border-color: var(--stage-color) !important;
+  background: var(--stage-soft) !important;
+}
+.act-next{
+  background: linear-gradient(135deg, var(--stage-accent), var(--stage-color)) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px -6px var(--stage-soft) !important;
+}
+.hint-popover{
+  background: var(--card) !important;
+  border-color: var(--stage-color) !important;
+}
+.hint-opt-btn{
+  background: var(--slot-bg) !important;
+  border-color: var(--stage-border) !important;
+}
+.hint-opt-btn:hover{
+  border-color: var(--stage-color) !important;
+  background: var(--stage-soft) !important;
+}
+
+/* 5. پنجره‌های نتیجه، امتیاز و دفترچه ابیات */
+.outcome-sheet{
+  background:
+    radial-gradient(circle at 50% 0%, var(--stage-soft), transparent 48%),
+    var(--card) !important;
+  border-color: var(--stage-color) !important;
+}
+.couplet-showcase,
+.poet-guess-box,
+.scoring-breakdown,
+.treasury-item{
+  background: var(--slot-bg) !important;
+  border-color: var(--stage-border) !important;
+}
+.poem-link, .modal-poem-link{
+  color: var(--stage-color) !important;
+}
+.modal-poem-link{
+  background: var(--stage-soft) !important;
+}
+
+/* === Amirza-inspired enhancements (v2_15) === */
+.journey-strip{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:calc(4px * var(--scale)) 9px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.journey-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-size:clamp(10px, calc(11px * var(--scale)), 12px);
+  font-weight:800;
+  color:var(--muted);
+}
+.journey-rank{
+  color:var(--primary-2);
+  font-weight:900;
+}
+.stage-color-banner{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-weight:900;
+  font-size:clamp(10.5px, calc(11.5px * var(--scale)), 12.5px);
+  color:var(--stage-color);
+  background:var(--stage-soft);
+  border:1px solid var(--stage-border);
+  border-radius:999px;
+  padding:2px 10px;
+  transition:color .2s ease, background .2s ease, border-color .2s ease;
+}
+body.dark .stage-color-banner{
+  filter:none;
+}
+.journey-dots{
+  display:grid;
+  grid-template-columns:repeat(10, 1fr);
+  gap:4px;
+  align-items:center;
+}
+.j-node{
+  height:6px;
+  border-radius:999px;
+  background:var(--pill-bg);
+  border:1px solid var(--border);
+  transition:all .25s ease;
+  position:relative;
+}
+.j-node.is-done{
+  background:linear-gradient(90deg, var(--primary), var(--accent));
+  border-color:transparent;
+}
+.j-node.is-current{
+  background:var(--accent-soft);
+  border-color:var(--primary);
+  box-shadow:0 0 0 2px rgba(0,166,147,.25);
+}
+.j-node.is-boss{
+  height:8px;
+  border-color:#d97706;
+}
+.j-node.is-boss.is-done{
+  background:linear-gradient(90deg, #f59e0b, #d97706);
+}
+.boss-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  background:linear-gradient(135deg, rgba(245,158,11,.2), rgba(217,119,6,.15));
+  color:#b45309;
+  border:1px solid rgba(217,119,6,.45);
+  border-radius:999px;
+  padding:1px 7px;
+  font-size:clamp(9.5px, calc(10.5px * var(--scale)), 11px);
+  font-weight:900;
+}
+body.dark .boss-pill{
+  color:#fcd34d;
+  border-color:rgba(251,191,36,.45);
+}
+.streak-chip{
+  background:linear-gradient(135deg, rgba(249,115,22,.16), rgba(234,179,8,.16));
+  border-color:rgba(249,115,22,.42);
+}
+@keyframes popSeat{
+  0%{transform:scale(.82)}
+  60%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+.blank-pill.just-placed{
+  animation:popSeat .24s cubic-bezier(.22,1,.36,1);
+}
+.choice-btn.is-eliminated{
+  opacity:.16;
+  pointer-events:none;
+  text-decoration:line-through;
+  filter:grayscale(1);
+}
+.hint-menu-wrap{
+  position:relative;
+  display:inline-flex;
+}
+.hint-popover{
+  position:absolute;
+  bottom:calc(100% + 8px);
+  right:0;
+  min-width:215px;
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:15px;
+  padding:7px;
+  box-shadow:0 16px 36px -10px rgba(0,0,0,.35);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  z-index:35;
+}
+.hint-opt-btn{
+  border:1px solid var(--border);
+  background:var(--slot-bg);
+  color:var(--ink);
+  border-radius:11px;
+  padding:8px 10px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:800;
+  text-align:right;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  transition:.14s;
+}
+.hint-opt-btn:hover{
+  border-color:var(--primary);
+  background:var(--accent-soft);
+}
+.hint-cost{
+  font-size:10.5px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.bonus-badges{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  width:100%;
+}
+.bonus-tag{
+  background: var(--stage-soft);
+  color: var(--stage-color);
+  border: 1.2px solid var(--stage-color);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 2px 8px -4px var(--stage-soft);
+}
+body.dark .bonus-tag{
+  filter: brightness(1.22);
+}
+.outcome-modal.is-win .outcome-title{
+  background: var(--stage-soft);
+  border: 1.2px solid var(--stage-border);
+  border-radius: 14px;
+  padding: 5px 12px;
+  color: var(--stage-color) !important;
+}
+body.dark .outcome-modal.is-win .outcome-title{
+  filter: brightness(1.22);
+}
+.treasury-list{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  text-align:right;
+  max-height:56dvh;
+  overflow-y:auto;
+  padding:2px;
+}
+.treasury-item{
+  background:var(--slot-bg);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:9px 11px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.treasury-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  font-weight:800;
+  color:var(--primary-2);
+}
+.treasury-verse{
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.65;
+}
+.treasury-empty{
+  padding:20px 10px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  text-align:center;
+}
+
+
+/* === Artistic Depth & Pearl Start Screen UI (v2_74) === */
+@keyframes driftWave{
+  0%,100%{transform:translate(0, 0) rotate(-2deg)}
+  50%{transform:translate(3px, -2.5px) rotate(1.5deg)}
+}
+@keyframes pearlPulseArt{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 0 4px rgba(255,255,255,.65))}
+  50%{transform:scale(1.13);filter:drop-shadow(0 0 10px rgba(254,240,138,.95))}
+}
+body.is-start-screen .start-screen{
+  gap:clamp(10px, 1.5vh, 14px);
+}
+body.is-start-screen .lobby-card{
+  position:relative;
+  border-radius:24px;
+  padding:clamp(12px, 1.8vh, 16px) clamp(13px, 3.4vw, 18px);
+}
+body.is-start-screen .ocean-hero-banner{
+  background:
+    radial-gradient(circle at 88% 18%, rgba(56,189,248,.18), transparent 52%),
+    radial-gradient(circle at 15% 85%, rgba(245,158,11,.12), transparent 55%),
+    linear-gradient(135deg, rgba(14,116,144,.12), rgba(27,79,114,.08)) !important;
+  border:1px solid rgba(14,116,144,.25) !important;
+  border-radius:18px;
+  padding:10px 12px;
+}
+body.is-start-screen .diver-badge-wrap{
+  width:56px;
+  height:46px;
+  border-radius:16px;
+  background:linear-gradient(155deg, rgba(14,116,144,.18), rgba(2,132,199,.08));
+  border:1px solid rgba(56,189,248,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+body.is-start-screen .diver-body{
+  animation:driftWave 3s ease-in-out infinite;
+}
+body.is-start-screen .start-quick-btn{
+  border-radius:14px;
+  padding:9px 14px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:-0.01em;
+}
+body.is-start-screen .lobby-poet-box{
+  border-radius:17px;
+  padding:10px 12px;
+}
+body.is-start-screen .select-ctrl{
+  min-height:clamp(34px, 4.8vh, 42px);
+  height:clamp(34px, 4.8vh, 42px);
+  padding:0 clamp(8px, 2.2vw, 12px);
+  font-size:clamp(11px, 1.7vh, 13px);
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  border-radius:12px;
+  font-weight:800;
+}
+.stage-sub-note{
+  font-size:clamp(10.5px, 1.55vh, 12px);
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.4;
+  margin-top:-2px;
+}
+body.is-start-screen .stage-grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:clamp(8px, 1.2vh, 11px);
+  align-content:center;
+}
+@media (max-width: 459px){
+  body.is-start-screen .stage-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:8px;
+  }
+}
+body.is-start-screen .stage-card-btn{
+  position:relative;
+  min-height:clamp(80px, 11.2vh, 104px);
+  border-radius:18px;
+  padding:8px 8px 6px;
+  justify-content:space-between;
+  align-items:stretch;
+  gap:2px;
+}
+body.is-start-screen .stage-num{
+  position:relative;
+  z-index:3;
+  align-self:flex-start;
+  margin-top:0;
+  margin-inline-start:2px;
+  font-size:clamp(22px, 3.2vh, 28px) !important;
+  line-height:1.05;
+  font-weight:900;
+  animation:none !important;
+  transform:none !important;
+  transition:none !important;
+}
+body.is-start-screen .stage-card-btn:hover .stage-num{
+  transform:none !important;
+}
+body.is-start-screen .stage-motif{
+  position:relative;
+  z-index:3;
+  align-self:center;
+  width:52px;
+  height:38px;
+  padding:0;
+  margin-top:auto;
+  margin-bottom:-10px;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  transform-origin:50% 95%;
+  animation:oysterGroundedShift 3.2s ease-in-out infinite !important;
+}
+body.is-start-screen .stage-card-btn:hover .stage-motif{
+  animation:oysterGroundedShift 2.1s ease-in-out infinite !important;
+}
+body.is-start-screen .stage-depth-bar{
+  width:100% !important;
+  margin-top:auto;
+}
+@keyframes oysterGroundedShift{
+  0%,100%{transform:translate(0px, 0.6px) rotate(-1.8deg)}
+  50%{transform:translate(2.5px, -0.4px) rotate(2.2deg)}
+}
+body.is-start-screen .stage-depth-bar{
+  position:relative;
+  z-index:1;
+  width:92%;
+  height:18px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  overflow:visible;
+  background:none;
+  border:none;
+  box-shadow:none;
+}
+body.is-start-screen .stage-depth-bar svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 2px 4px rgba(120, 75, 20, .18));
+}
+body.is-start-screen .stage-card-btn .stage-motif svg circle:nth-of-type(1){
+  animation:pearlPulseArt 2.6s ease-in-out infinite;
+}
+/* === Artistic Depth & Pearl Start Screen UI (v2_74) === */
+@keyframes diverSwim{
+  0%,100%{transform:translate(0, 0) rotate(-3deg)}
+  50%{transform:translate(2.5px, -2.5px) rotate(2deg)}
+}
+@keyframes pearlGlow{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 0 4px rgba(254,240,138,.65))}
+  50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(255,255,255,.95))}
+}
+.ocean-hero-banner{
+  position:relative;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(34,211,238,.18), transparent 55%),
+    linear-gradient(125deg, rgba(14,116,144,.14), rgba(2,132,199,.08), rgba(245,158,11,.1)) !important;
+  border:1.3px solid rgba(14,116,144,.28) !important;
+  overflow:hidden;
+}
+.ocean-hero-left{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+.diver-badge-wrap{
+  width:52px;
+  height:42px;
+  border-radius:14px;
+  background:linear-gradient(150deg, rgba(8,145,178,.22), rgba(15,23,42,.08));
+  border:1px solid rgba(34,211,238,.38);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.diver-svg{
+  width:46px;
+  height:38px;
+  overflow:visible;
+}
+.diver-body{
+  transform-origin:32px 25px;
+  animation:diverSwim 2.6s ease-in-out infinite;
+}
+
+.stage-card-btn .stage-motif svg circle:nth-of-type(1){
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:pearlGlow 2.4s ease-in-out infinite;
+}
+/* === Start Lobby & Iranian Motif Stage Cards (v2_74) === */
+.start-screen{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:clamp(8px, 1.3vh, 12px);
+  overflow-y:auto;
+  padding-bottom:4px;
+}
+.lobby-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:clamp(10px, 1.5vh, 14px) clamp(11px, 3vw, 15px);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(8px, 1.2vh, 11px);
+}
+.start-hero-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:clamp(11px, 1.6vh, 14px) clamp(12px, 3vw, 15px);
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 92% 15%, rgba(255,255,255,.35), transparent 48%),
+    linear-gradient(130deg, rgba(43,91,108,.11), rgba(166,99,33,.12));
+  border:1.3px solid var(--stage-border);
+  box-shadow:0 8px 20px -12px rgba(23,34,41,.18), inset 0 1px 0 rgba(255,255,255,.65);
+}
+body.dark .start-hero-banner{
+  background:
+    radial-gradient(circle at 92% 15%, rgba(255,255,255,.06), transparent 48%),
+    linear-gradient(130deg, rgba(43,91,108,.22), rgba(166,99,33,.18));
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.ocean-hero-left{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  min-width:0;
+  flex:1;
+}
+.hero-emblem{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  flex-shrink:0;
+  margin-top:1px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(135deg, var(--stage-color), var(--stage-accent));
+  box-shadow:0 6px 14px -6px var(--stage-soft);
+}
+.hero-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.start-hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  font-size:clamp(10.5px, 1.5vh, 11.5px);
+  font-weight:900;
+  color:var(--stage-color);
+  background:var(--card);
+  border:1px solid var(--stage-border);
+  border-radius:999px;
+  padding:2px 9px;
+  line-height:1.3;
+  margin-bottom:2px;
+}
+body.dark .start-hero-kicker{
+  filter:brightness(1.18);
+}
+.start-hero-title{
+  font-size:clamp(14px, 2.05vh, 16px);
+  font-weight:900;
+  color:var(--ink);
+  line-height:1.35;
+  letter-spacing:-0.01em;
+}
+.start-hero-sub{
+  font-size:clamp(12px, 1.75vh, 13.5px);
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:1px;
+}
+.start-quick-btn{
+  border:0;
+  border-radius:12px;
+  padding:8px 13px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(135deg, var(--stage-color), var(--stage-accent));
+  box-shadow:0 6px 16px -6px var(--stage-soft);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .15s ease, filter .15s ease;
+}
+.start-quick-btn:hover{
+  transform:translateY(-1.5px);
+  filter:brightness(1.06);
+}
+.lobby-title{
+  margin:0;
+  font-size:clamp(13px, 1.9vh, 14.5px);
+  font-weight:900;
+  color:var(--primary-2);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.brand-home-btn{
+  position:relative;
+  padding:calc(6px * var(--scale)) 14px;
+  border:1px solid rgba(255,255,255,.28) !important;
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.brand-home-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 22px -6px rgba(0,166,147,.6);
+  filter:brightness(1.04);
+}
+.brand-home-btn:active{
+  transform:translateY(0) scale(.99);
+}
+.brand-home-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:0;
+}
+.lobby-poet-box{
+  background:var(--slot-bg);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:9px 11px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.lobby-poet-label{
+  font-size:12px;
+  font-weight:900;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.lobby-poet-sub{
+  font-size:clamp(10.5px, 1.5vh, 11.5px);
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+.stage-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:clamp(9px, 1.4vh, 13px);
+  flex:1 1 auto;
+  align-content:stretch;
+}
+@media (min-width: 460px){
+  .stage-grid{
+    grid-template-columns:repeat(5, 1fr);
+    gap:9px;
+  }
+}
+@keyframes motifFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-2.5px) scale(1.04)}
+}
+.stage-card-btn{
+  --st-color: #00a693;
+  --st-soft: rgba(0,166,147,.16);
+  --st-border: rgba(0,166,147,.45);
+  position:relative;
+  border:1.8px solid var(--st-border);
+  background:
+    radial-gradient(circle at 50% 35%, var(--st-soft), transparent 72%),
+    linear-gradient(180deg, var(--card) 0%, var(--slot-bg) 100%);
+  color:var(--ink);
+  border-radius:20px;
+  padding:clamp(10px, 1.6vh, 14px) 8px;
+  min-height:clamp(80px, 12vh, 112px);
+  font-family:inherit;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  box-shadow:0 8px 20px -10px rgba(13,47,58,.24), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease, border-color .18s ease;
+  overflow:hidden;
+}
+body.dark .stage-card-btn{
+  box-shadow:0 10px 22px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.stage-card-btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  inset-inline:0;
+  height:4px;
+  background:linear-gradient(90deg, transparent, var(--st-color), transparent);
+  opacity:.95;
+}
+.stage-card-btn::after{
+  content:"";
+  position:absolute;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:radial-gradient(circle, var(--st-soft), transparent 70%);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.stage-card-btn:hover{
+  transform:translateY(-3px) scale(1.03);
+  border-color:var(--st-color);
+  box-shadow:0 14px 26px -10px var(--st-soft);
+}
+.stage-card-btn:hover .stage-motif{
+  animation:motifFloat 1.2s ease-in-out infinite;
+  border-color:var(--st-color);
+}
+.stage-card-btn.is-selected{
+  border-width:2.2px;
+  border-color:var(--st-color);
+  box-shadow:0 0 0 3px var(--st-soft), 0 12px 22px -9px var(--st-soft);
+}
+@keyframes seabedFloorSway{
+  0%,100%{transform:translateX(-1.5px) rotate(-1.5deg)}
+  50%{transform:translateX(1.5px) rotate(1.5deg)}
+}
+@keyframes aquariumBubbleRise{
+  0%{
+    transform:translate(-2px, 10px) scale(.72);
+    opacity:0;
+  }
+  16%{
+    opacity:1;
+  }
+  48%{
+    transform:translate(4.5px, -26px) scale(1.05);
+    opacity:.96;
+  }
+  80%{
+    transform:translate(-3.5px, -54px) scale(1.18);
+    opacity:.82;
+  }
+  100%{
+    transform:translate(2px, -74px) scale(1.26);
+    opacity:0;
+  }
+}
+.stage-bubble{
+  position:absolute;
+  bottom:8px;
+  z-index:2;
+  width:var(--b-size, 10px);
+  height:var(--b-size, 10px);
+  border-radius:999px;
+  background:radial-gradient(circle at 30% 30%, #ffffff 0%, rgba(255,255,255,.9) 35%, var(--st-color) 115%);
+  border:1.6px solid var(--st-color);
+  box-shadow:0 0 8px var(--st-color), 0 0 0 1.4px rgba(255,255,255,.85);
+  opacity:0;
+  animation:aquariumBubbleRise var(--b-dur, 2.2s) ease-in-out infinite var(--b-delay, 0s);
+}
+body.dark .stage-bubble{
+  background:radial-gradient(circle at 32% 32%, rgba(255,255,255,.95), var(--st-soft));
+  border-color:var(--st-border);
+  box-shadow:0 0 6px var(--st-soft);
+}
+.continue-stage-btn{
+  border:1px solid var(--st-border, var(--border));
+  border-radius:11px;
+  padding:5px 11px;
+  font-family:inherit;
+  font-size:11.5px;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(135deg, #2b5b6c, #a66321);
+  box-shadow:0 4px 12px -4px rgba(23,34,41,.28);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .15s ease, filter .15s ease;
+}
+.continue-stage-btn:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.06);
+}
+.stage-motif{
+  position:relative;
+  z-index:1;
+  width:clamp(46px, 6.8vh, 56px);
+  height:clamp(40px, 5.8vh, 48px);
+  border-radius:16px;
+  background:var(--card);
+  border:1.3px solid var(--st-border);
+  padding:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 6px 14px -6px var(--st-soft);
+  transform-origin:50% 92%;
+  animation:none;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.stage-motif svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.stage-num{
+  position:relative;
+  z-index:2;
+  font-size:clamp(19px, 2.9vh, 25px);
+  font-weight:900;
+  color:var(--st-color);
+  line-height:1.05;
+  letter-spacing:-0.02em;
+}
+body.dark .stage-num{
+  filter:none;
+}
+
+
+
+/* === Refined Stage Progress Line, Start Guide & Bonus Poet Guess UI === */
+.stage-progress-chip{
+  flex:1 1 118px;
+  min-width:108px;
+  max-width:170px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:calc(4px * var(--scale)) 9px;
+}
+.stage-progress-track{
+  position:relative;
+  flex:1;
+  height:6px;
+  border-radius:999px;
+  background:var(--pill-bg);
+  border:1px solid var(--stage-border);
+  overflow:hidden;
+}
+.stage-progress-fill{
+  height:100%;
+  width:10%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--stage-color), var(--stage-accent));
+  transition:width .32s cubic-bezier(.22,1,.36,1);
+}
+.stage-progress-text{
+  font-size:clamp(10px, calc(11px * var(--scale)), 11.5px);
+  font-weight:900;
+  color:var(--stage-color);
+  white-space:nowrap;
+}
+body.dark .stage-progress-text{
+  filter:brightness(1.2);
+}
+
+.start-hero-row{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
+@media (min-width: 460px){
+  .start-hero-row{
+    grid-template-columns:1.05fr 1.25fr;
+    align-items:stretch;
+  }
+}
+.start-guide-card{
+  background:var(--card);
+  border:1px solid var(--stage-border);
+  border-radius:15px;
+  padding:8px 11px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+}
+.start-guide-title{
+  font-size:11.5px;
+  font-weight:900;
+  color:var(--stage-color);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+body.dark .start-guide-title{
+  filter:brightness(1.2);
+}
+.start-guide-list{
+  margin:0;
+  padding:0 14px 0 0;
+  font-size:10.8px;
+  font-weight:700;
+  color:var(--muted);
+  line-height:1.45;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.poet-guess-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.poet-bonus-tag{
+  font-size:10.5px;
+  font-weight:800;
+  color:var(--stage-color);
+  background:var(--stage-soft);
+  border:1px solid var(--stage-border);
+  border-radius:999px;
+  padding:2px 8px;
+}
+.poet-skip-btn{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  border-radius:10px;
+  padding:5px 10px;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.14s ease;
+}
+.poet-skip-btn:hover{
+  border-color:var(--stage-color);
+  color:var(--ink);
+}
+
+
+body.is-start-screen .stage-progress-chip{
+  display:none !important;
+}
+.intro-trigger-btn{
+  border:1.5px solid rgba(255,255,255,.38);
+  background:linear-gradient(135deg, var(--stage-color), var(--stage-accent));
+  color:#fff;
+  border-radius:15px;
+  min-height:44px;
+  padding:8px 14px;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:900;
+  cursor:pointer;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  white-space:nowrap;
+  flex-shrink:0;
+  box-shadow:0 8px 18px -6px var(--stage-soft), 0 3px 10px -2px rgba(0,0,0,.22);
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.intro-btn-sub{
+  font-size:10px;
+  font-weight:700;
+  opacity:.9;
+  line-height:1.15;
+}
+body.dark .intro-trigger-btn{
+  color:#fff;
+}
+.intro-trigger-btn:hover{
+  transform:translateY(-1.5px);
+  filter:brightness(1.06);
+  box-shadow:0 10px 20px -6px var(--stage-soft), 0 4px 10px -2px rgba(0,0,0,.25);
+}
+.intro-trigger-btn:active{
+  transform:translateY(0) scale(.98);
+}
+.literary-intro-body{
+  width:100%;
+  text-align:right;
+  background:var(--slot-bg);
+  border:1px solid var(--stage-border);
+  border-radius:15px;
+  padding:12px 13px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.85;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.literary-intro-quote{
+  font-weight:800;
+  color:var(--stage-color);
+  border-inline-start:3px solid var(--stage-color);
+  padding-inline-start:10px;
+}
+
+
+/* === Dynamic Viewport Fit & Standard UI Guardrails === */
+.outcome-modal{
+  box-sizing:border-box;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+.outcome-sheet{
+  box-sizing:border-box;
+  width:min(100%, 440px);
+  max-width:100%;
+  max-height:calc(var(--vh) * 100 - 22px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+}
+.outcome-sheet > *{
+  max-width:100%;
+  min-width:0;
+}
+.outcome-title,
+.outcome-sub,
+.literary-intro-body,
+.stage-complete-headline,
+.stage-complete-next,
+.poet-guess-prompt,
+.poet-guess-status,
+.treasury-verse,
+.scoring-row > span:first-child{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.modal-actions{
+  flex-wrap:wrap;
+  gap:8px;
+}
+.modal-actions .act-btn{
+  min-height:var(--btn-h);
+  min-width:0;
+  flex:1 1 120px;
+}
+.poet-guess-opts{
+  grid-template-columns:repeat(auto-fit, minmax(84px, 1fr));
+}
+.poet-guess-btn{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.action-bar{
+  grid-template-columns:auto minmax(0, 1fr) auto auto;
+  min-width:0;
+}
+.action-bar > *,
+.hint-menu-wrap{
+  min-width:0;
+}
+.act-btn,
+.mini-btn,
+.select-ctrl,
+.stage-card-btn,
+.choice-btn,
+.blank-pill,
+.poet-guess-btn,
+.like-toggle-btn,
+.intro-trigger-btn{
+  touch-action:manipulation;
+}
+.act-btn:focus-visible,
+.mini-btn:focus-visible,
+.select-ctrl:focus-visible,
+.stage-card-btn:focus-visible,
+.choice-btn:focus-visible,
+.blank-pill:focus-visible,
+.poet-guess-btn:focus-visible,
+.like-toggle-btn:focus-visible,
+.intro-trigger-btn:focus-visible,
+.poem-link:focus-visible,
+.modal-poem-link:focus-visible{
+  outline:2px solid var(--stage-color);
+  outline-offset:2px;
+}
+@media (max-width: 360px){
+  .top-bar .hud-group{
+    gap:4px;
+  }
+  .hud-chip, .mini-btn{
+    padding-inline:6px;
+  }
+  .stage-progress-chip{
+    flex:1 1 92px;
+    min-width:88px;
+  }
+}
+
+
+.like-action-col{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+}
+.like-action-col .like-feedback-msg{
+  width:100%;
+  text-align:center;
+  font-size:clamp(10.5px, calc(11.5px * var(--modal-scale, 1)), 12px);
+  font-weight:900;
+  color:var(--stage-color);
+  min-height:16px;
+}
+body.dark .like-action-col .like-feedback-msg{
+  filter:brightness(1.22);
+}
+
+.bravo-hero-banner{
+  width:100%;
+  border-radius:18px;
+  padding:clamp(9px, calc(12px * var(--modal-scale, 1)), 14px) 12px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.32), transparent 55%),
+    linear-gradient(135deg, var(--stage-color), var(--stage-accent));
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.38);
+  box-shadow:0 12px 26px -8px var(--stage-soft), 0 4px 12px -4px rgba(0,0,0,.22);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.bravo-hero-main{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.bravo-emoji-cluster{
+  font-size:clamp(18px, calc(23px * var(--modal-scale, 1)), 25px);
+  line-height:1.1;
+}
+.bravo-hero-title{
+  font-size:clamp(20px, calc(25px * var(--modal-scale, 1)), 28px);
+  font-weight:900;
+  letter-spacing:-0.01em;
+  line-height:1.2;
+  text-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.bravo-pts-pill{
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;
+  padding:2px 10px;
+  font-size:clamp(12px, calc(14px * var(--modal-scale, 1)), 15px);
+  font-weight:900;
+  color:#fff;
+  backdrop-filter:blur(4px);
+}
+.bravo-hero-sub{
+  font-size:clamp(11px, calc(12.2px * var(--modal-scale, 1)), 13px);
+  font-weight:800;
+  color:rgba(255,255,255,.95);
+  line-height:1.35;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div>
+    <div class="top-bar" style="flex-direction:column;align-items:stretch;gap:6px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+        <div class="brand-box brand-home-btn" style="flex:1;justify-content:space-between;user-select:none">
+          <button id="brandHomeBtn" type="button" class="brand-home-badge" style="border:0;cursor:pointer;font-family:inherit;color:inherit;padding:4px 12px;font-size:12px" title="صفحه اول">⌂ خانه</button>
+          <span id="brandLogoHomeBtn" style="display:inline-flex;align-items:center;gap:6px">
+          <svg class="logo-oyster-svg" viewBox="0 0 48 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoShellTop" x1="0" y1="0" x2="1" y2="1">
+                <stop id="logoTopS1" offset="0%" stop-color="#99f6e4"/>
+                <stop id="logoTopS2" offset="48%" stop-color="#2dd4bf"/>
+                <stop id="logoTopS3" offset="100%" stop-color="#0f766e"/>
+              </linearGradient>
+              <linearGradient id="logoShellBot" x1="0" y1="0" x2="0" y2="1">
+                <stop id="logoBotS1" offset="0%" stop-color="#115e59"/>
+                <stop id="logoBotS2" offset="100%" stop-color="#083344"/>
+              </linearGradient>
+              <linearGradient id="logoNacre" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+              <radialGradient id="logoPearl" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="58%" stop-color="#f0fdfa"/>
+                <stop id="logoPearlS3" offset="100%" stop-color="#a7f3d0"/>
+              </radialGradient>
+            </defs>
+            <path d="M5 25 C5 37, 43 37, 43 25 C34 29, 14 29, 5 25 Z" fill="url(#logoShellBot)" stroke="#e6fffa" stroke-width="1.2"/>
+            <path d="M8 25.5 C16 28.5, 32 28.5, 40 25.5 C33 33, 15 33, 8 25.5 Z" fill="url(#logoNacre)" opacity=".9"/>
+            <circle cx="24" cy="23.5" r="7.2" fill="url(#logoPearl)" stroke="#ffffff" stroke-width="1"/>
+            <circle cx="21.5" cy="21" r="2.1" fill="#ffffff" opacity=".95"/>
+            <g transform="translate(24, 24) rotate(-26) translate(-24, -24)">
+              <path d="M6 23 C6 7, 42 7, 42 23 C32 18, 16 18, 6 23 Z" fill="url(#logoShellTop)" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M14 19.5 C16 12, 19 12, 20 19.5 M23 19 C24 10.5, 25.5 10.5, 26 19 M29.5 19.5 C31 12, 33.5 12, 35 20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span>واژه چین</span>
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:5px">
+            <button id="soundBtn" type="button" class="mini-btn" title="صدای بازی" aria-label="تغییر وضعیت صدا" style="width:28px;height:25px;padding:0;display:inline-flex;align-items:center;justify-content:center">🔊</button>
+            <button id="themeBtn" type="button" class="mini-btn" title="تغییر حالت شب و روز" aria-label="تغییر حالت شب و روز" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:25px;padding:0">
+              <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="hud-group" style="justify-content:space-between">
+        <button id="scoreChipBtn" type="button" class="hud-chip drop-chip" title="نحوه محاسبه امتیاز" style="font-family:inherit;color:var(--ink)">💧 <span id="scoreEl" dir="ltr" style="unicode-bidi:isolate">۰</span></button>
+        <button id="pearlChipBtn" type="button" class="hud-chip pearl-chip" title="نحوه محاسبه مروارید" style="font-family:inherit;color:var(--ink);cursor:pointer">✨ <span id="pearlEl">۰</span></button>
+
+        <div id="stageProgressWrap" class="hud-chip stage-progress-chip" title="پیشرفت در این مرحله">
+          <div class="stage-progress-track" aria-hidden="true">
+            <div id="stageProgressFill" class="stage-progress-fill"></div>
+          </div>
+          <span id="stageProgressText" class="stage-progress-text">۱/۱۰</span>
+        </div>
+        <button id="treasuryBtn" type="button" class="mini-btn" title="مورد علاقه">❤️ <span id="treasuryCountEl">۰</span></button>
+        <button id="modeBtn" type="button" class="mini-btn" title="حالت بازی">آنلاین</button>
+      </div>
+
+    </div>
+
+
+
+
+
+    <div class="meta-strip hidden" style="margin-top:5px">
+      <span id="poemInfoEl">غزلیات · سراینده</span>
+      <a id="ganjoorLinkEl" class="poem-link" href="https://ganjoor.net" target="_blank" rel="noopener">شعر کامل را در گنجور بخوان ←</a>
+    </div>
+  </div>
+
+
+  <div id="startScreen" class="start-screen">
+    <div class="lobby-card">
+      <div class="start-hero-banner ocean-hero-banner" style="align-items:center;padding:10px 12px;gap:10px">
+        <div class="hero-copy" style="gap:1px">
+          <div class="start-hero-title" style="font-size:clamp(13.5px, 1.9vh, 15px)">واژه چین</div>
+          <div class="start-hero-sub" style="font-size:clamp(11px, 1.55vh, 12px);margin-top:0">دریای واژگان پارسی</div>
+        </div>
+        <button id="openIntroBtn" type="button" class="intro-trigger-btn" style="min-height:36px;padding:6px 12px;border-radius:12px;font-size:12px">
+          <span>✦ راهنمای سفر</span>
+        </button>
+      </div>
+      <div class="lobby-poet-box" style="flex-direction:row;align-items:center;gap:8px;padding:clamp(7px, 1.1vh, 10px) 11px">
+        <label for="poetSelect" class="lobby-poet-label" style="white-space:nowrap;flex-shrink:0;font-size:clamp(11.5px, 1.75vh, 13px)">✒️ سراینده را برگزینید</label>
+        <select id="poetSelect" class="select-ctrl" style="min-width:0;flex:1" aria-label="انتخاب سراینده">
+          <option value="all">همه سرایندگان</option>
+          <option value="hafez">حافظ</option>
+          <option value="saadi">سعدی</option>
+          <option value="moulavi">مولانا</option>
+          <option value="attar">عطار</option>
+          <option value="sanai">سنایی</option>
+          <option value="saeb">صائب تبریزی</option>
+          <option value="shahriar">شهریار</option>
+          <option value="vahshi">وحشی بافقی</option>
+          <option value="eraghi">عراقی</option>
+          <option value="khosrow">امیرخسرو دهلوی</option>
+          <option value="bidel">بیدل دهلوی</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="lobby-card" style="flex:1">
+      <div class="lobby-title">
+        <span>ایستگاه بازی را برگزینید</span>
+        <button id="backToLobbyBtn" type="button" class="continue-stage-btn hidden">ادامهٔ بازی ←</button>
+      </div>
+      <div id="startStageRemainingNote" class="lobby-poet-sub hidden"></div>
+      <div id="stageGrid" class="stage-grid"></div>
+    </div>
+  </div>
+
+  <div id="statusBox" class="status-box hidden">در حال بارگذاری…</div>
+
+  <div id="gameArea" class="game-main hidden">
+    <div class="couplet-card">
+      <div id="coupletTileWatermark" class="couplet-tile-watermark" aria-hidden="true"></div>
+      <div class="hemistich">
+        <div class="hemistich-tag">مصرع اول</div>
+        <div class="tokens-row" id="line1Row"></div>
+      </div>
+      <div class="hemistich">
+        <div class="hemistich-tag">مصرع دوم</div>
+        <div class="tokens-row" id="line2Row"></div>
+      </div>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-bubbles" aria-hidden="true">
+        <span class="bank-bubble" style="left:11%;--bb-size:5px;--bb-dur:5.4s;--bb-delay:-0.8s"></span>
+        <span class="bank-bubble" style="left:28%;--bb-size:6.5px;--bb-dur:6.6s;--bb-delay:-2.9s"></span>
+        <span class="bank-bubble" style="left:52%;--bb-size:4.5px;--bb-dur:5.8s;--bb-delay:-1.7s"></span>
+        <span class="bank-bubble" style="left:74%;--bb-size:6px;--bb-dur:6.9s;--bb-delay:-4.1s"></span>
+        <span class="bank-bubble" style="left:89%;--bb-size:5px;--bb-dur:5.2s;--bb-delay:-2.2s"></span>
+      </div>
+      <div class="bank-head">
+        <span>واژگان پیشنهادی </span>
+        <span>⏱ <span id="timerEl">۰</span></span>
+      </div>
+      <div class="choice-grid" id="choiceGrid"></div>
+    </div>
+
+    <div class="action-bar">
+      <div class="hint-menu-wrap">
+        <button id="hintBtn" type="button" class="act-btn act-hint" title="راهنما">💡 راهنما</button>
+        <div id="hintPopover" class="hint-popover hidden">
+          <button id="hintMildBtn" type="button" class="hint-opt-btn">
+            <span>محدود کردن گزینه‌ها</span>
+            <span class="hint-cost">-۱ ✨ یا -۵ 💧</span>
+          </button>
+          <button id="hintFillBtn" type="button" class="hint-opt-btn">
+            <span>پر کردن جاخالی</span>
+            <span class="hint-cost">-۲ ✨ یا -۱۰ 💧</span>
+          </button>
+        </div>
+      </div>
+      <button id="checkBtn" type="button" class="act-btn act-check">✓ بررسی</button>
+      <button id="clearBtn" type="button" class="act-btn act-clear" title="پاک کردن">↺ پاک کن</button>
+      <button id="nextBtn" type="button" class="act-btn act-next">بعدی ←</button>
+    </div>
+  </div>
+
+  <div id="outcomeModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="outcomeTitle">
+    <div class="outcome-sheet">
+      <div class="oyster-stage" aria-hidden="true">
+        <svg class="oyster-svg" viewBox="0 0 148 106">
+          <defs>
+            <linearGradient id="shellGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop id="modalShellS1" offset="0%" stop-color="#2dd4bf"/>
+              <stop id="modalShellS2" offset="50%" stop-color="#0f766e"/>
+              <stop id="modalShellS3" offset="100%" stop-color="#1b4f72"/>
+            </linearGradient>
+            <linearGradient id="shellRimGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#99f6e4"/>
+              <stop offset="50%" stop-color="#fde68a"/>
+              <stop offset="100%" stop-color="#5eead4"/>
+            </linearGradient>
+            <linearGradient id="innerGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="65%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <radialGradient id="pearlGrad" cx="32%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="45%" stop-color="#f0fdfa"/>
+              <stop offset="80%" stop-color="#a7f3d0"/>
+              <stop offset="100%" stop-color="#5eead4"/>
+            </radialGradient>
+          </defs>
+          <path d="M18 64 C18 92, 130 92, 130 64 C102 74, 46 74, 18 64 Z" fill="url(#shellGrad)" stroke="#083344" stroke-width="2.2"/>
+          <path d="M23 65 C48 73, 100 73, 125 65 C106 83, 42 83, 23 65 Z" fill="url(#innerGrad)" opacity=".92"/>
+          <path d="M21 64.5 C47 73.5, 101 73.5, 127 64.5" fill="none" stroke="url(#shellRimGrad)" stroke-width="1.8" stroke-linecap="round"/>
+
+          <g class="pearl-orb">
+            <circle cx="74" cy="58" r="17" fill="url(#pearlGrad)" stroke="#ffffff" stroke-width="1.5"/>
+            <path d="M63 52 A12 12 0 0 1 78 46" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="68" cy="52" r="4.6" fill="#ffffff" opacity=".95"/>
+            <circle cx="80" cy="64" r="2.2" fill="#ffffff" opacity=".65"/>
+            <path class="pearl-sparkle" d="M44 36 L46 41 L51 43 L46 45 L44 50 L42 45 L37 43 L42 41 Z" fill="#fde68a"/>
+            <path class="pearl-sparkle" style="animation-delay:.45s" d="M104 32 L105.8 36.2 L110 38 L105.8 39.8 L104 44 L102.2 39.8 L98 38 L102.2 36.2 Z" fill="#99f6e4"/>
+            <circle class="pearl-sparkle" style="animation-delay:.8s" cx="93" cy="24" r="2.3" fill="#ffffff"/>
+          </g>
+
+          <g class="oyster-top">
+            <path d="M18 62 C18 22, 130 22, 130 62 C98 50, 50 50, 18 62 Z" fill="url(#shellGrad)" stroke="#083344" stroke-width="2.2"/>
+            <path d="M22 61 C51 50, 97 50, 126 61" fill="none" stroke="url(#shellRimGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M38 54 C44 34, 51 33, 53 53 M58 53 C62 31, 69 31, 71 53 M78 53 C80 31, 87 31, 91 53 M97 54 C100 34, 107 34, 112 56" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <h2 id="outcomeTitle" class="outcome-title"></h2>
+      <div id="bonusBadges" class="bonus-badges hidden"></div>
+      <div id="stageCompleteBanner" class="stage-complete-banner hidden" aria-live="polite">
+        <div class="stage-complete-kicker">
+          <span id="stageCompleteTag">🏆 فتح قفل مرحله</span>
+          <span id="stageCompletePearlBadge">✨ +۲ مروارید</span>
+        </div>
+        <div id="stageCompleteHeadline" class="stage-complete-headline"></div>
+        <div id="stageCompleteNext" class="stage-complete-next"></div>
+        <div id="stagePreviewBox" class="stage-preview-box">
+          <span>🔮</span>
+          <span id="stagePreviewText"></span>
+        </div>
+      </div>
+
+      <div class="couplet-showcase">
+        <div id="showcaseLine1" class="showcase-line"></div>
+        <div id="showcaseLine2" class="showcase-line"></div>
+      </div>
+
+      <div id="modalMetaBar" class="modal-meta-bar" style="display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px;width:100%">
+        <div id="likeActionCol" class="like-action-col" style="min-width:0;align-items:stretch;justify-content:center;gap:0">
+          <button id="likeCoupletBtn" type="button" class="like-toggle-btn" style="width:100%;height:34px;min-height:34px;padding:0 10px;justify-content:center;white-space:nowrap;font-size:clamp(11px,calc(12px * var(--modal-scale,1)),12.5px)">🤍 بپسند تا بماند</button>
+        </div>
+        <a id="modalPoemLink" class="modal-poem-link" href="https://ganjoor.net" target="_blank" rel="noopener" style="width:100%;height:34px;min-height:34px;padding:0 10px;justify-content:center;white-space:nowrap;font-size:clamp(11px,calc(12px * var(--modal-scale,1)),12.5px);border:1.5px solid var(--stage-border)">شعر کامل را در گنجور بخوان ←</a>
+      </div>
+      <div id="likeFeedbackMsg" class="like-feedback-msg" aria-live="polite" style="display:none"></div>
+
+      <div id="poetGuessBox" class="poet-guess-box hidden" aria-live="polite">
+        <div class="poet-guess-header">
+          <span class="poet-guess-prompt" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1"><span>◈ شناسایی سراینده</span><span class="poet-bonus-tag">+۱ ✨</span></span>
+        </div>
+        <div class="outcome-sub" style="text-align:right;font-size:11px">نام سرایندهٔ این بیت را برگزینید یا به بیت بعد بروید.</div>
+        <div id="poetGuessOpts" class="poet-guess-opts"></div>
+        <div id="poetGuessStatus" class="poet-guess-status"></div>
+      </div>
+
+      <div id="modalWinActions" class="modal-actions hidden">
+        <button id="modalNextWinBtn" type="button" class="act-btn act-next">ایستگاه بعدی ←</button>
+      </div>
+
+      <div id="modalLossActions" class="modal-actions hidden">
+        <button id="modalRetryBtn" type="button" class="act-btn act-retry">↺ تلاش دوباره</button>
+        <button id="modalNextLossBtn" type="button" class="act-btn act-next">بعدی ←</button>
+      </div>
+    </div>
+  </div>
+
+    <div id="stageRemainingModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="stageRemainingTitle">
+    <div class="outcome-sheet" style="max-width:380px">
+      <h2 id="stageRemainingTitle" class="outcome-title" style="color:var(--primary-2)">🎯 وضعیت ایستگاه فعلی</h2>
+      <p id="stageRemainingText" class="outcome-sub" style="font-size:13.5px;color:var(--ink);line-height:1.7"></p>
+      <div class="modal-actions">
+        <button id="closeStageRemainingBtn" type="button" class="act-btn act-check">باشه</button>
+      </div>
+    </div>
+  </div>
+
+    <div id="scoringModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="scoringTitle">
+    <div class="outcome-sheet" style="max-width:430px">
+      <h2 id="scoringTitle" class="outcome-title" style="color:var(--primary-2)">محاسبه امتیاز 💧 و مروارید ✨</h2>
+      <div class="scoring-breakdown">
+        <div class="scoring-row"><span>هر جاخالی درست</span><span class="scoring-val">+۱۰ 💧</span></div>
+        <div class="scoring-row"><span>پاداش کامل کردن بیت</span><span class="scoring-val">+۵ 💧</span></div>
+        <div class="scoring-row"><span>بدون غلط و بدون راهنما</span><span class="scoring-val">+۵ 💧</span></div>
+        <div class="scoring-row"><span>پاسخ سریع و بی‌راهنما</span><span class="scoring-val">+۵ 💧</span></div>
+        <div class="scoring-row"><span>ایستگاه ۵ و ۱۰</span><span class="scoring-val">۲ برابر 💧</span></div>
+        <div class="scoring-row"><span>بردن هر بیت</span><span class="scoring-val">+۱ ✨</span></div>
+        <div class="scoring-row"><span>حدس درست سراینده</span><span class="scoring-val">+۱ ✨</span></div>
+      </div>
+      <div id="scoringStatsSummary" class="outcome-sub"></div>
+      <div class="modal-actions">
+        <button id="closeScoringBtn" type="button" class="act-btn act-check">ببند</button>
+      </div>
+    </div>
+  </div>
+
+    <div id="modeConfirmModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="modeConfirmTitle">
+    <div class="outcome-sheet" style="max-width:400px">
+      <h2 id="modeConfirmTitle" class="outcome-title" style="color:var(--primary-2)">تغییر حالت بازی</h2>
+      <p id="modeConfirmText" class="outcome-sub" style="font-size:13px;color:var(--ink);line-height:1.65"></p>
+      <div class="modal-actions">
+        <button id="confirmModeBtn" type="button" class="act-btn act-check">تغییر حالت</button>
+        <button id="cancelModeBtn" type="button" class="act-btn act-retry">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<div id="unlockStageModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="unlockStageTitle">
+  <div class="outcome-sheet" style="max-width:410px">
+    <h2 id="unlockStageTitle" class="outcome-title" style="color:var(--primary-2)">🔒 ایستگاه قفل است</h2>
+    <p id="unlockStageDesc" class="outcome-sub"></p>
+    <div class="unlock-box">
+      <div class="unlock-opt-row">
+        <div>
+          <div>✨ مروارید</div>
+          <div id="unlockPearlHint" class="stage-dist-pill"></div>
+        </div>
+        <button id="unlockByPearlsBtn" type="button" class="unlock-mini-btn">باز کن</button>
+      </div>
+      <div class="unlock-opt-row">
+        <div>
+          <div>💧 امتیاز</div>
+          <div id="unlockScoreHint" class="stage-dist-pill"></div>
+        </div>
+        <button id="unlockByScoreBtn" type="button" class="unlock-mini-btn">باز کن</button>
+      </div>
+
+    </div>
+    <div class="modal-actions">
+      <button id="closeUnlockStageBtn" type="button" class="act-btn act-retry">ببند</button>
+    </div>
+  </div>
+</div>
+
+<div id="introModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="introModalTitle">
+  <div class="outcome-sheet" style="max-width:430px">
+    <h2 id="introModalTitle" class="outcome-title" style="color:var(--stage-color)">✦ راهنمای سفر در واژه چین</h2>
+    <div class="literary-intro-body">
+      <div class="literary-intro-quote">«هر واژه در صدفِ بیت، مرواریدی است که جای خود را در دلِ سخن می‌جوید.»</div>
+      <div>در <strong>واژه چین</strong>، در میان ابیات برگزیدهٔ سخنوران پارسی‌گو سفر می‌کنید؛ واژهٔ گمشده را از میان گزینه‌ها برمی‌گزینید و به آرامی از صدفِ واژگان، مرواریدِ معرفت صید می‌کنید.</div>
+      <div>در آغاز باید سفر را از <strong>ایستگاه اول</strong> شروع کنید و هرچه در این مسیر پیش‌تر بروید، ایستگاه‌ها دشوارتر و امتیازها بیشتر می‌شوند.</div>
+      <div>با هر بیتِ درست، امتیاز 💧 و مروارید ✨ می‌اندوزید، در ۱۰ مرحلهٔ پله‌به‌پله پیش می‌روید، ابیات دلخواه را به دفترِ پسندیده‌ها می‌سپارید و در صورت شوق، غزلِ کامل را در گنجور می‌خوانید.</div>
+    </div>
+    <div class="modal-actions">
+      <button id="closeIntroBtn" type="button" class="act-btn act-check">آغاز سفر</button>
+    </div>
+  </div>
+</div>
+
+<div id="treasuryModal" class="outcome-modal" role="dialog" aria-modal="true" aria-labelledby="treasuryTitle">
+    <div class="outcome-sheet" style="max-width:460px">
+      <h2 id="treasuryTitle" class="outcome-title" style="color:var(--primary-2)">❤️ ابیات پسندیده شده</h2>
+      
+      <div id="treasuryList" class="treasury-list"></div>
+      <div class="modal-actions">
+        <button id="closeTreasuryBtn" type="button" class="act-btn act-check">ببند</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const BASE='https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/';
+const fa=n=>{
+  const s=String(n);
+  const neg=s.startsWith('-');
+  const digits=s.replace(/^-/,'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+  return neg ? ('-' + digits) : digits;
+};
+
+/* نرمال‌سازی یکپارچه فارسی و عربی (حذف اعراب و یکسان‌سازی حروف) */
+const norm=s=>String(s||'')
+  .normalize('NFC')
+  .replace(/[ً-ٰٟـ]/g,'')
+  .replace(/ي/g,'ی')
+  .replace(/ك/g,'ک')
+  .replace(/ة/g,'ه')
+  .replace(/[أإآ]/g,'ا')
+  .replace(/[،؛:!؟?.«»"“”()\[\]]/g,'')
+  .trim();
+
+const shuffle=a=>{
+  a=[...a];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+};
+
+const get=async u=>{
+  const r=await fetch(u);
+  if(!r.ok)throw Error('HTTP '+r.status);
+  return r.json();
+};
+
+const SOURCES={
+  hafez:{label:'حافظ', fullLabel:'حافظ · غزلیات', weight:24, paths:['poets/hafez/ghazal/_cat.json','poets/hafez/ghazaliyat/_cat.json']},
+  saadi:{label:'سعدی', fullLabel:'سعدی · غزلیات', weight:24, paths:['poets/saadi/divan/ghazals/_cat.json','poets/saadi/ghazal/_cat.json']},
+  moulavi:{label:'مولانا', fullLabel:'مولانا · غزلیات شمس', weight:24, paths:['poets/moulavi/shams/ghazalsh/_cat.json']},
+  attar:{label:'عطار', fullLabel:'عطار · غزلیات', weight:12, paths:['poets/attar/divana/ghazal-attar/_cat.json','poets/attar/ghazaliyat/_cat.json']},
+  sanai:{label:'سنایی', fullLabel:'سنایی · غزلیات', weight:12, paths:['poets/sanaee/divans/ghazal-sanaee/_cat.json','poets/sanai/ghazaliyat/_cat.json']},
+  saeb:{label:'صائب تبریزی', fullLabel:'صائب تبریزی · غزلیات', weight:12, paths:['poets/saeb/divan-saeb/ghazalkasa/_cat.json','poets/saeb/ghazaliyat/_cat.json']},
+  shahriar:{label:'شهریار', fullLabel:'شهریار · غزلیات', weight:6, paths:['poets/shahriar/gozide/ghazalsh/_cat.json','poets/shahriar/divan-shahriar/ghazalsh/_cat.json','poets/shahriar/ghazaliyat/_cat.json']},
+  vahshi:{label:'وحشی بافقی', fullLabel:'وحشی بافقی · غزلیات', weight:5, paths:['poets/vahshi/divanv/ghazalv/_cat.json','poets/vahshi/ghazaliyat/_cat.json']},
+  eraghi:{label:'عراقی', fullLabel:'عراقی · غزلیات', weight:4, paths:['poets/eraghi/divane/ghazale/_cat.json','poets/eraghi/ghazaliyat/_cat.json']},
+  khosrow:{label:'امیرخسرو دهلوی', fullLabel:'امیرخسرو دهلوی · غزلیات', weight:4, paths:['poets/khosro/gozide/ghazalamkh/_cat.json','poets/khosrow/ghazaliyat/_cat.json']},
+  bidel:{label:'بیدل دهلوی', fullLabel:'بیدل دهلوی · غزلیات', weight:4, paths:['poets/bidel/ghazalbi/_cat.json','poets/bidel/ghazaliyat/_cat.json']}
+};
+
+function pickWeightedPoetKey(keys){
+  const validKeys = keys.filter(k => SOURCES[k]);
+  if(!validKeys.length) return keys[0];
+  if(validKeys.length === 1) return validKeys[0];
+  const total = validKeys.reduce((sum, k) => sum + (SOURCES[k].weight || 1), 0);
+  let r = Math.random() * total;
+  for(const k of validKeys){
+    r -= (SOURCES[k].weight || 1);
+    if(r <= 0) return k;
+  }
+  return validKeys[validKeys.length - 1];
+}
+
+const OFFLINE_POEMS = [
+  {
+    id: 'off-moulavi-1',
+    poetKey: 'moulavi',
+    title: 'غزل شماره ۱',
+    fullUrl: '/moulavi/shams/ghazalsh/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'ای یوسف خوش‌نام ما خوش می‌روی بر بام ما' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'ای در شکست ما بگو ای در زیادت کام ما' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'ای نور ما ای سور ما ای دولت منصور ما' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'جوشی بنه در شور ما تا می زند انگور ما' }
+    ]
+  },
+  {
+    id: 'off-moulavi-2',
+    poetKey: 'moulavi',
+    title: 'غزل شماره ۲',
+    fullUrl: '/moulavi/shams/ghazalsh/sh2',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'بشنو از نی چون حکایت می‌کند' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'وز جدایی‌ها شکایت می‌کند' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'از نیستان تا مرا ببریده‌اند' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'در نفیرم مرد و زن نالیده‌اند' }
+    ]
+  },
+  {
+    id: 'off-hafez-1',
+    poetKey: 'hafez',
+    title: 'غزل شماره ۱',
+    fullUrl: '/hafez/ghazal/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'الا یا ایها الساقی ادر کاسا و ناولها' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'که عشق آسان نمود اول ولی افتاد مشکل‌ها' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'به بوی نافه‌ای کاخر صبا زان طره بگشاید' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'ز تاب جعد مشکینش چه خون افتاد در دل‌ها' }
+    ]
+  },
+  {
+    id: 'off-hafez-2',
+    poetKey: 'hafez',
+    title: 'غزل شماره ۲',
+    fullUrl: '/hafez/ghazal/sh2',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'صلاح کار کجا و من خراب کجا' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'ببین تفاوت ره کز کجاست تا به کجا' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'دلم ز صومعه بگرفت و خرقه سالوس' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'کجاست دیر مغان و شراب ناب کجا' }
+    ]
+  },
+  {
+    id: 'off-saadi-1',
+    poetKey: 'saadi',
+    title: 'غزل شماره ۱',
+    fullUrl: '/saadi/divan/ghazals/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'ای ساربان آهسته ران کارام جانم می‌رود' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'وآن دل که با خود داشتم با دلستانم می‌رود' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'من مانده‌ام مهجور از او بیچاره و رنجور از او' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'گویی که نیشی دور از او در استخوانم می‌رود' }
+    ]
+  },
+  {
+    id: 'off-saadi-2',
+    poetKey: 'saadi',
+    title: 'غزل شماره ۲',
+    fullUrl: '/saadi/divan/ghazals/sh2',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'بگذار تا بگرییم چون ابر در بهاران' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'کز سنگ ناله خیزد روز وداع یاران' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'با این همه تمنا در دل شکسته‌ام را' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'بازآ که در خم زلف تو خوش کنم قراران' }
+    ]
+  },
+  {
+    id: 'off-sanai-1',
+    poetKey: 'sanai',
+    title: 'غزل شماره ۱',
+    fullUrl: '/sanai/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'جان به جانان ده اگر خواهی که جان فرسوده را' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'در حریم قدس بینی جلوه جانان همی' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'تا نگردی محرم اسرار عشق بی‌نشان' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'کی شود روشن دل تاریک و حیران همی' }
+    ]
+  },
+  {
+    id: 'off-attar-1',
+    poetKey: 'attar',
+    title: 'غزل شماره ۱',
+    fullUrl: '/attar/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'در عشق تو بی‌خبر ز خویشم' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'وز هر دو جهان به در ز خویشم' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'چون سایه ز آفتاب رویت' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'در حسرت یک نظر ز خویشم' }
+    ]
+  },
+  {
+    id: 'off-eraghi-1',
+    poetKey: 'eraghi',
+    title: 'غزل شماره ۱',
+    fullUrl: '/eraghi/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'ز کوی یار می‌آید نسیم باد نوروزی' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'از این باد ار مدد خواهی چراغ دل برافروزی' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'به صحرا رو که از دامن غبار غم بیفشانی' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'به گلزار آی کز بلبل غزل گفتن بیاموزی' }
+    ]
+  },
+  {
+    id: 'off-khosrow-1',
+    poetKey: 'khosrow',
+    title: 'غزل شماره ۱',
+    fullUrl: '/khosrow/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'ای جان به فدای لب شیرین سخن تو' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'عالم همه دیوانه و شیدای من و تو' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'هر شب به خیال تو به سر می‌برم ایام' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'تا صبح چه سازد دل پر درد من و تو' }
+    ]
+  },
+  {
+    id: 'off-vahshi-1',
+    poetKey: 'vahshi',
+    title: 'غزل شماره ۱',
+    fullUrl: '/vahshi/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'ای گل تازه که بویی ز وفا نیست تو را' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'خبر از سرزنش خار جفا نیست تو را' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'رحم بر بلبل بی‌برگ و نوا نیست تو را' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'التفاتی به اسیران بلا نیست تو را' }
+    ]
+  },
+  {
+    id: 'off-saeb-1',
+    poetKey: 'saeb',
+    title: 'غزل شماره ۱',
+    fullUrl: '/saeb/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'بهار ما به تماشای روی اوست هنوز' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'خزان به رنگ گل و لاله در طپش برخاست' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'ز فیض شوق به هر ذره صد جهان نور است' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'اگر به دیده تحقیق بنگری یکبار' }
+    ]
+  },
+  {
+    id: 'off-bidel-1',
+    poetKey: 'bidel',
+    title: 'غزل شماره ۱',
+    fullUrl: '/bidel/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'در آینه حیرت به تماشای که هستیم' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'ما نقش خیالیم و به دنبال که هستیم' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'از هستی موهوم چه حاصل به جز این دم' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'کز شمع نفس سوخته و غافل که هستیم' }
+    ]
+  },
+  {
+    id: 'off-shahriar-1',
+    poetKey: 'shahriar',
+    title: 'غزل شماره ۱',
+    fullUrl: '/shahriar/ghazaliyat/sh1',
+    verses: [
+      { CoupletIndex: 0, VOrder: 0, Text: 'آمدی جانم به قربانت ولی حالا چرا' },
+      { CoupletIndex: 0, VOrder: 1, Text: 'بی‌وفا حالا که افتادی به پای ما چرا' },
+      { CoupletIndex: 1, VOrder: 0, Text: 'شهریارا بی‌حبیب خود نمی‌کردی سفر' },
+      { CoupletIndex: 1, VOrder: 1, Text: 'این سفر راهی که بی‌همراه رفتی تا چرا' }
+    ]
+  }
+];
+
+let poetPools={};
+let offlinePoemsCache=JSON.parse(localStorage.getItem('beit_offline_poems_v1')||'[]');
+let likedCouplets=JSON.parse(localStorage.getItem('vazheh_chin_liked_couplets_v1')||localStorage.getItem('vazheh_chin_treasury_v1')||'[]');
+let pendingModeSwitch=null;
+let soundEnabled=localStorage.getItem('vazheh_chin_sound')!=='0';
+let offlineMode=false;
+let selectedPoet='all', blankCount=3, score=0, streak=0, round=0, stageCoupletCount=0, elapsed=0, pearls=0, poetGuessedThisRound=false;
+let stageStreak=0, flawlessCoupletsInStage=0, stagesCompletedTotal=0, correctPoetGuessesTotal=0, flawlessCoupletsTotal=0;
+const COUPLETS_PER_STAGE = 10;
+let hintUsedThisRound=false, mistakesThisRound=0, lastPlacedSlot=-1;
+let bestScore=Number(localStorage.getItem('vazheh_chin_best')||0);
+let used=new Set(), usedCouplets=new Set(), current=null, busy=false, activeSlot=0, checked=false;
+let nextRoundData=null, prefetchPromise=null, prefetchGen=0;
+
+
+
+/* افکت صوتی لطیف و بدون نیاز به فایل خارجی */
+let audioCtx=null;
+function playTone(type){
+  if(!soundEnabled)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const now=audioCtx.currentTime;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if(type==='place'){
+      osc.type='sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(760, now+0.075);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now+0.085);
+      osc.start(now); osc.stop(now+0.09);
+    }else if(type==='remove'){
+      osc.type='sine';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(290, now+0.07);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now+0.08);
+      osc.start(now); osc.stop(now+0.085);
+    }else if(type==='win'){
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx)=>{
+        const o=audioCtx.createOscillator();
+        const g=audioCtx.createGain();
+        o.type='triangle';
+        o.connect(g); g.connect(audioCtx.destination);
+        const t=now+idx*0.075;
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.065, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t+0.26);
+        o.start(t); o.stop(t+0.28);
+      });
+    }else if(type==='applause'){
+      // صدای تشویق با پالس‌های کوتاه نویز فیلترشده + آکورد شاد
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.65);
+      const noiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for(let i=0;i<bufferSize;i++){
+        const env = Math.sin((i / bufferSize) * Math.PI);
+        const clapPulse = (Math.sin(i * 0.045) > 0.15) ? 1 : 0.25;
+        data[i] = (Math.random() * 2 - 1) * env * clapPulse * 0.45;
+      }
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1650, now);
+      filter.Q.setValueAtTime(0.9, now);
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.18, now);
+      nGain.gain.exponentialRampToValueAtTime(0.005, now + 0.65);
+      noiseSrc.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(audioCtx.destination);
+      noiseSrc.start(now);
+
+      [587.33, 783.99, 987.77].forEach((freq, i)=>{
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now + 0.12 + i * 0.08);
+        g.gain.setValueAtTime(0.05, now + 0.12 + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.48 + i * 0.08);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + 0.12 + i * 0.08);
+        o.stop(now + 0.52 + i * 0.08);
+      });
+    }else if(type==='regret'){
+      // صدای حسرت: فرود آرام و غمگین با ویبره خفیف
+      const osc1 = audioCtx.createOscillator();
+      const g1 = audioCtx.createGain();
+      osc1.type = 'sawtooth';
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(620, now);
+      lp.frequency.exponentialRampToValueAtTime(220, now + 0.55);
+      osc1.frequency.setValueAtTime(392.0, now);
+      osc1.frequency.exponentialRampToValueAtTime(246.94, now + 0.52);
+      g1.gain.setValueAtTime(0.055, now);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+      osc1.connect(lp);
+      lp.connect(g1);
+      g1.connect(audioCtx.destination);
+      osc1.start(now);
+      osc1.stop(now + 0.6);
+    }else if(type==='err'){
+      osc.type='triangle';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.linearRampToValueAtTime(185, now+0.18);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now+0.2);
+      osc.start(now); osc.stop(now+0.21);
+    }
+  }catch(e){}
+}
+
+setInterval(()=>{
+  if(!$('gameArea').classList.contains('hidden') && !checked){
+    elapsed++;
+    $('timerEl').textContent=fa(elapsed);
+  }
+},1000);
+
+function getAllOfflinePoems(){
+  const merged=[...OFFLINE_POEMS, ...offlinePoemsCache];
+  const seen=new Set();
+  return merged.filter(p=>{
+    const key=p.poetKey+':'+(p.id||p.Id||p.title||p.Title);
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function savePoemToOfflineCache(poemObj, poetKey){
+  try{
+    const normalized={
+      id: poemObj.Id || poemObj.FullUrl,
+      poetKey,
+      title: poemObj.Title || 'غزل',
+      fullUrl: poemObj.FullUrl || '',
+      verses: (poemObj.Verses||[]).map(v=>({CoupletIndex:v.CoupletIndex,VOrder:v.VOrder,Text:v.Text}))
+    };
+    if(!normalized.verses.length)return;
+    offlinePoemsCache.push(normalized);
+    if(offlinePoemsCache.length>120)offlinePoemsCache.shift();
+    localStorage.setItem('beit_offline_poems_v1', JSON.stringify(offlinePoemsCache));
+  }catch(e){}
+}
+
+function isSpecialStage(){
+  const activeStage = Math.min(10, round + 1);
+  return activeStage === 5 || activeStage === 10;
+}
+
+function renderJourneyStrip(){}
+
+
+let completedStagesSet = new Set(JSON.parse(localStorage.getItem('vazheh_chin_completed_stages_v1') || '[]'));
+let unlockedStagesSet = new Set([1, ...JSON.parse(localStorage.getItem('vazheh_chin_unlocked_stages_v1') || '[]')]);
+let pendingUnlockStage = null;
+let stageBlankPlans = {};
+
+const STAGE_BLANK_DISTRIBUTIONS = {
+  1:  [1,1,1,1, 2,2,2,2, 3,3],
+  2:  [1,1,1, 2,2,2,2, 3,3,4],
+  3:  [1,1, 2,2,2,2, 3,3,3,4],
+  4:  [1,1, 2,2,2, 3,3,3,4,4],
+  5:  [1, 2,2,2, 3,3,3, 4,4,4],
+  6:  [1, 2,2, 3,3,3,3, 4,4,4],
+  7:  [1, 2, 3,3,3,3, 4,4,4,4],
+  8:  [2, 3,3,3,3, 4,4,4,4,4],
+  9:  [2, 3,3,3, 4,4,4,4,4,4],
+  10: [2, 3,3, 4,4,4,4,4,4,4]
+};
+
+function buildStageBlankPlan(stageNum){
+  const s = Math.max(1, Math.min(10, Number(stageNum) || 1));
+  const base = [...(STAGE_BLANK_DISTRIBUTIONS[s] || [1,2,2,3,3,3,4,4,4,4])].sort((a,b)=>a-b);
+  // ابتدای هر مرحله (بیت‌های اول) با کمترین تعداد جاخالی شروع می‌شود و به تدریج افزایش می‌یابد
+  const openerCount = Math.min(3, base.length);
+  const openers = base.slice(0, openerCount);
+  const rest = shuffle(base.slice(openerCount));
+  return [...openers, ...rest];
+}
+
+function getBlanksForStageCouplet(stageNum, coupletIdxInStage){
+  const s = Math.max(1, Math.min(10, Number(stageNum) || 1));
+  const idx = Math.max(0, Math.min(COUPLETS_PER_STAGE - 1, Number(coupletIdxInStage) || 0));
+  if(!stageBlankPlans[s] || stageBlankPlans[s].length !== COUPLETS_PER_STAGE){
+    stageBlankPlans[s] = buildStageBlankPlan(s);
+  }
+  return stageBlankPlans[s][idx];
+}
+
+function isStageUnlocked(stageNum){
+  const s = Math.max(1, Math.min(10, Number(stageNum) || 1));
+  if(s === 1) return true;
+  if(unlockedStagesSet.has(s)) return true;
+  if(completedStagesSet.has(s - 1)) return true;
+  return false;
+}
+
+function getStageUnlockCosts(stageNum){
+  const s = Math.max(2, Math.min(10, Number(stageNum) || 2));
+  const pearlCost = Math.max(2, 3 + Math.floor((s - 1) / 2));
+  const scoreCost = Math.max(40, 60 + (s - 2) * 25);
+  return { pearlCost, scoreCost };
+}
+
+function saveProgressionState(){
+  try{
+    localStorage.setItem('vazheh_chin_completed_stages_v1', JSON.stringify([...completedStagesSet]));
+    localStorage.setItem('vazheh_chin_unlocked_stages_v1', JSON.stringify([...unlockedStagesSet]));
+  }catch(e){}
+}
+
+function openUnlockStageModal(stageNum){
+  pendingUnlockStage = stageNum;
+  const costs = getStageUnlockCosts(stageNum);
+  if($('unlockStageTitle')) $('unlockStageTitle').textContent = `🔒 ایستگاه ${fa(stageNum)}`;
+  if($('unlockStageDesc')) $('unlockStageDesc').textContent = `اول باید ایستگاه ${fa(stageNum - 1)} را کامل کنی یا قفل را با امتیاز و مروارید باز کنی:`;
+
+  const needP = Math.max(0, costs.pearlCost - pearls);
+  const needS = Math.max(0, costs.scoreCost - score);
+  const needBP = Math.max(0, costs.badgePearlCost - pearls);
+
+  if($('unlockPearlHint')){
+    $('unlockPearlHint').textContent = needP === 0
+      ? `آماده! (${fa(costs.pearlCost)} ✨)`
+      : `${fa(costs.pearlCost)} ✨ — ${fa(needP)} مروارید دیگر`;
+  }
+  if($('unlockScoreHint')){
+    $('unlockScoreHint').textContent = needS === 0
+      ? `آماده! (${fa(costs.scoreCost)} 💧)`
+      : `${fa(costs.scoreCost)} 💧 — ${fa(needS)} امتیاز دیگر`;
+  }
+  const bPearls = $('unlockByPearlsBtn');
+  const bScore = $('unlockByScoreBtn');
+  if(bPearls) bPearls.disabled = needP > 0;
+  if(bScore) bScore.disabled = needS > 0;
+
+  $('unlockStageModal')?.classList.add('is-open');
+}
+
+function finishUnlockingStage(stageNum){
+  unlockedStagesSet.add(stageNum);
+  saveProgressionState();
+  $('unlockStageModal')?.classList.remove('is-open');
+  selectedStartStage = stageNum;
+  playTone('win');
+  renderStageGrid();
+  updateHud();
+  enterSelectedStage();
+}
+
+$('unlockByPearlsBtn')?.addEventListener('click', ()=>{
+  if(!pendingUnlockStage) return;
+  const costs = getStageUnlockCosts(pendingUnlockStage);
+  if(pearls < costs.pearlCost) return;
+  pearls -= costs.pearlCost;
+  finishUnlockingStage(pendingUnlockStage);
+});
+
+$('unlockByScoreBtn')?.addEventListener('click', ()=>{
+  if(!pendingUnlockStage) return;
+  const costs = getStageUnlockCosts(pendingUnlockStage);
+  if(score < costs.scoreCost) return;
+  score -= costs.scoreCost;
+  finishUnlockingStage(pendingUnlockStage);
+});
+
+$('closeUnlockStageBtn')?.addEventListener('click', ()=>{
+  pendingUnlockStage = null;
+  $('unlockStageModal')?.classList.remove('is-open');
+});
+$('unlockStageModal')?.addEventListener('click', (e)=>{
+  if(e.target === $('unlockStageModal')){
+    pendingUnlockStage = null;
+    $('unlockStageModal').classList.remove('is-open');
+  }
+});
+
+
+
+
+
+function updateHud(){
+  if(score>bestScore){
+    bestScore=score;
+    try{localStorage.setItem('vazheh_chin_best',String(bestScore))}catch(e){}
+  }
+  $('scoreEl').textContent=fa(score);
+  $('pearlEl').textContent=fa(pearls);
+  if($('streakEl')) $('streakEl').textContent=fa(streak);
+  const displayStage = Math.min(10, round + 1);
+  const doneInStage = Math.min(COUPLETS_PER_STAGE, stageCoupletCount);
+  const pct = Math.max(8, Math.round((doneInStage / COUPLETS_PER_STAGE) * 100));
+  if($('stageProgressFill')) $('stageProgressFill').style.width = `${pct}%`;
+  if($('stageProgressText')) $('stageProgressText').textContent = `${fa(doneInStage)}/${fa(COUPLETS_PER_STAGE)}`;
+  if($('treasuryCountEl')) $('treasuryCountEl').textContent=fa(likedCouplets.length);
+  $('timerEl').textContent=fa(elapsed);
+  applyStageTheme(displayStage);
+  renderJourneyStrip();
+}
+
+function orderedCoupletsFromPoem(poem){
+  const rawVerses=(poem.Verses||poem.verses||[])
+    .filter(v=>v && typeof v.Text==='string' && v.Text.trim().length>0);
+
+  const byCouplet=new Map();
+  rawVerses.forEach((v,idx)=>{
+    const cIdx=(v.CoupletIndex!=null && !Number.isNaN(Number(v.CoupletIndex)))
+      ? Number(v.CoupletIndex)
+      : Math.floor(idx/2);
+    if(!byCouplet.has(cIdx))byCouplet.set(cIdx,[]);
+    byCouplet.get(cIdx).push({...v, _origIdx:idx});
+  });
+
+  const couplets=[];
+  for(const [cIdx, verses] of [...byCouplet.entries()].sort((a,b)=>a[0]-b[0])){
+    const ordered=verses.slice().sort((a,b)=>{
+      const pa=(a.Position!=null)?Number(a.Position):(a.VOrder!=null)?Number(a.VOrder):a._origIdx;
+      const pb=(b.Position!=null)?Number(b.Position):(b.VOrder!=null)?Number(b.VOrder):b._origIdx;
+      return pa-pb;
+    });
+    if(ordered.length>=2){
+      const l1=String(ordered[0].Text).trim();
+      const l2=String(ordered[1].Text).trim();
+      if(norm(l1) && norm(l2) && norm(l1)!==norm(l2) && l1.split(/\s+/).length>=3 && l2.split(/\s+/).length>=3){
+        couplets.push({cIdx, lines:[l1, l2]});
+      }
+    }
+  }
+  return couplets;
+}
+
+function renderHemistich(lineIndex, containerEl){
+  containerEl.innerHTML='';
+  const words=current.lines[lineIndex].trim().split(/\s+/);
+  words.forEach((word,wi)=>{
+    const slotIdx=current.slots.findIndex(s=>s.li===lineIndex && s.wi===wi);
+    if(slotIdx===-1){
+      const span=document.createElement('span');
+      span.className='poem-word';
+      span.textContent=word;
+      containerEl.appendChild(span);
+    }else{
+      const wrap=document.createElement('span');
+      wrap.style.display='inline-flex';
+      wrap.style.alignItems='center';
+      wrap.style.gap='4px';
+
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='blank-pill';
+      const placed=current.placed[slotIdx];
+      if(!checked && slotIdx===activeSlot)btn.classList.add('is-active');
+      if(placed){
+        btn.textContent=placed.text;
+        btn.classList.add('is-filled');
+        if(slotIdx===lastPlacedSlot)btn.classList.add('just-placed');
+      }else{
+        btn.textContent='···';
+      }
+
+      if(checked){
+        const isRight=placed && norm(placed.text)===norm(current.slots[slotIdx].answer);
+        btn.classList.add(isRight?'is-ok':'is-err');
+        if(!isRight){
+          const ansBadge=document.createElement('span');
+          ansBadge.className='correct-badge';
+          ansBadge.textContent=current.slots[slotIdx].answer;
+          wrap.appendChild(btn);
+          wrap.appendChild(ansBadge);
+          containerEl.appendChild(wrap);
+          return;
+        }
+      }else{
+        btn.onclick=()=>{
+          if(current.placed[slotIdx]){
+            current.placed[slotIdx]=null;
+            playTone('remove');
+          }
+          if(activeSlot!==slotIdx && current.hintChipIds){
+            current.hintChipIds.clear();
+          }
+          lastPlacedSlot=-1;
+          activeSlot=slotIdx;
+          renderBoard();
+        };
+      }
+      wrap.appendChild(btn);
+      containerEl.appendChild(wrap);
+    }
+  });
+}
+
+function renderChoices(){
+  $('choiceGrid').innerHTML='';
+  current.bank.forEach((chip)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='choice-btn';
+    btn.textContent=chip.text;
+    const isPlaced=current.placed.some(p=>p && p.chipId===chip.id);
+    const isEliminated=current.eliminatedChipIds && current.eliminatedChipIds.has(chip.id);
+    if(isPlaced)btn.classList.add('is-used');
+    if(isEliminated)btn.classList.add('is-eliminated');
+    if(!checked && current.hintChipIds && current.hintChipIds.size>0){
+      if(current.hintChipIds.has(chip.id)){
+        btn.classList.add('is-hint');
+      }else if(!isPlaced){
+        btn.classList.add('is-hint-dim');
+      }
+    }
+    if(checked || isEliminated)btn.disabled=true;
+    btn.onclick=()=>{
+      if(checked || isPlaced || isEliminated)return;
+      let target=activeSlot;
+      if(current.placed[target]){
+        target=current.placed.findIndex(p=>!p);
+      }
+      if(target===-1)return;
+      current.placed[target]={chipId:chip.id,text:chip.text};
+      lastPlacedSlot=target;
+      playTone('place');
+      if(current.hintChipIds)current.hintChipIds.clear();
+      const nextEmpty=current.placed.findIndex((p,i)=>!p && i!==target);
+      if(nextEmpty!==-1)activeSlot=nextEmpty;
+      renderBoard();
+    };
+    $('choiceGrid').appendChild(btn);
+  });
+}
+
+function renderBoard(){
+  renderHemistich(0,$('line1Row'));
+  renderHemistich(1,$('line2Row'));
+  renderChoices();
+}
+
+async function fetchPoetCatalog(poetKey){
+  if(poetPools[poetKey]?.length)return poetPools[poetKey];
+  const cfg=SOURCES[poetKey];
+  for(const path of cfg.paths){
+    try{
+      const cat=await get(BASE+path);
+      if(Array.isArray(cat.Poems)&&cat.Poems.length){
+        poetPools[poetKey]=cat.Poems;
+        return cat.Poems;
+      }
+    }catch(e){}
+  }
+  poetPools[poetKey]=[];
+  return [];
+}
+
+function invalidatePrefetch(){
+  prefetchGen++;
+  nextRoundData=null;
+  prefetchPromise=null;
+}
+
+function buildRoundPayload({poem, couplets, poetKey, usedSet, usedCoupletsSet, blanks}){
+  const poemKeyId=poetKey+':'+(poem.FullUrl||poem.Title||'');
+  let availCouplets=couplets.filter(c=>!usedCoupletsSet.has(poemKeyId+'#'+c.cIdx));
+  if(!availCouplets.length){
+    couplets.forEach(c=>usedCoupletsSet.delete(poemKeyId+'#'+c.cIdx));
+    availCouplets=couplets;
+  }
+  const pickedCouplet=shuffle(availCouplets)[0];
+  usedCoupletsSet.add(poemKeyId+'#'+pickedCouplet.cIdx);
+
+  const lines=pickedCouplet.lines;
+  const candidates=[];
+  lines.forEach((line,li)=>{
+    line.split(/\s+/).forEach((w,wi)=>{
+      const nw=norm(w);
+      if(nw.length>=3 && nw.length<=13){
+        candidates.push({li,wi,answer:w});
+      }
+    });
+  });
+
+  const chosenSlots=shuffle(candidates)
+    .slice(0,Math.min(blanks,candidates.length))
+    .sort((a,b)=>(a.li-b.li)||(a.wi-b.wi));
+
+  const answerSet=new Set(chosenSlots.map(s=>norm(s.answer)));
+  const extraPool=shuffle((poem.Verses||[]).flatMap(v=>String(v.Text||'').split(/\s+/)))
+    .filter(w=>{
+      const nw=norm(w);
+      return nw.length>=2 && nw.length<=13 && !answerSet.has(nw);
+    });
+
+  const distractors=[];
+  for(const w of extraPool){
+    if(!distractors.some(d=>norm(d)===norm(w))){
+      distractors.push(w);
+      if(distractors.length===Math.min(3,extraPool.length))break;
+    }
+  }
+
+  const bank=shuffle([
+    ...chosenSlots.map((s,i)=>({id:'ans-'+i,text:s.answer})),
+    ...distractors.map((d,i)=>({id:'dis-'+i,text:d}))
+  ]);
+
+  return {
+    poem,
+    poetKey,
+    lines,
+    slots:chosenSlots,
+    placed:new Array(chosenSlots.length).fill(null),
+    bank,
+    hintChipIds:new Set(),
+    eliminatedChipIds:new Set(),
+    usedTokens: Array.from(usedSet)
+  };
+}
+
+async function prepareNextRoundData({isOffline, poet, blanks, baseUsed, baseUsedCouplets, allowNetworkFallback=true}){
+  const localUsed=new Set(baseUsed);
+  const localUsedCouplets=new Set(baseUsedCouplets);
+
+  const pickOfflinePoem=(poetFilter)=>{
+    const allOff=getAllOfflinePoems();
+    if(poetFilter!=='all'){
+      const filtered=allOff.filter(x=>x.poetKey===poetFilter);
+      const poolList=filtered.length?filtered:allOff;
+      const avail=poolList.filter(x=>!localUsed.has('off:'+x.id));
+      return shuffle(avail.length?avail:poolList)[0];
+    }
+    const availableKeys=[...new Set(allOff.map(x=>x.poetKey))].filter(k=>SOURCES[k]);
+    const targetPoet=pickWeightedPoetKey(availableKeys);
+    const poetPoems=allOff.filter(x=>x.poetKey===targetPoet);
+    const poolList=poetPoems.length?poetPoems:allOff;
+    const avail=poolList.filter(x=>!localUsed.has('off:'+x.id));
+    return shuffle(avail.length?avail:poolList)[0];
+  };
+
+  let poem,couplets,poetKey,fellBackOffline=false;
+  if(isOffline){
+    const chosenPoem=pickOfflinePoem(poet);
+    if(chosenPoem){
+      poem={Title:chosenPoem.title,FullUrl:chosenPoem.fullUrl,Verses:chosenPoem.verses};
+      couplets=orderedCoupletsFromPoem(poem);
+      poetKey=chosenPoem.poetKey;
+      localUsed.add('off:'+chosenPoem.id);
+    }
+  }else{
+    try{
+      const keys=poet==='all'?Object.keys(SOURCES):[poet];
+      await Promise.all(keys.map(fetchPoetCatalog));
+      const nonEmptyKeys=keys.filter(k=>(poetPools[k]||[]).length>0);
+      for(let attempt=0;attempt<15;attempt++){
+        const chosenKey=nonEmptyKeys.length?pickWeightedPoetKey(nonEmptyKeys):keys[0];
+        const poetCatalog=(poetPools[chosenKey]||[]).map(x=>({...x,_poetKey:chosenKey}));
+        const avail=poetCatalog.filter(x=>!localUsed.has(x._poetKey+':'+x.Id));
+        const item=shuffle(avail.length?avail:poetCatalog)[0];
+        if(!item)continue;
+        const p=await get(BASE+'poets/'+String(item.FullUrl||'').replace(/^\//,'')+'.json');
+        const cc=orderedCoupletsFromPoem(p);
+        if(cc.length){
+          poem=p;couplets=cc;poetKey=item._poetKey;
+          localUsed.add(item._poetKey+':'+item.Id);
+          savePoemToOfflineCache(p,poetKey);
+          break;
+        }
+      }
+    }catch(e){
+      if(!allowNetworkFallback)return null;
+      fellBackOffline=true;
+      const chosenPoem=pickOfflinePoem(poet);
+      if(chosenPoem){
+        poem={Title:chosenPoem.title,FullUrl:chosenPoem.fullUrl,Verses:chosenPoem.verses};
+        couplets=orderedCoupletsFromPoem(poem);
+        poetKey=chosenPoem.poetKey;
+        localUsed.add('off:'+chosenPoem.id);
+      }
+    }
+  }
+
+  if(!poem || !couplets || !couplets.length)return null;
+
+  const payload=buildRoundPayload({
+    poem,
+    couplets,
+    poetKey,
+    usedSet:localUsed,
+    usedCoupletsSet:localUsedCouplets,
+    blanks
+  });
+  return {
+    roundState: payload,
+    nextUsed: localUsed,
+    nextUsedCouplets: localUsedCouplets,
+    fellBackOffline
+  };
+}
+
+function prefetchNextRound(){
+  if(nextRoundData || prefetchPromise)return;
+  const gen=prefetchGen;
+  const snapOffline=offlineMode;
+  const snapPoet=selectedPoet;
+  const snapBlanks=blankCount;
+  const snapUsed=new Set(used);
+  const snapUsedCouplets=new Set(usedCouplets);
+
+  prefetchPromise=prepareNextRoundData({
+    isOffline:snapOffline,
+    poet:snapPoet,
+    blanks:snapBlanks,
+    baseUsed:snapUsed,
+    baseUsedCouplets:snapUsedCouplets,
+    allowNetworkFallback:!snapOffline
+  }).then(res=>{
+    if(gen!==prefetchGen)return null;
+    prefetchPromise=null;
+    if(res)nextRoundData=res;
+    return res;
+  }).catch(()=>{
+    if(gen===prefetchGen)prefetchPromise=null;
+    return null;
+  });
+}
+
+function activateRoundPayload(prepared){
+  used=prepared.nextUsed;
+  usedCouplets=prepared.nextUsedCouplets;
+  if(prepared.fellBackOffline){
+    offlineMode=true;
+    $('modeBtn').textContent='آفلاین';
+  }
+  current=prepared.roundState;
+  activeSlot=0;
+
+  $('poemInfoEl').textContent=(SOURCES[current.poetKey]?.fullLabel||'غزلیات')+' · '+(current.poem.Title||'');
+  const cleanUrl=String(current.poem.FullUrl||'').startsWith('/')?current.poem.FullUrl:'/'+String(current.poem.FullUrl||'');
+  $('ganjoorLinkEl').href='https://ganjoor.net'+cleanUrl;
+  updateHud();
+  renderBoard();
+
+  $('statusBox').classList.add('hidden');
+  $('gameArea').classList.remove('hidden');
+  syncDisplayLayout();
+  prefetchNextRound();
+}
+
+async function loadRound(){
+  if(busy)return;
+  busy=true;
+  closeOutcomeModal();
+  $('hintPopover')?.classList.add('hidden');
+  checked=false;
+  elapsed=0;
+  hintUsedThisRound=false;
+  mistakesThisRound=0;
+  lastPlacedSlot=-1;
+  $('checkBtn').disabled=false;
+  $('hintBtn').disabled=false;
+  $('clearBtn').disabled=false;
+  $('nextBtn').textContent='بعدی ←';
+  syncDisplayLayout();
+
+  let prepared=nextRoundData;
+  nextRoundData=null;
+  if(!prepared && prefetchPromise){
+    prepared=await prefetchPromise;
+  }
+
+  if(prepared){
+    activateRoundPayload(prepared);
+    busy=false;
+    return;
+  }
+
+  $('gameArea').classList.add('hidden');
+  $('statusBox').classList.remove('hidden');
+  $('statusBox').textContent='در حال بارگذاری…';
+
+  const fresh=await prepareNextRoundData({
+    isOffline:offlineMode,
+    poet:selectedPoet,
+    blanks:blankCount,
+    baseUsed:used,
+    baseUsedCouplets:usedCouplets,
+    allowNetworkFallback:true
+  });
+
+  if(!fresh){
+    busy=false;
+    $('statusBox').textContent='بیتی یافت نشد؛ دوباره تلاش کنید';
+    return;
+  }
+
+  activateRoundPayload(fresh);
+  busy=false;
+}
+
+function formatLineWithBlanks(lineIndex){
+  const lineStr = current?.lines?.[lineIndex] || '';
+  const words = lineStr.trim().split(/\s+/);
+  return words.map((word, wi) => {
+    const slotIdx = current.slots.findIndex(s => s.li === lineIndex && s.wi === wi);
+    if(slotIdx === -1) return word;
+    const placed = current.placed[slotIdx];
+    return placed ? `[${placed.text}]` : '[···]';
+  }).join(' ');
+}
+
+function fitOutcomeModalToViewport(){
+  const modal = $('outcomeModal');
+  const sheet = modal ? modal.querySelector('.outcome-sheet') : null;
+  if(!modal || !sheet || !modal.classList.contains('is-open')) return;
+
+  const vv = window.visualViewport;
+  const availH = vv ? vv.height : window.innerHeight;
+  const availW = vv ? vv.width : window.innerWidth;
+  modal.style.height = availH + 'px';
+  modal.style.maxHeight = availH + 'px';
+
+  let scale = Math.min(1.08, Math.max(0.64, availH / 760));
+  if(availW < 360) scale = Math.min(scale, 0.76);
+  else if(availW < 400) scale = Math.min(scale, 0.88);
+
+  sheet.style.setProperty('--modal-scale', String(scale));
+
+  sheet.style.maxHeight = Math.max(240, availH - 22) + 'px';
+  sheet.style.maxWidth = Math.max(260, availW - 20) + 'px';
+  for(let i = 0; i < 16; i++){
+    const nextBtn = !$('modalWinActions')?.classList.contains('hidden')
+      ? $('modalNextWinBtn')
+      : (!$('modalLossActions')?.classList.contains('hidden') ? $('modalNextLossBtn') : null);
+    const sheetRect = sheet.getBoundingClientRect();
+    const btnRect = nextBtn ? nextBtn.getBoundingClientRect() : null;
+    const btnVisible = !btnRect || (btnRect.bottom <= sheetRect.bottom + 1 && btnRect.top >= sheetRect.top - 1);
+    const fitsX = sheet.scrollWidth <= sheet.clientWidth + 1;
+    const fitsY = sheet.scrollHeight <= sheet.clientHeight + 1;
+    if(fitsX && fitsY && btnVisible) break;
+    scale = Math.max(0.56, +(scale - 0.03).toFixed(2));
+    sheet.style.setProperty('--modal-scale', String(scale));
+  }
+}
+
+function closeOutcomeModal(){
+  const modal=$('outcomeModal');
+  if(!modal)return;
+  modal.classList.remove('is-open','is-win','is-loss');
+}
+
+function openOutcomeModal(isWin, earnedPts, bonuses=[], stageInfo=null){
+  const modal=$('outcomeModal');
+  if(!modal || !current)return;
+  modal.classList.remove('is-win','is-loss');
+  modal.classList.add('is-open', isWin ? 'is-win' : 'is-loss');
+
+  $('outcomeTitle').textContent = isWin
+    ? ''
+    : 'بیشتر بیندیش';
+
+  const bonusEl = $('bonusBadges');
+  if(bonusEl){
+    bonusEl.innerHTML = '';
+    if(isWin){
+      bonusEl.classList.remove('hidden');
+      const CELEBRATION_PACKS = [
+        {
+          emojis: '✦',
+          title: 'درود و شادباش',
+          sub: 'گزینش فرزانه و دلنشینی در صدفِ بیت نشست'
+        },
+        {
+          emojis: '◈',
+          title: 'نکته‌سنجیِ نیکو',
+          sub: 'واژگان درست، جایگاه خویش را یافتند'
+        },
+        {
+          emojis: '❖',
+          title: 'خوش درخشیدی',
+          sub: 'ذوق سخن‌شناسی تو امروز سرشار از تازگی است'
+        },
+        {
+          emojis: '✦',
+          title: 'بسیار پسندیده',
+          sub: 'خوش‌سلیقه و تیزبین در انتخاب واژه'
+        },
+        {
+          emojis: '◈',
+          title: 'دست‌مریزاد',
+          sub: 'چه‌قدر روان و دلنشین به انجام رسید'
+        },
+        {
+          emojis: '❖',
+          title: 'استوار و نکته‌دان',
+          sub: 'گامی دیگر به سوی اوجِ سخن'
+        },
+        {
+          emojis: '✦',
+          title: 'دل‌نشین و درخشان',
+          sub: 'زیبایی این بیت با گزینش تو دوچندان شد'
+        },
+        {
+          emojis: '◈',
+          title: 'بی‌همتا و خوش‌بیان',
+          sub: 'همراهی تو با واژگان پارسی ستودنی است'
+        }
+      ];
+      if(typeof window.__lastBravoIdx !== 'number') window.__lastBravoIdx = -1;
+      let pickIdx = Math.floor(Math.random() * CELEBRATION_PACKS.length);
+      if(CELEBRATION_PACKS.length > 1 && pickIdx === window.__lastBravoIdx){
+        pickIdx = (pickIdx + 1 + Math.floor(Math.random() * (CELEBRATION_PACKS.length - 1))) % CELEBRATION_PACKS.length;
+      }
+      window.__lastBravoIdx = pickIdx;
+      const pack = CELEBRATION_PACKS[pickIdx];
+
+      const hero = document.createElement('div');
+      hero.className = 'bravo-hero-banner';
+      hero.innerHTML = `
+        <div class="bravo-hero-main">
+          <span class="bravo-emoji-cluster" aria-hidden="true">${pack.emojis}</span>
+          <span class="bravo-hero-title">${pack.title}</span>
+          <span class="bravo-pts-pill">+${fa(earnedPts)} 💧</span>
+        </div>
+        <div class="bravo-hero-sub">${pack.sub}</div>
+      `;
+      bonusEl.appendChild(hero);
+
+      bonuses.forEach(txt=>{
+        const sp = document.createElement('span');
+        sp.className = 'bonus-tag';
+        sp.textContent = `✨ ${txt}`;
+        bonusEl.appendChild(sp);
+      });
+    }else{
+      bonusEl.classList.add('hidden');
+    }
+  }
+  $('outcomeTitle').classList.toggle('hidden', isWin);
+  $('outcomeTitle').style.color = isWin ? 'var(--stage-color)' : 'var(--err)';
+
+  const canGuessPoet = isWin && selectedPoet === 'all';
+  const guessBox=$('poetGuessBox');
+  const guessOpts=$('poetGuessOpts');
+  const guessStatus=$('poetGuessStatus');
+  if(guessBox){
+    guessBox.classList.toggle('hidden', !canGuessPoet);
+    if(canGuessPoet){
+      poetGuessedThisRound=false;
+      guessStatus.textContent='';
+      guessStatus.style.color='var(--muted)';
+      const allKeys=Object.keys(SOURCES);
+      const optionKeys=shuffle([
+        current.poetKey,
+        ...shuffle(allKeys.filter(k=>k!==current.poetKey)).slice(0,2)
+      ]);
+      if(guessOpts){
+        guessOpts.innerHTML='';
+        optionKeys.forEach(k=>{
+          const b=document.createElement('button');
+          b.type='button';
+          b.className='poet-guess-btn';
+          b.dataset.poet=k;
+          b.textContent=SOURCES[k]?.label||k;
+          b.onclick=()=>handlePoetGuess(k, b);
+          guessOpts.appendChild(b);
+        });
+      }
+    }
+  }
+
+  if(isWin){
+    $('showcaseLine1').textContent = current.lines[0] || '';
+    $('showcaseLine2').textContent = current.lines[1] || '';
+  }else{
+    $('showcaseLine1').textContent = formatLineWithBlanks(0);
+    $('showcaseLine2').textContent = formatLineWithBlanks(1);
+  }
+  syncLikeButtonState(false);
+
+  const cleanUrl = String(current.poem?.FullUrl || '').startsWith('/')
+    ? current.poem.FullUrl
+    : '/' + String(current.poem?.FullUrl || '');
+  const poemLinkEl = $('modalPoemLink');
+  const metaBarEl = $('modalMetaBar');
+  const likeColEl = $('likeActionCol');
+  const likeMsgEl = $('likeFeedbackMsg');
+  if(poemLinkEl){
+    poemLinkEl.href = 'https://ganjoor.net' + cleanUrl;
+    poemLinkEl.classList.toggle('hidden', !isWin);
+  }
+  if(likeColEl){
+    likeColEl.classList.toggle('hidden', !isWin);
+  }
+  if(likeMsgEl && !isWin){
+    likeMsgEl.textContent = '';
+    likeMsgEl.style.display = 'none';
+  }
+  if(metaBarEl){
+    metaBarEl.classList.toggle('hidden', !isWin);
+    metaBarEl.style.gridTemplateColumns = isWin ? '1fr 1fr' : '1fr';
+  }
+
+  $('modalWinActions').classList.toggle('hidden', !isWin);
+  $('modalLossActions').classList.toggle('hidden', isWin);
+  const stageBanner = $('stageCompleteBanner');
+  const isStageTenWin = !!(isWin && stageInfo && stageInfo.finishedStage);
+  if(stageBanner){
+    stageBanner.classList.toggle('hidden', !isStageTenWin);
+    if(isStageTenWin){
+      const stNum = stageInfo.completedStageNum || 1;
+      const nextStNum = stNum < 10 ? stNum + 1 : 1;
+      const bonusP = stageInfo.stageBonusPearls || 2;
+
+      const quotes = [
+        '«هر قدمی که در این دریا برداشتی، گنجی تازه را بیدار کرد.»',
+        '«سفر تازه اوج گرفته است؛ موج بعدی، واژه‌های ناب‌تری در آغوش دارد.»',
+        '«چون غواصی که به صدفِ درّ رسید، این ایستگاه را با سربلندی پشت سر گذاشتی.»'
+      ];
+      const pickQuote = quotes[(stNum - 1) % quotes.length];
+      if($('stageCompleteTag')) $('stageCompleteTag').textContent = `ایستگاه ${fa(stNum)}`;
+      if($('stageCompletePearlBadge')) $('stageCompletePearlBadge').textContent = `✨ +${fa(bonusP)} مروارید ویژه`;
+      if($('stageCompleteHeadline')) $('stageCompleteHeadline').textContent = `تبریک ویژه! هر ۱۰ بیت ایستگاه ${fa(stNum)} را تا پایان رساندی؛ ${pickQuote}`;
+      if($('stageCompleteNext')){
+        $('stageCompleteNext').textContent = stNum < 10
+          ? `ایستگاه ${fa(nextStNum)}`
+          : 'تمام ۱۰ مرحلهٔ سفر را با سربلندی به پایان رساندی! با زدن دکمهٔ زیر به مرحلهٔ ۱ و دور تازه‌ای از صید مروارید خواهی رفت.';
+      }
+      if($('stagePreviewText')){
+        if(stNum < 10){
+          $('stagePreviewText').textContent = `آمادهٔ ورود به مرحلهٔ ${fa(nextStNum)} با چالش‌های واژگانی تازه‌تر`;
+        }else{
+          $('stagePreviewText').textContent = 'پیش‌نمایش دور جدید: بازگشت به ایستگاه ۱ با حفظ تمام مرواریدها، ابیات پسندیده و رکورد امتیازات!';
+        }
+      }
+    }
+  }
+
+  const justAdvancedStage = (stageCoupletCount === 0 && round > 0);
+  $('modalNextWinBtn').textContent = round >= 10 ? 'دور جدید ↺' : (justAdvancedStage ? 'ایستگاه بعدی ←' : 'بیت بعدی ←');
+  $('modalNextLossBtn').textContent = round >= 10 ? 'دور جدید ↺' : 'بیت بعدی ←';
+  requestAnimationFrame(() => fitOutcomeModalToViewport());
+}
+
+$('checkBtn').onclick=()=>{
+  if(!current || checked)return;
+  checked=true;
+  let allCorrect=true;
+
+  current.slots.forEach((slot,i)=>{
+    const p=current.placed[i];
+    if(!(p && norm(p.text)===norm(slot.answer))){
+      allCorrect=false;
+    }
+  });
+
+  if(allCorrect){
+    const completedStageNum = Math.min(10, round + 1);
+    const special = isSpecialStage();
+    let basePts = current.slots.length * 10 + 5;
+    const bonuses = [];
+    const isFlawlessCouplet = (!hintUsedThisRound && mistakesThisRound === 0);
+    let earnedSpeedBonus = false;
+    if(isFlawlessCouplet){
+      basePts += 5;
+      flawlessCoupletsTotal++;
+      flawlessCoupletsInStage++;
+    }
+    if(elapsed <= 22 && !hintUsedThisRound){
+      basePts += 5;
+      earnedSpeedBonus = true;
+    }
+    if(special){
+      basePts *= 2;
+      bonuses.push('👑 ایستگاه ویژه ()');
+    }
+    score += basePts;
+    streak++;
+    pearls += 1;
+
+    stageCoupletCount += 1;
+    const finishedStage = stageCoupletCount >= COUPLETS_PER_STAGE;
+    let stageBonusPearls = 0;
+    if(finishedStage){
+      completedStagesSet.add(completedStageNum);
+      if(completedStageNum < 10) unlockedStagesSet.add(completedStageNum + 1);
+      saveProgressionState();
+      stagesCompletedTotal++;
+      stageStreak++;
+      const streakBonusPearl = stageStreak >= 2 ? 1 : 0;
+      // محاسبه مروارید پاداش پایان مرحله (بیت دهم):
+      // پایه ۲ مروارید + ۱ مروارید بیت دهم بی‌خطا + ۱ مروارید ایستگاه ویژه (۵ و ۱۰) + ۱ مروارید زنجیرهٔ سفر (۲+ ایستگاه)
+      stageBonusPearls = 2
+        + (isFlawlessCouplet ? 1 : 0)
+        + (special ? 1 : 0)
+        + streakBonusPearl;
+      pearls += stageBonusPearls;
+      bonuses.push(`🏆 +${fa(stageBonusPearls)} مروارید پایان مرحله`);
+      if(streakBonusPearl > 0){
+        bonuses.push(`🔥 پاداش زنجیرهٔ ${fa(stageStreak)} ایستگاه`);
+      }
+      stageCoupletCount = 0;
+      flawlessCoupletsInStage = 0;
+      round = Math.min(10, round + 1);
+    }
+
+    playTone('win');
+    $('checkBtn').disabled=true;
+    $('hintBtn').disabled=true;
+    $('clearBtn').disabled=true;
+    $('hintPopover')?.classList.add('hidden');
+    
+    updateHud();
+    renderBoard();
+
+    setTimeout(()=>openOutcomeModal(true, basePts, bonuses, {
+      finishedStage,
+      completedStageNum,
+      stageBonusPearls
+    }), 160);
+  }else{
+    streak=0;
+    mistakesThisRound++;
+    checked=false;
+    playTone('err');
+    updateHud();
+    renderBoard();
+
+    setTimeout(()=>openOutcomeModal(false, 0, []), 160);
+  }
+};
+
+$('modalRetryBtn').onclick=()=>{
+  if(!current)return;
+  closeOutcomeModal();
+  checked=false;
+  current.placed=new Array(current.slots.length).fill(null);
+  activeSlot = 0;
+  if(current.hintChipIds)current.hintChipIds.clear();
+  $('checkBtn').disabled=false;
+  $('hintBtn').disabled=false;
+  $('clearBtn').disabled=false;
+  $('nextBtn').textContent=round>=10?'دور جدید ↺':'بعدی ←';
+  updateHud();
+  renderBoard();
+  syncDisplayLayout();
+};
+
+function handlePoetGuess(picked, btn){
+  if(!current || poetGuessedThisRound)return;
+  poetGuessedThisRound=true;
+  const actual=current.poetKey;
+  const guessStatus=$('poetGuessStatus');
+  document.querySelectorAll('#poetGuessBox .poet-guess-btn').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.poet===actual)b.classList.add('is-right');
+    else if(b===btn && picked!==actual)b.classList.add('is-wrong');
+  });
+  const poetLabel=SOURCES[actual]?.label||'';
+  if(picked===actual){
+    pearls+=1;
+    correctPoetGuessesTotal++;
+    playTone('applause');
+    updateHud();
+    if(guessStatus){
+      guessStatus.style.color='var(--stage-color)';
+      guessStatus.innerHTML=`<div class="poet-result-banner"><span>✦ انتخاب درست: «${poetLabel}»</span><span>+۱ ✨</span></div>`;
+    }
+    requestAnimationFrame(() => fitOutcomeModalToViewport());
+  }else{
+    playTone('regret');
+    if(guessStatus){
+      guessStatus.style.color='var(--err)';
+      guessStatus.textContent=`سرایندهٔ این بیت «${poetLabel}» است.`;
+    }
+    requestAnimationFrame(() => fitOutcomeModalToViewport());
+  }
+}
+
+$('modalNextWinBtn').onclick=()=>{
+  closeOutcomeModal();
+  $('nextBtn').click();
+};
+
+$('modalNextLossBtn').onclick=()=>{
+  closeOutcomeModal();
+  $('nextBtn').click();
+};
+
+function getCurrentCoupletKey(){
+  if(!current)return '';
+  return current.poetKey + ':' + (current.lines||[]).join('|');
+}
+
+function isCurrentCoupletLiked(){
+  const key = getCurrentCoupletKey();
+  return !!key && likedCouplets.some(x=>x.key===key);
+}
+
+function syncLikeButtonState(showSavedMessage=false){
+  const btn = $('likeCoupletBtn');
+  const msgEl = $('likeFeedbackMsg');
+  if(!btn)return;
+  const liked = isCurrentCoupletLiked();
+  btn.classList.toggle('is-liked', liked);
+  btn.textContent = liked ? '❤️ پسندیده' : '🤍 بپسند تا بماند';
+  if(msgEl){
+    msgEl.textContent = '';
+  }
+}
+
+function toggleLikeCurrentCouplet(){
+  if(!current)return;
+  const key = getCurrentCoupletKey();
+  if(!key)return;
+  const existsIdx = likedCouplets.findIndex(x=>x.key===key);
+  if(existsIdx !== -1){
+    likedCouplets.splice(existsIdx, 1);
+    try{localStorage.setItem('vazheh_chin_liked_couplets_v1', JSON.stringify(likedCouplets));}catch(e){}
+    updateHud();
+    syncLikeButtonState(false);
+    playTone('remove');
+  }else{
+    likedCouplets.unshift({
+      key,
+      poetLabel: SOURCES[current.poetKey]?.label || 'سراینده',
+      title: current.poem?.Title || 'غزل',
+      lines: [...current.lines]
+    });
+    if(likedCouplets.length > 100) likedCouplets.pop();
+    try{localStorage.setItem('vazheh_chin_liked_couplets_v1', JSON.stringify(likedCouplets));}catch(e){}
+    updateHud();
+    syncLikeButtonState(true);
+    playTone('place');
+    requestAnimationFrame(() => fitOutcomeModalToViewport());
+  }
+}
+
+$('openIntroBtn')?.addEventListener('click', ()=>{
+  $('introModal')?.classList.add('is-open');
+});
+$('closeIntroBtn')?.addEventListener('click', ()=>{
+  $('introModal')?.classList.remove('is-open');
+});
+$('introModal')?.addEventListener('click', (e)=>{
+  if(e.target === $('introModal')) $('introModal').classList.remove('is-open');
+});
+
+$('likeCoupletBtn')?.addEventListener('click', toggleLikeCurrentCouplet);
+
+function openScoringModal(){
+  const modal = $('scoringModal');
+  if(!modal)return;
+  const sumEl = $('scoringStatsSummary');
+  if(sumEl){
+    sumEl.textContent = `امتیاز: ${fa(score)} · رکورد: ${fa(bestScore)} · مروارید: ${fa(pearls)}`;
+  }
+  modal.classList.add('is-open');
+}
+$('scoreChipBtn')?.addEventListener('click', openScoringModal);
+$('pearlChipBtn')?.addEventListener('click', openScoringModal);
+
+$('closeScoringBtn')?.addEventListener('click', ()=>$('scoringModal')?.classList.remove('is-open'));
+$('scoringModal')?.addEventListener('click', (e)=>{ if(e.target===$('scoringModal')) $('scoringModal').classList.remove('is-open'); });
+
+function removeLikedCoupletByKey(key){
+  if(!key)return;
+  const idx = likedCouplets.findIndex(x=>x.key===key);
+  if(idx === -1)return;
+  likedCouplets.splice(idx, 1);
+  try{localStorage.setItem('vazheh_chin_liked_couplets_v1', JSON.stringify(likedCouplets));}catch(e){}
+  playTone('remove');
+  updateHud();
+  syncLikeButtonState(false);
+  renderTreasuryList();
+}
+
+function renderTreasuryList(){
+  const list = $('treasuryList');
+  if(!list)return;
+  list.innerHTML = '';
+  if(!likedCouplets.length){
+    list.innerHTML = '<div class="treasury-empty">هنوز بیتی ذخیره نشده است</div>';
+    return;
+  }
+  likedCouplets.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'treasury-item';
+
+    const topRow = document.createElement('div');
+    topRow.className = 'treasury-item-top';
+
+    const meta = document.createElement('div');
+    meta.className = 'treasury-meta';
+    meta.innerHTML = `<span>${item.poetLabel}</span><span>·</span><span>${item.title}</span>`;
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'treasury-del-btn';
+    delBtn.textContent = 'حذف';
+    delBtn.title = 'حذف';
+    delBtn.onclick = ()=>removeLikedCoupletByKey(item.key);
+
+    topRow.appendChild(meta);
+    topRow.appendChild(delBtn);
+
+    const verse = document.createElement('div');
+    verse.className = 'treasury-verse';
+    verse.innerHTML = `${item.lines[0]}<br>${item.lines[1]}`;
+
+    card.appendChild(topRow);
+    card.appendChild(verse);
+    list.appendChild(card);
+  });
+}
+
+function openTreasuryModal(){
+  const modal = $('treasuryModal');
+  if(!modal)return;
+  renderTreasuryList();
+  modal.classList.add('is-open');
+}
+
+$('treasuryBtn').onclick=()=>openTreasuryModal();
+$('closeTreasuryBtn').onclick=()=>$('treasuryModal')?.classList.remove('is-open');
+$('treasuryModal').onclick=(e)=>{ if(e.target===$('treasuryModal')) $('treasuryModal').classList.remove('is-open'); };
+
+$('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+$('soundBtn').onclick=()=>{
+  soundEnabled = !soundEnabled;
+  $('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+  try{localStorage.setItem('vazheh_chin_sound', soundEnabled ? '1' : '0');}catch(e){}
+  if(soundEnabled) playTone('place');
+};
+
+$('hintBtn').onclick=(e)=>{
+  e.stopPropagation();
+  if(!current || checked)return;
+  $('hintPopover')?.classList.toggle('hidden');
+};
+
+document.addEventListener('click', (e)=>{
+  const pop = $('hintPopover');
+  if(pop && !pop.classList.contains('hidden') && !e.target.closest('.hint-menu-wrap')){
+    pop.classList.add('hidden');
+  }
+});
+
+$('hintMildBtn').onclick=()=>{
+  $('hintPopover')?.classList.add('hidden');
+  if(!current || checked)return;
+  const targetIdx=current.placed.findIndex((p,i)=>i===activeSlot && !p)!==-1
+    ? activeSlot
+    : current.placed.findIndex(p=>!p);
+  if(targetIdx===-1)return;
+  activeSlot=targetIdx;
+  const answerText=current.slots[targetIdx].answer;
+  const unplacedChips=current.bank.filter(c=>!current.placed.some(p=>p && p.chipId===c.id) && !(current.eliminatedChipIds && current.eliminatedChipIds.has(c.id)));
+  const correctChip=unplacedChips.find(c=>norm(c.text)===norm(answerText))
+    || current.bank.find(c=>norm(c.text)===norm(answerText));
+  if(!correctChip)return;
+
+  const poolForHalf=unplacedChips.some(c=>c.id===correctChip.id) ? unplacedChips : current.bank;
+  const halfCount=Math.max(1, Math.round(poolForHalf.length / 2));
+  const extraNeeded=Math.max(0, halfCount - 1);
+  const otherPool=shuffle(poolForHalf.filter(c=>c.id!==correctChip.id));
+  const selectedOthers=otherPool.slice(0, extraNeeded);
+
+  current.hintChipIds=new Set([correctChip.id, ...selectedOthers.map(c=>c.id)]);
+  hintUsedThisRound=true;
+  if(pearls>0){
+    pearls-=1;
+  }else{
+    score-=5;
+  }
+  playTone('place');
+  updateHud();
+  renderBoard();
+};
+
+$('hintFillBtn').onclick=()=>{
+  $('hintPopover')?.classList.add('hidden');
+  if(!current || checked)return;
+  const targetIdx=current.placed.findIndex((p,i)=>i===activeSlot && !p)!==-1
+    ? activeSlot
+    : current.placed.findIndex(p=>!p);
+  if(targetIdx===-1)return;
+  const answerText=current.slots[targetIdx].answer;
+  const correctChip=current.bank.find(c=>norm(c.text)===norm(answerText) && !current.placed.some(p=>p && p.chipId===c.id))
+    || current.bank.find(c=>norm(c.text)===norm(answerText));
+  if(!correctChip)return;
+
+  // If this chip was already placed in a wrong slot, free that slot first
+  current.placed.forEach((p, idx)=>{
+    if(p && p.chipId===correctChip.id) current.placed[idx]=null;
+  });
+  current.placed[targetIdx]={chipId:correctChip.id, text:correctChip.text};
+  lastPlacedSlot=targetIdx;
+  if(current.hintChipIds) current.hintChipIds.clear();
+  const nextEmpty=current.placed.findIndex(p=>!p);
+  if(nextEmpty!==-1) activeSlot=nextEmpty;
+
+  hintUsedThisRound=true;
+  if(pearls>=2){
+    pearls-=2;
+  }else if(pearls===1){
+    pearls=0;
+    score-=5;
+  }else{
+    score-=10;
+  }
+  playTone('place');
+  updateHud();
+  renderBoard();
+};
+
+$('clearBtn').onclick=()=>{
+  if(!current || checked)return;
+  current.placed=new Array(current.slots.length).fill(null);
+  if(current.hintChipIds)current.hintChipIds.clear();
+  activeSlot=0;
+  renderBoard();
+};
+
+$('nextBtn').onclick=()=>{
+  if(round>=10){
+    score=0;streak=0;stageStreak=0;round=0;stageCoupletCount=0;flawlessCoupletsInStage=0;used.clear();usedCouplets.clear();
+    invalidatePrefetch();
+  }
+  const upcomingStage = Math.min(10, round + 1);
+  blankCount = getBlanksForStageCouplet(upcomingStage, stageCoupletCount);
+  loadRound();
+};
+
+$('poetSelect').onchange=(e)=>{
+  selectedPoet=e.target.value;
+  score=0;streak=0;stageStreak=0;round=0;stageCoupletCount=0;flawlessCoupletsInStage=0;used.clear();usedCouplets.clear();
+  invalidatePrefetch();
+  if(!inStartScreen) loadRound();
+};
+
+function blanksForStage(stageNum){
+  return getBlanksForStageCouplet(stageNum, stageCoupletCount);
+}
+
+const IRANIAN_STAGE_MOTIFS = Array.from({ length: 10 }, () => `<svg viewBox="0 0 48 40" aria-hidden="true">
+  <path d="M5 25 C5 37, 43 37, 43 25 C34 29, 14 29, 5 25 Z" fill="var(--st-accent)" fill-opacity=".88" stroke="var(--st-color)" stroke-width="1.3"/>
+  <path d="M8 25.5 C16 28.5, 32 28.5, 40 25.5 C33 33, 15 33, 8 25.5 Z" fill="#fef08a" fill-opacity=".85"/>
+  <circle cx="24" cy="23.5" r="7.2" fill="#ffffff" fill-opacity=".96" stroke="var(--st-color)" stroke-width="1.2"/>
+  <circle cx="21.5" cy="21" r="2.2" fill="#ffffff"/>
+  <g transform="translate(24, 24) rotate(-26) translate(-24, -24)">
+    <path d="M6 23 C6 7, 42 7, 42 23 C32 18, 16 18, 6 23 Z" fill="var(--st-color)" fill-opacity=".86" stroke="var(--st-color)" stroke-width="1.3"/>
+    <path d="M14 19.5 C16 12, 19 12, 20 19.5 M23 19 C24 10.5, 25.5 10.5, 26 19 M29.5 19.5 C31 12, 33.5 12, 35 20" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>`);
+
+let selectedStartStage = 1;
+let inStartScreen = true;
+
+const PERSIAN_STAGE_PALETTE = [
+  { name: 'فیروزه‌ای',   color: '#00a693', accent: '#1b4f72', soft: 'rgba(0,166,147,.16)', border: 'rgba(0,166,147,.45)', bgL: '#d5f2ef', cardL: '#f6fcfb', bgD: '#061a23', cardD: '#0c2936' },
+  { name: 'لاجوردی',     color: '#1d4ed8', accent: '#d97706', soft: 'rgba(29,78,216,.15)',  border: 'rgba(29,78,216,.42)', bgL: '#dbeafe', cardL: '#f5f9ff', bgD: '#07142b', cardD: '#0e2244' },
+  { name: 'زرّین',       color: '#b45309', accent: '#0f766e', soft: 'rgba(180,83,9,.15)',   border: 'rgba(180,83,9,.42)', bgL: '#fef3c7', cardL: '#fffdf5', bgD: '#1f1505', cardD: '#312108' },
+  { name: 'عنّابی',      color: '#9f1239', accent: '#d97706', soft: 'rgba(159,18,57,.15)',  border: 'rgba(159,18,57,.42)', bgL: '#ffe4e6', cardL: '#fff7f8', bgD: '#240712', cardD: '#380c1c' },
+  { name: 'کهربایی',     color: '#d97706', accent: '#008080', soft: 'rgba(217,119,6,.18)',  border: 'rgba(217,119,6,.48)', bgL: '#ffedd5', cardL: '#fffaf3', bgD: '#241205', cardD: '#381d08' },
+  { name: 'زمرّدی',      color: '#047857', accent: '#ca8a04', soft: 'rgba(4,120,87,.15)',   border: 'rgba(4,120,87,.42)', bgL: '#d1fae5', cardL: '#f4fdf8', bgD: '#051f16', cardD: '#0a3324' },
+  { name: 'نیلی',        color: '#0369a1', accent: '#00a693', soft: 'rgba(3,105,161,.15)',  border: 'rgba(3,105,161,.42)', bgL: '#e0f2fe', cardL: '#f5fbff', bgD: '#051929', cardD: '#0a2942' },
+  { name: 'ارغوانی',     color: '#7e22ce', accent: '#d97706', soft: 'rgba(126,34,206,.15)', border: 'rgba(126,34,206,.42)', bgL: '#f3e8ff', cardL: '#fcf8ff', bgD: '#19082b', cardD: '#290e45' },
+  { name: 'زعفرانی',     color: '#ca8a04', accent: '#1d4ed8', soft: 'rgba(202,138,4,.16)',  border: 'rgba(202,138,4,.44)', bgL: '#fef9c3', cardL: '#fffef4', bgD: '#211c05', cardD: '#342c08' },
+  { name: 'یاقوتی',      color: '#be185d', accent: '#f59e0b', soft: 'rgba(190,24,93,.18)',  border: 'rgba(190,24,93,.48)', bgL: '#fce7f3', cardL: '#fff7fb', bgD: '#240618', cardD: '#380b26' }
+];
+
+const START_SCREEN_PALETTE = {
+  name: 'مرکّب و طلای کهن',
+  color: '#2b5b6c',
+  accent: '#a66321',
+  soft: 'rgba(43,91,108,.11)',
+  border: 'rgba(43,91,108,.24)',
+  bgL: '#f4efe6',
+  cardL: '#fbf8f3',
+  slotL: '#f8f4ec',
+  bgD: '#0f1418',
+  cardD: '#171f25',
+  slotD: '#131a1f'
+};
+
+function applyPalette(pal){
+  if(!pal) return;
+  const root = document.documentElement.style;
+  root.setProperty('--stage-color', pal.color);
+  root.setProperty('--stage-accent', pal.accent || pal.color);
+  root.setProperty('--stage-soft', pal.soft);
+  root.setProperty('--stage-border', pal.border);
+  root.setProperty('--stage-bg-light', pal.bgL);
+  root.setProperty('--stage-card-light', pal.cardL);
+  root.setProperty('--stage-slot-light', pal.slotL || pal.bgL);
+  root.setProperty('--stage-bg-dark', pal.bgD);
+  root.setProperty('--stage-card-dark', pal.cardD);
+  root.setProperty('--stage-slot-dark', pal.slotD || pal.bgD);
+}
+
+function applyStageTheme(stageNum){
+  const activePal = inStartScreen
+    ? START_SCREEN_PALETTE
+    : PERSIAN_STAGE_PALETTE[Math.max(0, Math.min(9, (Number(stageNum) || 1) - 1))];
+
+  const wm = $('coupletTileWatermark');
+  if(inStartScreen){
+    applyPalette(START_SCREEN_PALETTE);
+    if(wm){
+      wm.innerHTML = '';
+      wm.classList.add('hidden');
+    }
+  }else{
+    const idx = Math.max(0, Math.min(9, (Number(stageNum) || 1) - 1));
+    applyPalette(PERSIAN_STAGE_PALETTE[idx]);
+    if(wm && typeof IRANIAN_STAGE_MOTIFS !== 'undefined'){
+      wm.innerHTML = IRANIAN_STAGE_MOTIFS[idx] || '';
+      wm.classList.remove('hidden');
+    }
+  }
+
+  // Sync SVG logo & oyster gradients with current stage color & accent
+  if(activePal){
+    const cMain = activePal.color || '#00a693';
+    const cAcc = activePal.accent || '#1b4f72';
+    const cLight = activePal.bgL || '#e0f2fe';
+    if($('logoTopS1')) $('logoTopS1').setAttribute('stop-color', cLight);
+    if($('logoTopS2')) $('logoTopS2').setAttribute('stop-color', cMain);
+    if($('logoTopS3')) $('logoTopS3').setAttribute('stop-color', cAcc);
+    if($('logoBotS1')) $('logoBotS1').setAttribute('stop-color', cAcc);
+    if($('logoBotS2')) $('logoBotS2').setAttribute('stop-color', cMain);
+    if($('logoPearlS3')) $('logoPearlS3').setAttribute('stop-color', cLight);
+    if($('modalShellS1')) $('modalShellS1').setAttribute('stop-color', cLight);
+    if($('modalShellS2')) $('modalShellS2').setAttribute('stop-color', cMain);
+    if($('modalShellS3')) $('modalShellS3').setAttribute('stop-color', cAcc);
+  }
+}
+
+function renderStageGrid(){
+  const grid = $('stageGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  for(let s = 1; s <= 10; s++){
+    const pal = PERSIAN_STAGE_PALETTE[s - 1];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stage-card-btn' + (s === selectedStartStage ? ' is-selected' : '');
+    btn.style.setProperty('--st-color', pal.color);
+    btn.style.setProperty('--st-accent', pal.accent || pal.color);
+    btn.style.setProperty('--st-soft', pal.soft);
+    btn.style.setProperty('--st-border', pal.border);
+    btn.style.setProperty('--st-bg-l', pal.bgL);
+    btn.style.setProperty('--st-card-l', pal.cardL);
+    btn.style.setProperty('--st-bg-d', pal.bgD);
+    btn.style.setProperty('--st-card-d', pal.cardD);
+    const depthPct = Math.round((s / 10) * 100);
+    const b1Left = 8 + ((s * 17) % 12);
+    const b2Left = 24 + ((s * 23) % 12);
+    const b3Left = 41 + ((s * 13) % 12);
+    const b4Left = 58 + ((s * 19) % 12);
+    const b5Left = 73 + ((s * 11) % 10);
+    const b6Left = 84 + ((s * 29) % 9);
+    const b1Dur = (1.8 + (s % 3) * 0.25).toFixed(1) + 's';
+    const b2Dur = (2.2 + ((s + 1) % 3) * 0.3).toFixed(1) + 's';
+    const b3Dur = (1.7 + ((s + 2) % 3) * 0.25).toFixed(1) + 's';
+    const b4Dur = (2.0 + (s % 4) * 0.2).toFixed(1) + 's';
+    const b5Dur = (1.9 + ((s + 1) % 4) * 0.25).toFixed(1) + 's';
+    const b6Dur = (2.3 + ((s + 2) % 3) * 0.2).toFixed(1) + 's';
+    const unlocked = isStageUnlocked(s);
+    const done = completedStagesSet.has(s);
+    if(!unlocked) btn.classList.add('is-locked');
+    const statusBadge = done ? `<span class="stage-done-tick">✓</span>` : '';
+    btn.innerHTML = `${statusBadge}<span class="stage-bubbles" aria-hidden="true">` +
+      `<span class="stage-bubble" style="left:${b1Left}%;--b-size:8.5px;--b-dur:${b1Dur};--b-delay:-${(s*0.2).toFixed(1)}s"></span>` +
+      `<span class="stage-bubble" style="left:${b2Left}%;--b-size:12px;--b-dur:${b2Dur};--b-delay:-${(s*0.4 + 0.5).toFixed(1)}s"></span>` +
+      `<span class="stage-bubble" style="left:${b3Left}%;--b-size:8px;--b-dur:${b3Dur};--b-delay:-${(s*0.3 + 1.0).toFixed(1)}s"></span>` +
+      `<span class="stage-bubble" style="left:${b4Left}%;--b-size:11px;--b-dur:${b4Dur};--b-delay:-${(s*0.5 + 0.2).toFixed(1)}s"></span>` +
+      `<span class="stage-bubble" style="left:${b5Left}%;--b-size:9.5px;--b-dur:${b5Dur};--b-delay:-${(s*0.35 + 1.4).toFixed(1)}s"></span>` +
+      `<span class="stage-bubble" style="left:${b6Left}%;--b-size:12.5px;--b-dur:${b6Dur};--b-delay:-${(s*0.45 + 0.8).toFixed(1)}s"></span>` +
+      `</span>` +
+      `<span class="stage-num">${fa(s)}</span>
+      <span class="stage-motif">${IRANIAN_STAGE_MOTIFS[s-1]}</span>
+      <span class="stage-depth-bar" aria-hidden="true"><svg viewBox="0 0 96 18" preserveAspectRatio="none"><defs><linearGradient id="sandGrad-${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7dfb0"/><stop offset="52%" stop-color="#e3bd74"/><stop offset="100%" stop-color="#c49345"/></linearGradient></defs><path d="M0,${11 + ((s*3)%3)} C${10 + (s%5)},${3 + (s%4)} ${19 + (s*2)%6},${13 - (s%2)} ${31 + (s*3)%5},${5 + ((s+1)%4)} C${42 + (s%4)},${12 + (s%3)} ${54 + (s*2)%6},${4 + (s%3)} ${67 + (s%5)},${11 - (s%2)} C${78 + (s*3)%5},${5 + ((s+2)%3)} ${87 + (s%4)},${12 + (s%2)} 96,${6 + (s%4)} L96,18 L0,18 Z" fill="url(#sandGrad-${s})" stroke="#b38236" stroke-width=".75"/><path d="M4,${13} C${15 + (s%4)},${8 + (s%3)} ${27 + (s%5)},${15 - (s%2)} ${44 + (s%4)},${9 + ((s+1)%3)} C${60 + (s%5)},${14} ${75 + (s%3)},${8 + (s%2)} 92,${12 + (s%2)}" fill="none" stroke="#fff8e3" stroke-opacity=".78" stroke-width=".95" stroke-linecap="round"/><path d="M8,${16} C${24 + (s%3)},${13} ${46 + (s%5)},${17 - (s%2)} ${70 + (s%4)},${14} C${80 + (s%2)},${16} 88,${14} 93,${15}" fill="none" stroke="#8f601a" stroke-opacity=".38" stroke-width=".85" stroke-linecap="round"/><circle cx="${12 + (s*5)%11}" cy="13" r=".95" fill="#7c5012" fill-opacity=".55"/><circle cx="${38 + (s*7)%12}" cy="11.5" r=".85" fill="#fffbeb" fill-opacity=".85"/><circle cx="${59 + (s*6)%10}" cy="14.5" r=".9" fill="#7c5012" fill-opacity=".5"/><circle cx="${82 + (s*4)%9}" cy="12" r=".85" fill="#fffbeb" fill-opacity=".8"/></svg></span>`;
+    btn.onclick = ()=>{
+      if(!isStageUnlocked(s)){
+        openUnlockStageModal(s);
+        return;
+      }
+      selectedStartStage = s;
+      applyStageTheme(s);
+      renderStageGrid();
+      enterSelectedStage();
+    };
+    grid.appendChild(btn);
+  }
+}
+
+function showStartScreen(){
+  inStartScreen = true;
+  document.body.classList.add('is-start-screen');
+  closeOutcomeModal();
+  $('gameArea')?.classList.add('hidden');
+  $('statusBox')?.classList.add('hidden');
+  $('startScreen')?.classList.remove('hidden');
+  $('backToLobbyBtn')?.classList.toggle('hidden', !current);
+  applyPalette(START_SCREEN_PALETTE);
+  renderStageGrid();
+  updateHud();
+}
+
+function enterSelectedStage(){
+  inStartScreen = false;
+  document.body.classList.remove('is-start-screen');
+  applyStageTheme(selectedStartStage);
+  round = Math.max(0, Math.min(9, selectedStartStage - 1));
+  stageCoupletCount = 0;
+  stageBlankPlans[selectedStartStage] = buildStageBlankPlan(selectedStartStage);
+  blankCount = getBlanksForStageCouplet(selectedStartStage, 0);
+  $('startScreen')?.classList.add('hidden');
+  invalidatePrefetch();
+  loadRound();
+}
+
+$('brandHomeBtn')?.addEventListener('click', (e)=>{ e.stopPropagation(); showStartScreen(); });
+$('backToLobbyBtn')?.addEventListener('click', ()=>{
+  if(!current) return;
+  inStartScreen = false;
+  document.body.classList.remove('is-start-screen');
+  applyStageTheme(Math.min(10, round + (checked ? 0 : 1)));
+  $('startScreen')?.classList.add('hidden');
+  $('gameArea')?.classList.remove('hidden');
+  syncDisplayLayout();
+  updateHud();
+});
+$('openStartBtn')?.addEventListener('click', ()=>{
+  const remainingCouplets = Math.max(0, COUPLETS_PER_STAGE - stageCoupletCount);
+  const textEl = $('stageRemainingText');
+  if(textEl){
+    textEl.textContent = `${fa(remainingCouplets)} بیت باقی مانده است`;
+  }
+  $('stageRemainingModal')?.classList.add('is-open');
+});
+$('closeStageRemainingBtn')?.addEventListener('click', ()=>$('stageRemainingModal')?.classList.remove('is-open'));
+$('stageRemainingModal')?.addEventListener('click', (e)=>{ if(e.target===$('stageRemainingModal')) $('stageRemainingModal').classList.remove('is-open'); });
+
+$('modeBtn').onclick=()=>{
+  const targetOffline = !offlineMode;
+  pendingModeSwitch = targetOffline;
+  if($('modeConfirmTitle')){
+    $('modeConfirmTitle').textContent = targetOffline ? 'بازی آفلاین' : 'بازی آنلاین';
+  }
+  if($('modeConfirmText')){
+    $('modeConfirmText').textContent = targetOffline
+      ? 'آیا میخواهی بازی را آفلاین بازی کنی؟ (ابیات از حافظه داخلی دستگاه خوانده می‌شوند و نیازی به اینترنت نیست.)'
+      : 'آیا میخواهی بازی را آنلاین بازی کنی؟ (ابیات تازه به‌صورت مستقیم از گنجور دریافت می‌شوند.)';
+  }
+  if($('confirmModeBtn')) $('confirmModeBtn').textContent = 'بله';
+  if($('cancelModeBtn')) $('cancelModeBtn').textContent = 'نه';
+  $('modeConfirmModal')?.classList.add('is-open');
+};
+
+$('confirmModeBtn')?.addEventListener('click', ()=>{
+  if(pendingModeSwitch === null) return;
+  offlineMode = pendingModeSwitch;
+  pendingModeSwitch = null;
+  $('modeBtn').textContent = offlineMode ? 'آفلاین' : 'آنلاین';
+  $('modeConfirmModal')?.classList.remove('is-open');
+  used.clear();
+  invalidatePrefetch();
+  if(inStartScreen){
+    prefetchNextRound();
+  }
+});
+
+$('cancelModeBtn')?.addEventListener('click', ()=>{
+  pendingModeSwitch = null;
+  $('modeConfirmModal')?.classList.remove('is-open');
+});
+
+$('modeConfirmModal')?.addEventListener('click', (e)=>{
+  if(e.target === $('modeConfirmModal')){
+    pendingModeSwitch = null;
+    $('modeConfirmModal').classList.remove('is-open');
+  }
+});
+
+function updateThemeIcon(){
+  const isDark=document.body.classList.contains('dark');
+  const icon=$('themeIcon');
+  if(!icon)return;
+  icon.innerHTML=isDark
+    ?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+$('themeBtn').onclick=()=>{
+  document.body.classList.toggle('dark');
+  try{localStorage.setItem('vazheh_chin_dark',document.body.classList.contains('dark')?'1':'0')}catch(e){}
+  updateThemeIcon();
+};
+
+try{
+  if(localStorage.getItem('vazheh_chin_dark')==='1'){
+    document.body.classList.add('dark');
+  }
+}catch(e){}
+updateThemeIcon();
+
+function syncDisplayLayout(){
+  const vv = window.visualViewport;
+  const h = vv ? vv.height : window.innerHeight;
+  const w = vv ? vv.width : window.innerWidth;
+  document.documentElement.style.setProperty('--vh', (h * 0.01) + 'px');
+
+  let baseScale = 1;
+  if(h < 580 || w < 350) baseScale = 0.76;
+  else if(h < 680 || w < 385) baseScale = 0.87;
+  else if(h < 760) baseScale = 0.94;
+
+  document.documentElement.style.setProperty('--scale', String(baseScale));
+
+  const appEl = document.querySelector('.app');
+  if(!appEl) return;
+  let curScale = baseScale;
+  for(let step = 0; step < 12; step++){
+    const gridEl = $('choiceGrid');
+    const gridOverflow = gridEl && !$('gameArea').classList.contains('hidden')
+      ? (gridEl.scrollHeight > gridEl.clientHeight + 1)
+      : false;
+    if(appEl.scrollHeight <= appEl.clientHeight + 1 && !gridOverflow) break;
+    curScale = Math.max(0.62, +(curScale - 0.03).toFixed(2));
+    document.documentElement.style.setProperty('--scale', String(curScale));
+  }
+}
+
+window.addEventListener('resize', () => { syncDisplayLayout(); fitOutcomeModalToViewport(); }, { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(syncDisplayLayout, 120), { passive: true });
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', () => { syncDisplayLayout(); fitOutcomeModalToViewport(); }, { passive: true });
+  window.visualViewport.addEventListener('scroll', syncDisplayLayout, { passive: true });
+}
+
+document.body.classList.add('is-start-screen');
+syncDisplayLayout();
+renderStageGrid();
+updateHud();
+})();
+</script>
+</body>
+</html>
